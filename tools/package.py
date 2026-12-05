@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """FM1EXXL release files.   python3 tools/package.py <version>      (after ./build.sh)
 
-  dist/FM1EXXL-<version>-mpc-armv7.zip           the plugin (the wrapper's release.py: install.sh, uninstall.sh, INSTALL.md,
+  dist/FM1EXXL-<version>-mpc-armv7.zip           the plugin for the Force and the Gen1 MPCs (install.sh, uninstall.sh, INSTALL.md,
                                                  mpc-plugin.json), catalog-checked; install.sh / uninstall.sh must pass sh -n
+  dist/FM1EXXL-<version>-mpc-aarch64.zip         the same for the Gen2 MPCs (ARCH=aarch64 ./build.sh first)
+  dist/FM1EXXL-<version>-mpc-sdk.zip             MPC OS 3.10.1 and later: one plugin folder with both builds, copied by hand
   dist/FM1EXXL-engines-<version>-mpc-armv7.zip   the engines pack: FM1EXXL/engines/*.fm1x, credits and licences;
                                                  unzip it to the top of a USB drive or SD card (or into the plugin folder)
 """
@@ -16,6 +18,7 @@ import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 MPC = os.path.join(ROOT, "third_party", "mpc-vst-plugins", "tools")
+REL = os.path.join(ROOT, "third_party", "mpc-release-tools")   # the catalog's packaging tools (armv7, aarch64 and sdk zips)
 NAME = "L'Cronx - VST - FM1EXXL"
 GROUPS = [("A-C", "ABC"), ("D-G", "DEFG"), ("H-L", "HIJKL"), ("M-O", "MNO"), ("P-S", "PQRS"), ("T-Z", "TUVWXYZ0123456789")]
 
@@ -36,33 +39,46 @@ def main():
     ver = sys.argv[1]
     dist = os.path.join(ROOT, "dist")
     os.makedirs(dist, exist_ok=True)
-    zip_core = os.path.join(dist, "FM1EXXL-%s-mpc-armv7.zip" % ver)
-    if os.path.exists(zip_core):
-        os.remove(zip_core)
-    run([sys.executable, os.path.join(MPC, "release.py"), "--so", "build/arm/fm1exxl.so", "--skin", "build/skin/" + NAME,
-         "--entry", "build/pluginlist-entry.xml", "--version", ver, "--extra", "layout/screens.txt:fm1exxl/screens.txt",
-         "--user-data", "fm1exxl/user", "--repo", "sunskiefer/FM1EXXL", "--license", "GPL-3.0-or-later", "--id", "fm1exxl",
-         "--about", "Four FM-1 firmwares at once, running natively on the Force, the selected one played from the Force's pads, "
-                    "with their screens on the plugin page and their controls on the Q-Links.", "-o", "dist"])
-    made = [f for f in os.listdir(dist) if f.startswith("FM1EXXL-%s" % ver) and f.endswith(".zip") and "engines" not in f]
-    if not made:
-        sys.exit("release.py made no zip")
-    if made[0] != os.path.basename(zip_core):
-        os.replace(os.path.join(dist, made[0]), zip_core)
-    # the L'Cronx apostrophe rule: both scripts must parse
-    tmp = os.path.join(ROOT, "build", "zipcheck")
-    shutil.rmtree(tmp, ignore_errors=True)
-    with zipfile.ZipFile(zip_core) as z:
-        z.extractall(tmp)
-        names = z.namelist()
-    for script in ("install.sh", "uninstall.sh"):
-        p = [n for n in names if n.endswith("/" + script)]
-        if not p:
-            sys.exit("no %s in the zip" % script)
-        subprocess.run(["sh", "-n", os.path.join(tmp, p[0])], check=True)
-        print("sh -n %s: OK" % script)
-    run([sys.executable, os.path.join(MPC, "catalog_check.py"), zip_core, "--catalog", "--expect-id", "fm1exxl",
-         "--expect-repo", "sunskiefer/FM1EXXL"])
+    # one zip per build (Gen1 armv7, Gen2 aarch64) and the SDK-format zip for MPC OS 3.10.1 and later (both builds in one folder),
+    # made with the catalog's packaging tools (third_party/mpc-release-tools)
+    zips = {}
+    for arch, so in (("armv7", "build/arm/fm1exxl.so"), ("aarch64", "build/arm64/fm1exxl.so")):
+        z = os.path.join(dist, "FM1EXXL-%s-mpc-%s.zip" % (ver, arch))
+        if os.path.exists(z):
+            os.remove(z)
+        if not os.path.exists(os.path.join(ROOT, so)):
+            sys.exit("%s missing: build it first (%s./build.sh)" % (so, "ARCH=aarch64 " if arch == "aarch64" else ""))
+        run([sys.executable, os.path.join(REL, "release.py"), "--so", so, "--skin", "build/skin/" + NAME,
+             "--entry", "build/pluginlist-entry.xml", "--version", ver, "--extra", "layout/screens.txt:fm1exxl/screens.txt",
+             "--user-data", "fm1exxl/user", "--repo", "sunskiefer/FM1EXXL", "--license", "GPL-3.0-or-later", "--id", "fm1exxl",
+             "--about", "Four FM-1 firmwares at once, running natively, the selected one played from the pads, "
+                        "with their screens on the plugin page and their controls on the Q-Links.", "-o", "dist"])
+        if not os.path.exists(z):
+            sys.exit("release.py made no %s" % z)
+        zips[arch] = z
+    zip_sdk = os.path.join(dist, "FM1EXXL-%s-mpc-sdk.zip" % ver)
+    if os.path.exists(zip_sdk):
+        os.remove(zip_sdk)
+    run([sys.executable, os.path.join(REL, "sdk_zip.py"), zip_sdk, zips["armv7"], zips["aarch64"]])
+    # the L'Cronx apostrophe rule: every installer script must parse
+    for arch, zp in zips.items():
+        tmp = os.path.join(ROOT, "build", "zipcheck", arch)
+        shutil.rmtree(tmp, ignore_errors=True)
+        with zipfile.ZipFile(zp) as z:
+            z.extractall(tmp)
+            names = z.namelist()
+        for script in ("install.sh", "uninstall.sh"):
+            p = [n for n in names if n.endswith("/" + script)]
+            if not p:
+                sys.exit("no %s in %s" % (script, zp))
+            subprocess.run(["sh", "-n", os.path.join(tmp, p[0])], check=True)
+            print("sh -n %s (%s): OK" % (script, arch))
+        run([sys.executable, os.path.join(REL, "catalog_check.py"), zp, "--catalog", "--expect-id", "fm1exxl",
+             "--expect-repo", "sunskiefer/FM1EXXL"])
+    for f in list(zips.values()) + [zip_sdk]:
+        h = hashlib.sha256(open(f, "rb").read()).hexdigest()
+        print("%s  %.1f MB  sha256 %s" % (os.path.basename(f), os.path.getsize(f) / 1048576, h))
+    zip_core = zips["armv7"]
     if "--no-engines" in sys.argv:   # the engines pack has its own version (pack 0.2.0: /home/claude/pack020)
         return
     # the engines pack

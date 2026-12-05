@@ -2785,7 +2785,7 @@
    "name": "List",
    "min": 0.0,
    "max": 499.0,
-   "default": 499.0,
+   "default": 497.0,
    "display": "int",
    "dynamic_display": true,
    "nudge_pct": 10,

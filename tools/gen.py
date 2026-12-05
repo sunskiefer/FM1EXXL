@@ -93,8 +93,8 @@ def params():
     for r in range(1, 8):
         add(key="ld_row_%d" % r, name="Row %d" % r, min=0.0, max=1.0, default=0.0, display="string")
     # the list cursor: one data-wheel click or Q-Link step = one row
-    # 499 = the top row: the wheel and the bar move the list the way they turn / are dragged
-    add(key="ld_sel", name="List", min=0.0, max=499.0, default=499.0, display="int", dynamic_display=True, nudge_pct=10,
+    # 497 = the top row (2 short of the end, so the wheel always has room): the wheel turned right goes down the list, the bar follows the finger
+    add(key="ld_sel", name="List", min=0.0, max=499.0, default=497.0, display="int", dynamic_display=True, nudge_pct=10,
         refresh_display=True)
     caps = {"cap_loadsave": "LOAD / SAVE", "cap_screen": "SCREEN", "cap_keys": "KEYS", "cap_level": "LEVEL",
             "cap_fw": "FIRMWARES", "cap_setups": "SETUPS", "cap_places": "PLACES", "cap_up": "UP", "cap_load": "LOAD",

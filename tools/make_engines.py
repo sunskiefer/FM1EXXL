@@ -6,7 +6,7 @@
 SRC_DIR holds the .rfm1 modules (EFM Rack's res/ folder: firmware compiled from each author's open source with its
 host patch, see engines_src/SOURCES.md). Each module is translated to C by w2c2 (wasm -> C, no interpreter, no JIT),
 a small shim is added (fixed C entry point fm1x_engine(), WASI stubs, firmware faults stop only that machine) and the
-lot is compiled with Zig for armv7-a hard-float, glibc <= 2.31. One engine = one file, loaded by the plugin at run
+lot is compiled with Zig for armv7-a hard-float, glibc <= 2.31 (ENGINE_ARCH=aarch64: Gen2, 64-bit, glibc <= 2.36). One engine = one file, loaded by the plugin at run
 time with dlopen(). Output: OUT_DIR/<slug>.fm1x (default dist/engines) and OUT_DIR/engines.json (names, credits).
 """
 import json
@@ -21,7 +21,10 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 W2C2 = os.environ.get("W2C2", "/home/claude/w2c2/b/w2c2/w2c2")
 W2C2_INC = os.environ.get("W2C2_INC", "/home/claude/w2c2/w2c2")
 ZIG = os.environ.get("ZIG", "python3 -m ziglang").split()
-TGT = ["-target", "arm-linux-gnueabihf.2.31", "-mcpu=generic+v7a+vfp3d16-d32-neon+thumb2", "-ffp-contract=off"]
+# ENGINE_ARCH=aarch64: the Gen2 (64-bit) engines (MPC Live III, XL, One G2, Key 37 G2; glibc <= 2.36 here, the device has 2.39)
+ARCH = os.environ.get("ENGINE_ARCH", "armv7")
+TGT = (["-target", "aarch64-linux-gnu.2.36", "-ffp-contract=off"] if ARCH == "aarch64" else
+       ["-target", "arm-linux-gnueabihf.2.31", "-mcpu=generic+v7a+vfp3d16-d32-neon+thumb2", "-ffp-contract=off"])
 CF = [os.environ.get("ENGINE_OPT", "-O2"), "-fPIC", "-fvisibility=hidden", "-ffunction-sections", "-fdata-sections", "-w", "-DNDEBUG"]
 
 # Display names (what PICK and the tiles show). Default: NAME VERSION from the file name.
@@ -125,7 +128,7 @@ def run(cmd, cwd):
 
 def build(src, out):
     slug = os.path.basename(src)[:-5]
-    d = os.path.join(ROOT, "build", "engines", slug)
+    d = os.path.join(ROOT, "build", "engines" if ARCH == "armv7" else "engines-" + ARCH, slug)
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
     shutil.copy2(src, os.path.join(d, "eng.wasm"))

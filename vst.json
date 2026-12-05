@@ -2,7 +2,7 @@
   "name": "FM1EXXL",
   "vendor": "L'Cronx",
   "uid": "FM1X",
-  "version": 104,
+  "version": 105,
   "so": "fm1exxl.so",
   "params": "params.json",
   "layout": "layout.conf",

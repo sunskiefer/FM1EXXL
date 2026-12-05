@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.5 (2026-12-05): the loader scroll, and builds for every MPC
+
+- **Data wheel:** turned right goes down the list, turned left goes up (0.1.4 ran the other way). It also works from the top
+  row: the end of the parameter's range no longer stops the first click there.
+- **Scroll bar:** follows the finger over the whole list (the top of the bar is the first entry, the bottom the last; in 0.1.4
+  a list of 190 used only the top part of the bar). The plugin no longer pushes the bar back while you drag it, and the list
+  only redraws when the row under the finger changes, so dragging is smooth.
+- **For the new MPC OS and the next generation of MPC:** a 64-bit aarch64 build for the Gen2 MPCs (MPC Live III, XL, One G2,
+  Key 37 G2) beside the 32-bit ARMv7 one (`FM1EXXL-0.1.5-mpc-armv7.zip`, `FM1EXXL-0.1.5-mpc-aarch64.zip`), and
+  `FM1EXXL-0.1.5-mpc-sdk.zip` for MPC OS 3.10.1 and later: one plugin folder with both builds in it, copied by hand. The
+  engines pack comes for both too: `FM1EXXL-engines-0.2.0-mpc-armv7.zip` (Force, Gen1) and `FM1EXXL-engines-0.2.0-mpc-aarch64.zip`
+  (Gen2), the same 190 firmwares. Run on a Force with MPC OS 3.9.1 only; the Gen2 builds are compiled, not yet run on a device.
+- The loader also looks for the `FM1EXXL` engines folder on the Gen2 internal drives (`/nvme`, `/storage`).
+
 ## 0.1.4 (2026-12-05), not yet tested on a Force
 
 - **SCREENS has a second Q-Link page, SEL ENGINE**: the eight Q-Links play the selected machine's own controls (KNOB 1-4,

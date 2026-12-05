@@ -46,7 +46,7 @@ static const char *const MNAME = "ABCD";
 #define S (P_B_LVL - P_A_LVL)
 static inline int mp(int m, int a_param) { return a_param + m * S; }
 static const int QL_P[8] = {P_A_QL1, P_A_QL2, P_A_QL3, P_A_QL4, P_A_QL5, P_A_LVL, P_A_QL7, P_A_QL8};   /* A's Q-Link 1-8 */
-enum { LD_ROWS = 7, LD_SEL_TOP = 499 };
+enum { LD_ROWS = 7, LD_SEL_TOP = 499, LD_BAR_LO = 2, LD_BAR_HI = 497 };
 
 static double now_s() { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec + t.tv_nsec * 1e-9; }
 
@@ -421,17 +421,28 @@ struct Plug {
         go(s == 0 ? "/" : s == std::string::npos ? "places:" : d.substr(0, s), "");
     }
     int count() { pthread_mutex_lock(&ld_mu); int n = (int)ld_list.size(); pthread_mutex_unlock(&ld_mu); return n; }
-    void cursor(int c, bool report) {
+    /* the bar's position for a row: the whole list spread over the whole bar (top row = top of the bar) */
+    /* kept 2 short of each end, so a wheel click is never stopped by the end of the parameter's range: right at the top of the
+     * list (bar at the top), turning right still raises the value by one and moves down a row */
+    static float bar_of(int cur, int n) {
+        const float lo = LD_BAR_LO, hi = LD_BAR_HI;
+        return n > 1 ? hi - (hi - lo) * (float)cur / (float)(n - 1) : hi;
+    }
+    /* report: tell the host where the bar now is (wheel, Q-Link, a new list); not while a finger drags it, so the bar never
+     * jumps back under the finger */
+    void cursor(int c, bool report, float drag_v = -1.0f) {
         pthread_mutex_lock(&ld_mu);
         int n = (int)ld_list.size();
+        const int was = ld_cur;
         ld_cur = n ? std::max(0, std::min(n - 1, c)) : 0;
         if (ld_cur < ld_top) ld_top = ld_cur;
         if (ld_cur >= ld_top + LD_ROWS) ld_top = ld_cur - LD_ROWS + 1;
-        float v = (float)(LD_SEL_TOP - ld_cur);   /* top row = the top of the bar */
+        const float v = drag_v >= 0.0f ? drag_v : bar_of(ld_cur, n);
         pthread_mutex_unlock(&ld_mu);
         pv[P_LD_SEL] = v;
         ld_sel_last = v;
         if (report) changed(P_LD_SEL);
+        if (ld_cur == was && drag_v >= 0.0f) return;   /* the finger moved within the same row: nothing to redraw */
         for (int r = 0; r < LD_ROWS; r++) changed(P_LD_ROW_1 + r);
         bump();
     }
@@ -580,6 +591,9 @@ static std::vector<std::string> place_roots(const Plug *s) {
         r.insert(r.end(), v.begin(), v.end());
     }
     if (is_dir("/sdcard")) r.push_back("/sdcard");
+    /* the Gen2 MPCs' internal drives (no /sdcard there): /nvme on a Live III / XL, /storage on a One G2 / Key 37 G2 */
+    if (is_dir("/nvme")) r.push_back("/nvme");
+    if (is_dir("/storage")) r.push_back("/storage");
     (void)s;
     return r;
 }
@@ -863,7 +877,7 @@ static void *create(const char *data_dir) {
     memset(s->lcd_drawn, 0, sizeof s->lcd_drawn);
     for (int i = 0; i < P_COUNT; i++) { s->pv[i] = 0; s->trig_t[i] = 0; }
     s->pv[P_LD_M_FW] = 1;
-    s->pv[P_LD_SEL] = LD_SEL_TOP;
+    s->pv[P_LD_SEL] = LD_BAR_HI; s->ld_sel_last = LD_BAR_HI;
     s->pv[P_A_SEL] = 1;
     s->pv[P_LD_T_A] = 1;
     memset(s->note_owner, -1, sizeof s->note_owner);
@@ -1080,8 +1094,20 @@ static void set_param(void *inst, const char *key, const char *val) {
     if (p >= P_LD_ROW_1 && p <= P_LD_ROW_7) { if (tap(s, p, v)) s->row_tap(p - P_LD_ROW_1); return; }
     if (p == P_LD_SEL) {
         /* the list's row: the data wheel and the Q-Link step it one row a click (an int list), the scroll bar jumps */
-        if (s->count() < 1) return;
-        s->cursor(LD_SEL_TOP - (int)lroundf(v), true);
+        const int n = s->count();
+        if (n < 1) return;
+        v = std::max(0.0f, std::min((float)LD_SEL_TOP, v));
+        const float d = v - s->ld_sel_last;
+        pthread_mutex_lock(&s->ld_mu);
+        const int cur = s->ld_cur;
+        pthread_mutex_unlock(&s->ld_mu);
+        if (fabsf(d) <= 1.5f) {   /* a wheel or Q-Link click: one row. Turned right (clockwise) = down the list, left = up */
+            if (d != 0.0f) s->cursor(cur + (d > 0.0f ? 1 : -1), true);
+        } else {                  /* the bar: the row under the finger, the whole list over the whole bar */
+            const float f = (LD_BAR_HI - std::max((float)LD_BAR_LO, std::min((float)LD_BAR_HI, v))) / (float)(LD_BAR_HI - LD_BAR_LO);
+            const int c = n > 1 ? (int)lroundf(f * (float)(n - 1)) : 0;
+            s->cursor(c, false, v);
+        }
         return;
     }
 }

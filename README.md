@@ -2,7 +2,8 @@
 
 FM1 has a VCV Rack 2 emulator that is open source. Now FM-1 firmwares run inside the Force.
 
-FM1EXXL is an instrument plugin for the Akai Force (MPC OS, first-generation 32-bit hardware). It runs **four FM-1
+FM1EXXL is an instrument plugin for the Akai Force and the MPC standalones, both generations (32-bit ARMv7 and 64-bit
+aarch64, MPC OS 3.x). It runs **four FM-1
 firmwares at once** (machines A, B, C and D), each one the firmware's own program compiled from its author's open source
 and running natively on the Force, not emulated. The Force's pads play the selected machine. Each machine has its own page
 (A, B, C, D) with the FM-1's controls on the Q-Links, and the screens are drawn on the plugin page.
@@ -10,9 +11,10 @@ and running natively on the Force, not emulated. The Force's pads play the selec
 Built from [EFM Rack](https://github.com/slimtome-svg/efm-rack) (FM-1 firmware player for VCV Rack 2, GPL-3.0-or-later),
 which plays two firmwares at a time; FM1EXXL plays four.
 
-**Status: 0.1.4, built for the Force (ARMv7).** 0.1.0-0.1.2 were tested on a Force (sound, the four screens, the machine
-pages, LOAD / SAVE). 0.1.3 / 0.1.4 (the new machine page with the big screen, HOLD, UNLOAD, the loader changes) are not yet tested on a Force: see
-`docs/CHECKLIST.md`.
+**Status: 0.1.5, for both generations of MPC:** a 32-bit ARMv7 build (the Force and the Gen1 MPCs), a 64-bit aarch64 build
+(MPC Live III, XL, One G2, Key 37 G2) and an SDK zip for MPC OS 3.10.1 and later. **Tested only on an Akai Force with MPC OS
+3.9.1** (0.1.0-0.1.4 by the author: sound, the four screens, the machine pages, LOAD / SAVE). The aarch64 build and the SDK
+zip are compiled and checked offline, not yet run on a device. See `docs/CHECKLIST.md`.
 
 ## What it does
 
@@ -52,11 +54,21 @@ Full guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
 ## Install
 
-1. **The plugin**: `FM1EXXL-0.1.4-mpc-armv7.zip` from the release. Unzip, copy the folder to the Force and run its
-   `install.sh` as root (the zip's `INSTALL.md` has the steps; it asks nothing about your network, use your Force's own address).
-2. **The firmwares**: `FM1EXXL-engines-0.2.0-mpc-armv7.zip` (190 engines, all in one folder). Unzip it to the top of a USB drive or SD card that stays in the
-   Force (you get `FM1EXXL/engines/...` on the drive). FM1EXXL finds it there. You can also copy the `engines` folder into the
-   plugin's `fm1exxl/` folder instead.
+**Which zips:**
+
+| Device | Plugin | Firmwares |
+|---|---|---|
+| Force, Gen1 MPCs (32-bit) | `FM1EXXL-0.1.5-mpc-armv7.zip` | `FM1EXXL-engines-0.2.0-mpc-armv7.zip` |
+| Gen2 MPCs: Live III, XL, One G2, Key 37 G2 (64-bit) | `FM1EXXL-0.1.5-mpc-aarch64.zip` | `FM1EXXL-engines-0.2.0-mpc-aarch64.zip` |
+| Any MPC on MPC OS 3.10.1 and later, copied by hand | `FM1EXXL-0.1.5-mpc-sdk.zip` (both builds in one folder) | the pack for your MPC's generation |
+
+1. **The plugin**: the armv7 or aarch64 zip from the release. Unzip, copy the folder to the device and run its `install.sh`
+   as root (the zip's `INSTALL.md` has the steps; it asks nothing about your network, use your device's own address). On MPC
+   OS 3.10.1 and later the SDK zip's folder can instead be copied as it is into a `VST2 Plugins` (Synths) folder, no script.
+2. **The firmwares** (190 engines, all in one folder): unzip the pack to the top of a USB drive, SD card or SSD that stays in
+   the device (you get `FM1EXXL/engines/...` on the drive), or to the internal drive (`/nvme` on a Live III / XL, `/storage`
+   on a One G2 / Key 37 G2). FM1EXXL finds it there. You can also copy the `engines` folder into the plugin's `fm1exxl/`
+   folder instead. The engines are programs for one CPU: take the pack for your device's generation.
 
 ## Not included
 
@@ -67,7 +79,9 @@ Full guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
 ## Build
 
-ARMv7 only: `./build.sh` (plugin), `./build.sh engines` (also the engine files), then `python3 tools/package.py 0.1.4`.
+`./build.sh` (the ARMv7 plugin), `ARCH=aarch64 ./build.sh` (the Gen2 plugin), `./build.sh engines` (also the engine files;
+`ENGINE_ARCH=aarch64 python3 tools/make_engines.py ...` for the Gen2 ones), then `python3 tools/package.py 0.1.5` (the armv7,
+aarch64 and sdk zips, made with the catalog's packaging tools in `third_party/mpc-release-tools`).
 Placement lives in one file, `art/layout.json`; edit it with the panel editor (`panel_editor/FM1EXXL-panel-editor.html`, or
 `FM1EXXL-machine-page-editor.html` for the machine page: A is edited, B-D are copied from it), and
 see `docs/overlay/` for every control's id. How the engines are made: `engines_src/SOURCE.md`.
@@ -82,6 +96,7 @@ FM1EXXL is **GPL-3.0-or-later** (`LICENSE`). It includes or builds on:
 - **Pseudo X/Y pad for akai mpc community plugins, by L'Cronx (https://github.com/sunskiefer/Pseudo-X-Y-pad)**: the overlay
   code that draws the screens (MIT with credit, `third_party/Pseudo-X-Y-pad-LICENSE.txt`).
 - **mpc-vst-plugins** by sd88me (MIT): the VST2 wrapper and skin tools (`third_party/mpc-vst-plugins/`).
+- **open-mpc/mpc-vst-plugins** packaging tools (MIT): `release.py`, `sdk_zip.py`, `catalog_check.py` (`third_party/mpc-release-tools/`).
 - **w2c2** by Bastian Mueller (MIT): turns each firmware into C for the Force (`third_party/w2c2-LICENSE.txt`).
 - **Titillium Web** (SIL Open Font License 1.1, `third_party/TitilliumWeb-OFL.txt`).
 

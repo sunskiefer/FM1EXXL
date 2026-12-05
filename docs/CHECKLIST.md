@@ -1,6 +1,6 @@
-# FM1EXXL 0.1.4 checklist
+# FM1EXXL 0.1.5 checklist
 
-Built 2026-12-05 for the Force (ARMv7), from 0.1.3 (UNLOAD, loader last folder and scroll direction, SCREENS' SEL ENGINE Q-Link page added), which came from 0.1.2 (MUTE / SOLO latch and the per-page loader, built on 0.1.1, tested on your
+Built 2026-12-05 for the Force / Gen1 (ARMv7) and the Gen2 MPCs (aarch64), from 0.1.4 (your Force test: the loader's wheel ran the wrong way and the bar lagged and did not follow), which came from 0.1.3 (UNLOAD, loader last folder and scroll direction, SCREENS' SEL ENGINE Q-Link page added), which came from 0.1.2 (MUTE / SOLO latch and the per-page loader, built on 0.1.1, tested on your
 Force: LOAD / SAVE, the pages and the pads work). Nothing here could run on a Force: no ARM emulator here and no desktop build
 was made. **PASS** = checked here, with the check named. **NOT VERIFIED** = only your Force can show it.
 
@@ -21,6 +21,9 @@ was made. **PASS** = checked here, with the check named. **NOT VERIFIED** = only
 | 11 | SCREENS has two Q-Link sub-pages (SCREENS: levels / pans; SEL ENGINE: e_ql1-8), both over the same background, so the four screens show on both | `TUI.json` (fnKeySubIndex 0 and 1), same `sh_bg_0.png` |
 | 12 | SEL ENGINE follows the selected machine both ways (turning it moves the machine page; the machine page, a new firmware or a new selection report back) | engine code: `proxy_of`, `select()` |
 | 13 | params.lock: 399 keys, new ones appended at the end | gen_vst lock check |
+| 14 | Loader: a wheel click (a step of 1) moves one row, right = down; the bar maps the whole list to its whole length; the bar value stays 2 short of each end so the wheel is never stopped by the range | engine code (`set_param` ld_sel, `bar_of`) |
+| 15 | aarch64 plugin and 190 aarch64 engines built (ELF 64-bit ARM aarch64, glibc <= 2.36) | `file`, build logs |
+| 16 | Three plugin zips (armv7, aarch64, sdk) from the catalog's packaging tools; both installers pass `sh -n`; `catalog_check.py --catalog` OK on armv7 and aarch64 | `tools/package.py` |
 
 ## NOT VERIFIED (needs your Force)
 
@@ -33,7 +36,9 @@ was made. **PASS** = checked here, with the check named. **NOT VERIFIED** = only
 | 5 | MIXER meters; data wheel on the loader list |
 | 6 | CPU with four machines and the big screen drawing |
 | 7 | SEL ENGINE: the Force shows it as SCREENS' second Q-Link page; the Q-Links play the selected machine and follow a new selection; names on the Q-Link screens |
-| 8 | UNLOAD empties the machine; the loader opens in the last folder after a restart; wheel and bar scroll the right way |
+| 8 | UNLOAD empties the machine; the loader opens in the last folder after a restart |
+| 9 | The data wheel: right = down, left = up, one row a click, from the top row too; the bar follows the finger smoothly over the whole list |
+| 10 | Anything on a Gen2 MPC or on MPC OS 3.10.x (aarch64 build, SDK zip, engines pack for Gen2, the screens overlay there) |
 
 ## Decisions I made (say if you want them changed)
 

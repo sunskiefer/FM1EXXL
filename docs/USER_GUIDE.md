@@ -58,8 +58,9 @@ Q-Links: the four levels (1-4) and the four pans (5-8).
 
 ### LOADER (and LOAD / SAVE on SCREENS and the machine pages)
 - **The list**: the folder you are in. Folders end with `>`; `..  BACK` goes up. Tap a folder to open it; tap a file to
-  highlight it, tap it again to load it. The **data wheel**, **Q-Link 1** and the bar at the right move through the list one
-  row at a time (the loader's buttons never take the wheel away from the list).
+  highlight it, tap it again to load it. The **data wheel** and **Q-Link 1** move through the list one
+  row a click (turned right: down the list; left: up). The **bar** at the right follows your finger over the whole list
+  (top = first entry, bottom = last). The loader's buttons never take the wheel away from the list.
 - **A B C D ALL**: where a firmware or machine file goes.
 - **FIRMWARES**: the list shows engines (`.fm1x`) and machine files (`.fm1m`). **SETUPS**: setups (`.fm1s`).
 - **PLACES**: the top: FACTORY SETUPS, PLUGIN FOLDER, and every drive the Force has mounted. **UP**: one folder up.
