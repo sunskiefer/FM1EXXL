@@ -160,10 +160,10 @@ def scaled(im, w):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    pages = {"scr": compose("SCREENS", "Main"), "par": compose("PARAMETERS", "Main"), "zoom": compose("PARAMETERS", "Zoom"),
-             "midi": compose("MIDI", "Main"), "load": compose("LOADER", "Main")}
-    for k, v in pages.items():
-        v.save(os.path.join(OUT, "page_%s.png" % k))
+    # the pages as the Force shows them, every screen with a firmware running (docs/media/page_*.png)
+    P = lambda n: Image.open(os.path.join(OUT, "page_%s.png" % n)).convert("RGB")  # noqa: E731
+    pages = {"scr": P("screens_main"), "eng": P("screens_engine"), "par": P("b_main_screen"), "pa": P("a_main_screen"),
+             "midi": P("mixer_main"), "load": P("loader_main")}
     W, H = 1080, 1350
     # _1 hero
     im = background(W, H)
@@ -173,7 +173,7 @@ def main():
     d.text((56, 300), "“", font=F(120), fill=ACC)
     d.text((112, 316), "Four FM-1 firmwares.", font=F(62), fill=(250, 248, 244))
     d.text((112, 384), "At once. On the Force.", font=F(62), fill=(250, 248, 244))
-    d.text((112, 470), "42 firmwares running natively, their screens and their knobs on your Q-Links", font=F(27), fill=(200, 196, 188))
+    d.text((112, 470), "190 firmwares running natively, their screens and their knobs on your Q-Links", font=F(27), fill=(200, 196, 188))
     back = framed(scaled(pages["load"], 700))
     mid = framed(scaled(pages["par"], 760))
     front = framed(scaled(pages["scr"], 830))
@@ -190,13 +190,13 @@ def main():
     d.rounded_rectangle([60, 60, 330, 118], 6, outline=ACC, width=3)
     d.text((195, 89), "THE BEST BITS", font=F(30), fill=ACC, anchor="mm")
     title(d, W - 60 - F(64).getlength("FM1EXXL"), 58, 64)
-    panel = framed(scaled(pages["scr"], 860))
+    panel = framed(scaled(pages["eng"], 860))
     shadowed(im, panel, ((W - panel.width) // 2, 170), blur=16, off=(0, 14))
     d = ImageDraw.Draw(im)
-    bits = [("42 FM-1 firmwares, natively", "compiled from each author's own source, nothing emulated"),
-            ("Four at once", "machines A-D, each on its own MIDI channel from the Force"),
-            ("Their screens, live", "all four firmware screens on the SCREENS page"),
-            ("Q-Links are the knobs", "names follow the firmware; the Force records the moves"),
+    bits = [("190 FM-1 firmwares, natively", "compiled from each author's own source, nothing emulated"),
+            ("Four at once", "machines A-D, the Force's pads play the selected one"),
+            ("Their screens, live", "all four on SCREENS, each one big on its own page"),
+            ("Q-Links are the knobs", "per machine, or the selected engine's from SCREENS"),
             ("Load and save anywhere", "any drive or folder, 190 factory setups, no save limit")]
     y = 170 + panel.height + 60
     for i, (a, b) in enumerate(bits):
@@ -213,7 +213,7 @@ def main():
     d = ImageDraw.Draw(im)
     title(d, W // 2 - F(110).getlength("FM1EXXL") // 2, 70, 110)
     d.text((W // 2, 230), "4 x FM-1 FIRMWARE  ·  AKAI FORCE", font=F(34), fill=(200, 196, 188), anchor="mm")
-    for i, (k, x0, y0, wd) in enumerate([("midi", 330, 300, 680), ("load", 230, 470, 730), ("par", 130, 650, 790), ("scr", 30, 840, 860)]):
+    for i, (k, x0, y0, wd) in enumerate([("midi", 330, 300, 680), ("pa", 230, 470, 730), ("par", 130, 650, 790), ("scr", 30, 840, 860)]):
         shadowed(im, tilt(framed(scaled(pages[k], wd)), 0.07, 0.09), (x0, y0))
     im.save(os.path.join(OUT, "FM1EXXL_perspective_vertical.jpg"), quality=93)
     # perspective_horizontal
