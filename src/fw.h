@@ -133,6 +133,14 @@ struct Fw {
         const int mask = 1 << id;
         seti(off, down ? (geti(off) | mask) : (geti(off) & ~mask));
     }
+    /* the FM-1 keyboard: 27 keys F3..G5, bit k = k semitones above F3; a velocity byte per key */
+    void key(int k, bool down) {
+        if (k < 0 || k >= 27 || !panel) return;
+        const int off = panel + L[3];
+        const uint32_t mask = 1u << k;
+        if (down) mem()[panel + L[7] + k] = 100;
+        seti(off, (int)(down ? ((uint32_t)geti(off) | mask) : ((uint32_t)geti(off) & ~mask)));
+    }
     /* the screen: 240 x 240 RGB565, stored big-endian by the firmware */
     void lcd(uint16_t *out) {
         const uint8_t *p = mem() + panel + L[11];

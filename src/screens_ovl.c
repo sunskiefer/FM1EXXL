@@ -368,17 +368,26 @@ static inline int near_(const uint8_t *a, const uint8_t *b) {
 
 /* ================================================================================================ new in FM1EXXL */
 /* page 1 (PARAMETERS with SCREEN on) has its own top-left marker colours; both pages share the bottom-right block */
-static const uint8_t MARK_TL2[4][3] = {{91, 61, 7}, {7, 61, 91}, {61, 91, 7}, {91, 7, 61}};
+/* the machine pages A-D with SCREEN on: one marker set each (pages 1-4) */
+static const uint8_t MARK_ZOOM[4][4][3] = {
+    {{91, 61, 7}, {7, 61, 91}, {61, 91, 7}, {91, 7, 61}},
+    {{91, 61, 23}, {23, 61, 91}, {61, 91, 23}, {91, 23, 91}},
+    {{91, 91, 7}, {7, 91, 61}, {61, 7, 91}, {7, 7, 91}},
+    {{23, 91, 91}, {91, 91, 23}, {23, 23, 91}, {61, 61, 7}}};
+/* page 5: MIXER, where the overlay draws the four machines' meters */
+static const uint8_t MARK_TL3[4][3] = {{61, 23, 91}, {23, 61, 7}, {91, 23, 61}, {7, 91, 91}};
 
 static inline int clampi_(int v, int a, int b) { return v < a ? a : v > b ? b : v; }
 
 /* the boxes, in page pixels (1280 x 628), from <dir>/user/screens.txt (yours, kept by updates) or <dir>/screens.txt:  "screens x y w h", "gap g", "zoom x y w h".
  * Defaults: the four screens in a row as on the SCREENS page, the single screen over the PARAMETERS buttons. */
 static void load_layout(overlay_t *o) {
-    int d0[4] = {25, 150, 1239, 300}, d1[4] = {504, 148, 278, 278};
+    int d0[4] = {25, 150, 1239, 300}, d1[4] = {580, 148, 278, 278}, d2[4] = {184, 212, 960, 300};
     memcpy(o->box[0], d0, sizeof d0);
-    memcpy(o->box[1], d1, sizeof d1);
+    for (int p = 1; p <= 4; p++) memcpy(o->box[p], d1, sizeof d1);
+    memcpy(o->box[5], d2, sizeof d2);
     o->gap = 13;
+    o->meter_w = 30;
     char path[800];
     snprintf(path, sizeof path, "%s/user/screens.txt", o->dir);   /* your own (kept across updates) */
     FILE *f = fopen(path, "r");
@@ -389,7 +398,9 @@ static void load_layout(overlay_t *o) {
             int x, y, w, h, g;
             if (line[0] == '#') continue;
             if (sscanf(line, " screens %d %d %d %d", &x, &y, &w, &h) == 4) { o->box[0][0] = x; o->box[0][1] = y; o->box[0][2] = w; o->box[0][3] = h; }
-            else if (sscanf(line, " zoom %d %d %d %d", &x, &y, &w, &h) == 4) { o->box[1][0] = x; o->box[1][1] = y; o->box[1][2] = w; o->box[1][3] = h; }
+            else if (sscanf(line, " zoom %d %d %d %d", &x, &y, &w, &h) == 4) { for (int p = 1; p <= 4; p++) { o->box[p][0] = x; o->box[p][1] = y; o->box[p][2] = w; o->box[p][3] = h; } }
+            else if (sscanf(line, " meters %d %d %d %d", &x, &y, &w, &h) == 4) { o->box[5][0] = x; o->box[5][1] = y; o->box[5][2] = w; o->box[5][3] = h; }
+            else if (sscanf(line, " meter_w %d", &g) == 1) o->meter_w = clampi_(g, 8, 200);
             else if (sscanf(line, " gap %d", &g) == 1) o->gap = clampi_(g, 0, 200);
         }
         fclose(f);
@@ -401,7 +412,8 @@ static void load_layout(overlay_t *o) {
         b[0] = clampi_(b[0], 0, OVL_TILES_W - b[2]); b[1] = clampi_(b[1], 0, OVL_TILES_H - b[3]);
         if (b[2] > o->bufd) o->bufd = b[2];
         if (b[3] > o->bufd) o->bufd = b[3];
-        logf_(o, "%s box: %d,%d %dx%d (page pixels)%s", p ? "single screen" : "four screens", b[0], b[1], b[2], b[3], f ? "" : " (default; screens.txt not found)");
+        if (p >= 2 && p <= 4) continue;
+        logf_(o, "%s box: %d,%d %dx%d (page pixels)%s", p == 5 ? "meters" : p ? "single screen" : "four screens", b[0], b[1], b[2], b[3], f ? "" : " (default; screens.txt not found)");
     }
 }
 
@@ -435,7 +447,8 @@ static int marker_rot(const fbmap_t *m, int rot, int lw, int lh, int u, int v, c
 static int page_here(const fbmap_t *m, int rot, int lw, int lh, int ox, int oy) {
     if (!marker_rot(m, rot, lw, lh, ox + PAGE_W - 2, oy + PAGE_H - 2, MARK_BR)) return -1;
     if (marker_rot(m, rot, lw, lh, ox, oy, MARK_TL)) return 0;
-    if (marker_rot(m, rot, lw, lh, ox, oy, MARK_TL2)) return 1;
+    for (int k = 0; k < 4; k++) if (marker_rot(m, rot, lw, lh, ox, oy, MARK_ZOOM[k])) return 1 + k;
+    if (marker_rot(m, rot, lw, lh, ox, oy, MARK_TL3)) return 5;
     return -1;
 }
 static int find_page(const fbmap_t *m, int *rot, int *lw, int *lh, int *ox, int *oy, int *pg) {
@@ -518,20 +531,66 @@ static void draw_screen(uint32_t *out, int stride, int x0, int y0, int s, const 
 
 /* the page's picture (bw x bh): page 0 the four screens side by side (or 2 x 2 when the box is near square), page 1 the
  * selected machine's screen. Returns 1 when something changed since the last call. */
-static int render_page(overlay_t *o, uint32_t *land, int force) {
+/* MIXER: four stereo meters (two bars each), segments in the accent colour with a red top; -48 dB .. 0 dB, falling back
+ * at about 24 dB a second. Only the meters are drawn; the rest of the box stays clear (the faders show through). */
+static int render_meters(overlay_t *o, uint32_t *land, int force) {
+    float pk[8] = {0};
+    if (o->src.levels) o->src.levels(o->src.ctx, pk);
     int changed = force;
-    int sel = o->src.selected ? o->src.selected(o->src.ctx) : 0;
+    for (int i = 0; i < 8; i++) {
+        float db = pk[i] > 1e-6f ? 20.0f * log10f(pk[i]) : -120.0f;
+        float v = (db + 48.0f) / 48.0f;
+        v = v < 0 ? 0 : v > 1 ? 1 : v;
+        float d = o->meter_v[i] - 0.025f;
+        float nv = v > d ? v : d < 0 ? 0 : d;
+        if (fabsf(nv - o->meter_v[i]) > 0.004f) changed = 1;
+        o->meter_v[i] = nv;
+    }
+    if (!changed) return 0;
+    memset(land, 0, (size_t)o->bw * o->bh * 4);
+    int mw = o->meter_w < o->bw ? o->meter_w : o->bw;
+    int bar = (mw - 6) / 2;
+    if (bar < 2) return 1;
+    const uint32_t slot = 0xff0e0d0cu, dim = 0xff2a2730u, lit = 0xffb080f5u, hot = 0xffe65a5au;
     for (int m = 0; m < 4; m++) {
-        if (o->page == 1 && m != sel) continue;
+        int x0 = (o->bw - mw) * m / 3;
+        for (int y = 0; y < o->bh; y++) {
+            uint32_t *d = land + (size_t)y * o->bw + x0;
+            for (int x = 0; x < mw; x++) d[x] = slot;
+        }
+        for (int c = 0; c < 2; c++) {
+            int bx = x0 + 2 + c * (bar + 2);
+            float v = o->meter_v[m * 2 + c];
+            int top = o->bh - 4 - (int)((o->bh - 8) * v);
+            for (int y = o->bh - 6; y >= 4; y -= 7) {   /* a segment 4 px tall every 7 px, from the bottom */
+                int on = y > top;
+                uint32_t col = !on ? dim : y < o->bh * 18 / 100 ? hot : lit;
+                for (int yy = y - 3; yy <= y; yy++) {
+                    uint32_t *d = land + (size_t)yy * o->bw + bx;
+                    for (int x = 0; x < bar; x++) d[x] = col;
+                }
+            }
+        }
+    }
+    return 1;
+}
+
+static int render_page(overlay_t *o, uint32_t *land, int force) {
+    if (o->page == 5) return render_meters(o, land, force);
+    int changed = force;
+    const int one = o->page >= 1 && o->page <= 4;
+    int sel = one ? o->page - 1 : 0;   /* a machine page shows its own machine's screen */
+    for (int m = 0; m < 4; m++) {
+        if (one && m != sel) continue;
         unsigned c = o->src.fetch ? o->src.fetch(o->src.ctx, m, g_lcd[m]) : 0;
         if (c != g_seen[m]) { g_seen[m] = c; changed = 1; }
     }
     static int last_sel = -1;
-    if (o->page == 1 && sel != last_sel) changed = 1;
+    if (one && sel != last_sel) changed = 1;
     last_sel = sel;
     if (!changed) return 0;
     memset(land, 0, (size_t)o->bw * o->bh * 4);
-    if (o->page == 1) {
+    if (one) {
         int s = o->bw < o->bh ? o->bw : o->bh;
         draw_screen(land, o->bw, (o->bw - s) / 2, (o->bh - s) / 2, s, g_lcd[sel & 3]);
         return 1;
@@ -615,11 +674,12 @@ static void *screens_thread(void *p) {
         double now = now_ms();
         if (now - last_look >= 100) {   /* 10 looks a second; a whole-picture search twice a second while no page is found */
             int on = locate(o, (looks++ % 5) == 0);
-            if (on != o->on_screen) logf_(o, "%s", on ? (o->page ? "PARAMETERS page with SCREEN on: on screen" : "SCREENS page on screen") : "our page is not on screen");
+            if (on != o->on_screen) logf_(o, "%s", on ? (o->page == 5 ? "MIXER page on screen" : o->page ? "a machine page with SCREEN on: on screen" : "SCREENS page on screen") : "our page is not on screen");
             o->on_screen = on;
             last_look = now;
         }
-        int on = o->on_screen && !o->fmt_unknown && o->have_page;
+        /* the meters need a plane that blends (ARGB): over an opaque one the faders under the box would be covered */
+        int on = o->on_screen && !o->fmt_unknown && o->have_page && !(o->page == 5 && o->format != DRM_FORMAT_ARGB8888);
         if (on) {
             unsigned geom = o->geom;
             if (now - last_draw >= 50) {   /* up to 20 pictures a second */

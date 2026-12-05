@@ -22,12 +22,22 @@ INK = "ece8e0"
 ACC = "b080f5"
 ACC_RGB = (176, 128, 245)
 MACHINES = "abcd"
-FW_BUTTONS = ["OCT -", "OCT +", "FX", "SELECT", "ENV", "LFO", "EDIT", "GLOBAL", "HOME", "SAVE", "ARP", "SEQ", "PLAY", "REC"]
-ZOOM_COLS = (2, 3, 4)        # PARAMETERS: the button columns the single screen covers while SCREEN is on
+FW_BUTTONS = ["OCT -", "OCT +", "FX", "SEL", "ENV", "LFO", "EDIT", "GLO", "HOME", "SAVE", "ARP", "SEQ", "PLAY/STOP", "REC"]
+# the FM-1 keyboard: 27 keys F3..G5, bit = semitone from F3. Top touch row = the black keys, the 16 pads = the white keys
+BLACK = [1, 3, 5, 8, 10, 13, 15, 17, 20, 22, 25]
+BLACK_NAMES = ["OP1", "OP2", "OP3", "OP4", "OP5", "OP6", "PIT", "GLO", "MONO", "POLY", "BAR"]
+BLACK_GROUPS = [3, 2, 3, 2, 1]
+WHITE = [0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26]
+QL_DEFAULT = ["KNOB 1", "KNOB 2", "KNOB 3", "KNOB 4", "SELECT", "MASTER", "PRESET", "ALGO"]
+QL_KNOBS = [1, 2, 3, 4, 5, 7, 8]   # Q-Link 6 (MASTER) is the machine's level
 
 # overlay markers (src/screens_ovl.c): 2 x 2 blocks at the page's top-left and bottom-right
 MARK_TL = [(23, 7, 91), (91, 7, 23), (7, 91, 23), (23, 91, 7)]
 MARK_TL2 = [(91, 61, 7), (7, 61, 91), (61, 91, 7), (91, 7, 61)]
+# the machine pages with SCREEN on: one set per machine (A uses MARK_TL2), so the overlay knows whose screen to draw
+MARK_ZOOM = [MARK_TL2, [(91, 61, 23), (23, 61, 91), (61, 91, 23), (91, 23, 91)], [(91, 91, 7), (7, 91, 61), (61, 7, 91), (7, 7, 91)],
+             [(23, 91, 91), (91, 91, 23), (23, 23, 91), (61, 61, 7)]]
+MARK_TL3 = [(61, 23, 91), (23, 61, 7), (91, 23, 61), (7, 91, 91)]   # MIXER: the overlay draws the four meters
 MARK_BR = [(91, 23, 7), (7, 23, 91), (61, 7, 61), (7, 61, 61)]
 
 
@@ -38,26 +48,34 @@ def params():
     def add(**e):
         P.append(e)
     add(key="sel", name="Machine", options=["A", "B", "C", "D"], default=0, refresh_display=True)
-    for i in range(1, 9):
-        add(key="ql%d" % i, name="Q-Link %d" % i, min=0.0, max=1.0, default=0.5, dynamic_name=True, dynamic_display=True)
-    for m in MACHINES:
+    # every machine has its own block of parameters (the same order for A, B, C and D), so automation and MIDI learn
+    # stay on that machine
+    for mi, m in enumerate(MACHINES):
         M = m.upper()
-        add(key=m + "_ch", name=M + " MIDI CH", min=1.0, max=16.0, default=float(MACHINES.index(m) + 1), display="int",
-            refresh_display=True)
         add(key=m + "_lvl", name=M + " LEVEL", min=0.0, max=1.0, default=0.8, dynamic_display=True)
-        add(key=m + "_sel", name=M + " SELECT", options=["Off", "On"], default=1 if m == "a" else 0)
+        add(key=m + "_pan", name=M + " PAN", min=0.0, max=1.0, default=0.5, dynamic_display=True)
+        add(key=m + "_mute", name=M + " MUTE", options=["Off", "On"], default=0)
+        add(key=m + "_solo", name=M + " SOLO", options=["Off", "On"], default=0)
+        add(key=m + "_sel", name=M + " SELECT", options=["Off", "On"], default=1 if mi == 0 else 0)
         add(key=m + "_cap", name=M + " NAME", min=0.0, max=0.0, default=0.0, display="string")
         add(key=m + "_ver", name=M + " VERSION", min=0.0, max=0.0, default=0.0, display="string")
-        add(key=m + "_chcap", name=M + " CHANNEL", min=0.0, max=0.0, default=0.0, display="string")
-    for i in range(1, 9):
-        add(key="qn%d" % i, name="Q-Link %d name" % i, min=0.0, max=0.0, default=0.0, display="string")
-    for b in range(14):
-        add(key="btn%d" % b, name=FW_BUTTONS[b], min=0.0, max=1.0, default=0.0, momentary=True, type="trigger")
-    add(key="zoom", name="Screen", options=["Off", "On"], default=0, refresh_display=True)
-    add(key="ld_open", name="Load Save", options=["Off", "On"], default=0, refresh_display=True)
-    add(key="v1", name="v1", options=["Main", "Loader"], default=0)
-    add(key="v2", name="v2", options=["Main", "Zoom", "Loader"], default=0)
-    add(key="v3", name="v3", options=["Main", "Loader"], default=0)
+        add(key=m + "_play", name=M + " PLAYS", min=0.0, max=0.0, default=0.0, display="string")
+        for i in QL_KNOBS:
+            add(key="%s_ql%d" % (m, i), name="%s %s" % (M, QL_DEFAULT[i - 1]), min=0.0, max=1.0, default=0.5, dynamic_name=True,
+                dynamic_display=True)
+        for i in range(1, 9):
+            add(key="%s_qn%d" % (m, i), name="%s Q-Link %d name" % (M, i), min=0.0, max=0.0, default=0.0, display="string")
+        for b in range(14):
+            add(key="%s_b%d" % (m, b), name="%s %s" % (M, FW_BUTTONS[b]), min=0.0, max=1.0, default=0.0, momentary=True,
+                type="trigger")
+        for k in range(27):
+            add(key="%s_k%d" % (m, k), name="%s Key %d" % (M, k + 1), min=0.0, max=1.0, default=0.0, momentary=True, type="trigger")
+        for k, n in [("go_ld", "Load Save"), ("go_zoom", "Screen"), ("go_keys", "Keys")]:
+            add(key=m + "_" + k, name=M + " " + n, min=0.0, max=1.0, default=0.0, momentary=True, type="trigger",
+                refresh_display=True)
+        add(key=m + "_v", name=M + " view", options=["Main", "Zoom", "Keys", "Loader"], default=0, refresh_display=True)
+    add(key="v1", name="v1", options=["Main", "Loader"], default=0, refresh_display=True)
+    add(key="go_ld", name="Load Save", min=0.0, max=1.0, default=0.0, momentary=True, type="trigger", refresh_display=True)
     add(key="ld_m_fw", name="Firmwares", options=["Off", "On"], default=1)
     add(key="ld_m_set", name="Setups", options=["Off", "On"], default=0)
     for t in ["a", "b", "c", "d", "all"]:
@@ -68,102 +86,146 @@ def params():
     add(key="ld_path", name="Folder", min=0.0, max=0.0, default=0.0, display="string")
     for r in range(1, 8):
         add(key="ld_row_%d" % r, name="Row %d" % r, min=0.0, max=1.0, default=0.0, display="string")
-    add(key="ld_sel", name="List", min=0.0, max=1.0, default=0.0, dynamic_display=True, refresh_display=True)
-    for c in range(1, 17):
-        add(key="ch_%d" % c, name="Channel %d" % c, options=["Off", "On"], default=1 if c == 1 else 0)
-    # fixed captions (live text, so a label can be changed without redrawing art)
-    caps = {"cap_loadsave": "LOAD / SAVE", "cap_screen": "SCREEN", "cap_level": "LEVEL", "cap_fw": "FIRMWARES",
-            "cap_setups": "SETUPS", "cap_places": "PLACES", "cap_up": "UP", "cap_load": "LOAD", "cap_save": "SAVE",
-            "cap_back": "BACK", "cap_newdir": "NEW FOLDER", "cap_all": "ALL"}
+    # the list cursor: one data-wheel click or Q-Link step = one row
+    add(key="ld_sel", name="List", min=0.0, max=499.0, default=0.0, display="int", dynamic_display=True, nudge_pct=10,
+        refresh_display=True)
+    caps = {"cap_loadsave": "LOAD / SAVE", "cap_screen": "SCREEN", "cap_keys": "KEYS", "cap_level": "LEVEL",
+            "cap_fw": "FIRMWARES", "cap_setups": "SETUPS", "cap_places": "PLACES", "cap_up": "UP", "cap_load": "LOAD",
+            "cap_save": "SAVE", "cap_back": "BACK", "cap_newdir": "NEW FOLDER", "cap_all": "ALL", "cap_mute": "MUTE",
+            "cap_solo": "SOLO", "cap_pan": "PAN"}
     for b in range(14):
         caps["cap_b%d" % b] = FW_BUTTONS[b]
+    for i, k in enumerate(BLACK):
+        caps["cap_k%d" % k] = BLACK_NAMES[i]
+    for i, k in enumerate(WHITE):
+        caps["cap_k%d" % k] = str(i + 1)
     for m in MACHINES:
         caps["cap_" + m] = m.upper()
-    for c in range(1, 17):
-        caps["cap_n%d" % c] = str(c)
+        caps["cap_%s_lvl" % m] = m.upper() + " LEVEL"
+        caps["cap_%s_pan" % m] = m.upper() + " PAN"
     for k, v in caps.items():
         add(key=k, name=v, min=0.0, max=0.0, default=0.0, display="string", poll=False)
     return P, caps
 
 
+def ql_key(m, i):
+    """the parameter on a machine's Q-Link i (1..8): 6 is MASTER, the machine's level"""
+    return "%s_lvl" % m if i == 6 else "%s_ql%d" % (m, i)
+
+
 # ================================================================================================ placement (default = the render)
+def page_of(m):
+    return m.upper()
+
+
 def default_layout():
     L = []
 
-    def c(id_, page, kind, x, y, w, h, **kw):
-        d = dict(id=id_, page=page, kind=kind, x=x, y=y, w=w, h=h)
+    def c(id_, page, kind, x, y, w, h, views=("Main",), **kw):
+        d = dict(id=id_, page=page, kind=kind, x=x, y=y, w=w, h=h, views=list(views))
         d.update(kw)
         L.append(d)
-    for page, view in (("SCREENS", "Main"), ("PARAMETERS", "Main")):
-        c("%s.strip" % page[:3], page, "tray", 14, 6, 1252, 122, view=view)
-        for i in range(8):
-            c("%s.q%d" % (page[:3], i + 1), page, "strip", 22 + i * 155, 14, 143, 106, view=view, key="ql%d" % (i + 1),
-              name_key="qn%d" % (i + 1))
-    # SCREENS
-    c("SCR.tray", "SCREENS", "tray", 14, 138, 1252, 418, view="Main")
+    # SCREENS: the four screens; the Q-Links are the four levels and pans
+    c("SCR.strip", "SCREENS", "tray", 14, 6, 1252, 122)
+    for i, m in enumerate(MACHINES):
+        c("SCR.q%d" % (i + 1), "SCREENS", "strip", 22 + i * 155, 14, 143, 106, key=m + "_lvl", name_key="cap_%s_lvl" % m)
+        c("SCR.q%d" % (i + 5), "SCREENS", "strip", 22 + (i + 4) * 155, 14, 143, 106, key=m + "_pan", name_key="cap_%s_pan" % m)
+    c("SCR.tray", "SCREENS", "tray", 14, 138, 1252, 418)
     for k, m in enumerate(MACHINES):
         x = 25 + k * 313
-        c("SCR.screen_" + m, "SCREENS", "screen", x, 150, 300, 300, view="Main", key=m + "_sel")
-        c("SCR.tile_" + m, "SCREENS", "name_tile", x, 462, 300, 86, view="Main", key=m + "_sel", name_key=m + "_cap",
-          sub_key=m + "_ver")
-    c("SCR.loadsave", "SCREENS", "button", 20, 566, 1240, 52, view="Main", key="ld_open", cap="cap_loadsave", tsize=32)
-    # PARAMETERS
-    c("PAR.tray", "PARAMETERS", "tray", 14, 138, 1252, 298, view="Main")
-    for b in range(14):
-        r, col = divmod(b, 7)
-        c("PAR.btn%d" % b, "PARAMETERS", "button", 24 + col * 177, 148 + r * 144, 167, 134, view="Main", key="btn%d" % b,
-          cap="cap_b%d" % b, tsize=30, zoom_hide=col in ZOOM_COLS)
-    c("PAR.zoom_screen", "PARAMETERS", "screen", 504, 148, 278, 278, view="Zoom")
-    c("PAR.level", "PARAMETERS", "value_tile", 20, 452, 400, 166, view="Main", key="ql8", cap="cap_level")
-    c("PAR.loadsave", "PARAMETERS", "button", 440, 452, 400, 166, view="Main", key="ld_open", cap="cap_loadsave", tsize=36)
-    c("PAR.screen", "PARAMETERS", "button", 860, 452, 400, 166, view="Main", key="zoom", cap="cap_screen", tsize=36)
-    # MIDI
-    c("MID.pick_tray", "MIDI", "tray", 14, 4, 1252, 98, view="Main")
-    for i, m in enumerate(MACHINES):
-        c("MID.pick_" + m, "MIDI", "button", 24 + i * 232, 12, 222, 82, view="Main", key=m + "_sel", cap=m + "_chcap", tsize=36)
-    c("MID.loadsave", "MIDI", "button", 956, 12, 300, 82, view="Main", key="ld_open", cap="cap_loadsave", tsize=32)
-    c("MID.grid_tray", "MIDI", "tray", 14, 112, 1252, 512, view="Main")
-    for n in range(16):
-        r, col = divmod(n, 8)
-        c("MID.ch%d" % (n + 1), "MIDI", "button", 24 + col * 155, 122 + r * 250, 145, 236, view="Main", key="ch_%d" % (n + 1),
-          cap="cap_n%d" % (n + 1), tsize=72)
-    # LOADER (its own page, and the panel LOAD / SAVE opens on the other three)
-    for page in ("SCREENS", "PARAMETERS", "MIDI", "LOADER"):
-        p = page[:3]
-        v = "Loader" if page != "LOADER" else "Main"
-        c(p + ".ld_tray", page, "tray", 14, 4, 690, 620, view=v)
-        c(p + ".ld_path", page, "text_tile", 24, 12, 670, 60, view=v, key="ld_path", tsize=30)
-        c(p + ".ld_rows", page, "list", 24, 84, 650, 532, view=v, key="ld_row", rows=7, th=68, gap=8, tsize=34)
-        c(p + ".ld_scroll", page, "scroll", 684, 84, 14, 532, view=v, key="ld_sel")
-        c(p + ".ld_tray2", page, "tray", 722, 4, 544, 620, view=v)
+        c("SCR.screen_" + m, "SCREENS", "screen", x, 150, 300, 300, key=m + "_sel")
+        c("SCR.tile_" + m, "SCREENS", "name_tile", x, 462, 300, 86, key=m + "_sel", name_key=m + "_cap", sub_key=m + "_play")
+    c("SCR.loadsave", "SCREENS", "button", 20, 566, 1240, 52, key="go_ld", cap="cap_loadsave", tsize=32)
+    # one page per machine, all alike: the FM-1's eight controls, its 14 buttons, its keyboard, its own parameters
+    for m in MACHINES:
+        page = page_of(m)
+        p = m.upper()
+        vs = ("Main", "Zoom", "Keys")
+        c(p + ".strip", page, "tray", 14, 6, 1252, 122, vs)
+        for i in range(1, 9):
+            c("%s.q%d" % (p, i), page, "strip", 22 + (i - 1) * 155, 14, 143, 106, vs, key=ql_key(m, i), name_key="%s_qn%d" % (m, i))
+        pv = ("Main", "Zoom")
+        c(p + ".tray", page, "tray", 14, 138, 1252, 298, pv)
+        c(p + ".b0", page, "button", 24, 148, 150, 134, pv, key=m + "_b0", cap="cap_b0", tsize=32)
+        c(p + ".b1", page, "button", 24, 292, 150, 134, pv, key=m + "_b1", cap="cap_b1", tsize=32)
+        for r in range(2):
+            for col in range(6):
+                b = 2 + r * 6 + col
+                hide = col in (2, 3)   # under the machine's screen while SCREEN is on
+                c("%s.b%d" % (p, b), page, "button", 190 + col * 178, 148 + r * 144, 168, 134, ("Main",) if hide else pv,
+                  key="%s_b%d" % (m, b), cap="cap_b%d" % b, tsize=30 if b == 12 else 32)
+        c(p + ".zoom_screen", page, "screen", 580, 148, 278, 278, ("Zoom",))
+        # bottom row: the machine (tap: the Force's pads play it), LEVEL, KEYS, LOAD / SAVE, SCREEN
+        c(p + ".play", page, "name_tile", 20, 452, 240, 166, pv, key=m + "_sel", name_key=m + "_cap", sub_key=m + "_play")
+        c(p + ".level", page, "value_tile", 270, 452, 240, 166, pv, key=m + "_lvl", cap="cap_level")
+        c(p + ".keys", page, "button", 520, 452, 240, 166, pv, key=m + "_go_keys", cap="cap_keys", tsize=36)
+        c(p + ".loadsave", page, "button", 770, 452, 240, 166, pv, key=m + "_go_ld", cap="cap_loadsave", tsize=34)
+        c(p + ".screen", page, "button", 1020, 452, 240, 166, pv, key=m + "_go_zoom", cap="cap_screen", tsize=36)
+        # KEYS view: the FM-1 keyboard. Top: the touch row (the black keys), bottom: the 16 pads (the white keys)
+        kv = ("Keys",)
+        c(p + ".ktray1", page, "tray", 14, 138, 1252, 192, kv)
+        x, n = 24, 0
+        for g in BLACK_GROUPS:
+            for _ in range(g):
+                k = BLACK[n]
+                c("%s.k%d" % (p, k), page, "button", x, 150, 91, 168, kv, key="%s_k%d" % (m, k), cap="cap_k%d" % k, tsize=26)
+                x += 97
+                n += 1
+            x += 10
+        c(p + ".kback", page, "button", 1136, 150, 120, 168, kv, key=m + "_go_keys", cap="cap_back", tsize=34)
+        c(p + ".ktray2", page, "tray", 14, 342, 1252, 282, kv)
+        for i, k in enumerate(WHITE):
+            c("%s.k%d" % (p, k), page, "button", 24 + i * 77, 352, 70, 262, kv, key="%s_k%d" % (m, k), cap="cap_k%d" % k, tsize=28)
+    # MIXER: one channel per machine
+    c("MIX.tray", "MIXER", "tray", 14, 6, 1252, 618)
+    for k, m in enumerate(MACHINES):
+        x0 = 24 + k * 310
+        c("MIX.name_" + m, "MIXER", "button", x0, 14, 300, 80, key=m + "_sel", cap=m + "_cap", tsize=28)
+        c("MIX.panv_" + m, "MIXER", "value_tile", x0, 92, 300, 38, key=m + "_pan", cap="cap_pan", inline=True)
+        c("MIX.pan_" + m, "MIXER", "pan", x0 + 10, 134, 280, 40, key=m + "_pan")
+        c("MIX.fader_" + m, "MIXER", "fader", x0 + 44, 212, 92, 300, key=m + "_lvl")
+        # the meter is drawn live by the screens overlay (layout/screens.txt "meters"), not by a parameter, so nothing is
+        # recorded as automation; the skin draws its empty slot
+        c("MIX.meter_" + m, "MIXER", "meter", x0 + 160, 212, 30, 300)
+        c("MIX.mute_" + m, "MIXER", "button", x0 + 204, 212, 92, 146, key=m + "_mute", cap="cap_mute", tsize=26)
+        c("MIX.solo_" + m, "MIXER", "button", x0 + 204, 366, 92, 146, key=m + "_solo", cap="cap_solo", tsize=26)
+        c("MIX.level_" + m, "MIXER", "value_tile", x0, 532, 300, 84, key=m + "_lvl", cap="cap_level", inline=True)
+    # LOADER (its own page, and LOAD / SAVE opens it over SCREENS and the machine pages)
+    for page in ["SCREENS"] + [page_of(m) for m in MACHINES] + ["LOADER"]:
+        p = page[:3] if page in ("SCREENS", "LOADER") else page[-1]
+        v = ("Loader",) if page != "LOADER" else ("Main",)
+        c(p + ".ld_tray", page, "tray", 14, 4, 690, 620, v)
+        c(p + ".ld_path", page, "text_tile", 24, 12, 670, 60, v, key="ld_path", tsize=30)
+        c(p + ".ld_rows", page, "list", 24, 84, 640, 532, v, key="ld_row", rows=7, th=68, gap=8, tsize=34)
+        c(p + ".ld_scroll", page, "scroll", 670, 84, 30, 532, v, key="ld_sel")
+        c(p + ".ld_tray2", page, "tray", 722, 4, 544, 620, v)
         for k, t in enumerate(["a", "b", "c", "d", "all"]):
-            c(p + ".ld_t_" + t, page, "button", 732 + k * 106, 12, 98, 72, view=v, key="ld_t_" + t,
-              cap="cap_" + (t if t != "all" else "all"), tsize=34 if t != "all" else 28)
-        c(p + ".ld_fw", page, "button", 732, 96, 260, 72, view=v, key="ld_m_fw", cap="cap_fw", tsize=30)
-        c(p + ".ld_set", page, "button", 1002, 96, 254, 72, view=v, key="ld_m_set", cap="cap_setups", tsize=30)
-        c(p + ".ld_places", page, "button", 732, 180, 260, 72, view=v, key="ld_places", cap="cap_places", tsize=30)
-        c(p + ".ld_up", page, "button", 1002, 180, 254, 72, view=v, key="ld_up", cap="cap_up", tsize=30)
-        c(p + ".ld_load", page, "button", 732, 264, 260, 176, view=v, key="ld_load", cap="cap_load", tsize=44)
-        c(p + ".ld_save", page, "button", 1002, 264, 254, 176, view=v, key="ld_save", cap="cap_save", tsize=44)
-        c(p + ".ld_back", page, "button", 732, 452, 260, 164, view=v, key="ld_back", cap="cap_back", tsize=34)
-        c(p + ".ld_newdir", page, "button", 1002, 452, 254, 164, view=v, key="ld_newdir", cap="cap_newdir", tsize=30)
+            c(p + ".ld_t_" + t, page, "button", 732 + k * 106, 12, 98, 72, v, key="ld_t_" + t, cap="cap_" + t,
+              tsize=34 if t != "all" else 28)
+        c(p + ".ld_fw", page, "button", 732, 96, 260, 72, v, key="ld_m_fw", cap="cap_fw", tsize=30)
+        c(p + ".ld_set", page, "button", 1002, 96, 254, 72, v, key="ld_m_set", cap="cap_setups", tsize=30)
+        c(p + ".ld_places", page, "button", 732, 180, 260, 72, v, key="ld_places", cap="cap_places", tsize=30)
+        c(p + ".ld_up", page, "button", 1002, 180, 254, 72, v, key="ld_up", cap="cap_up", tsize=30)
+        c(p + ".ld_load", page, "button", 732, 264, 260, 176, v, key="ld_load", cap="cap_load", tsize=44)
+        c(p + ".ld_save", page, "button", 1002, 264, 254, 176, v, key="ld_save", cap="cap_save", tsize=44)
+        c(p + ".ld_back", page, "button", 732, 452, 260, 164, v, key="ld_back", cap="cap_back", tsize=34)
+        c(p + ".ld_newdir", page, "button", 1002, 452, 254, 164, v, key="ld_newdir", cap="cap_newdir", tsize=30)
     return L
 
 
-PAGES = ["SCREENS", "PARAMETERS", "MIDI", "LOADER"]
-VIEW_PARAM = {"SCREENS": "v1", "PARAMETERS": "v2", "MIDI": "v3", "LOADER": None}
-VIEWS = {"SCREENS": ["Main", "Loader"], "PARAMETERS": ["Main", "Zoom", "Loader"], "MIDI": ["Main", "Loader"], "LOADER": ["Main"]}
-QLINKS = {"SCREENS": ["ql%d" % i for i in range(1, 9)], "PARAMETERS": ["ql%d" % i for i in range(1, 9)],
-          "MIDI": ["a_ch", "b_ch", "c_ch", "d_ch"], "LOADER": ["ld_sel"]}
+PAGES = ["SCREENS"] + [page_of(m) for m in MACHINES] + ["MIXER", "LOADER"]
+VIEW_PARAM = dict({"SCREENS": "v1", "MIXER": None, "LOADER": None}, **{page_of(m): m + "_v" for m in MACHINES})
+VIEWS = dict({"SCREENS": ["Main", "Loader"], "MIXER": ["Main"], "LOADER": ["Main"]},
+             **{page_of(m): ["Main", "Zoom", "Keys", "Loader"] for m in MACHINES})
+QLINKS = dict({"SCREENS": [m + "_lvl" for m in MACHINES] + [m + "_pan" for m in MACHINES],
+               "MIXER": [m + "_lvl" for m in MACHINES] + [m + "_pan" for m in MACHINES], "LOADER": ["ld_sel"]},
+              **{page_of(m): [ql_key(m, i) for i in range(1, 9)] for m in MACHINES})
+# the loader's controls never take the data wheel's focus, so the wheel always moves the list (ld_sel)
+WHEEL_ONLY = "ld_sel"
 
 
 def in_view(c, page, view):
-    if c["page"] != page:
-        return False
-    if c["view"] == view:
-        return True
-    # the PARAMETERS main controls stay while SCREEN is on, except the buttons under the single screen
-    return page == "PARAMETERS" and view == "Zoom" and c["view"] == "Main" and not c.get("zoom_hide")
+    return c["page"] == page and view in c.get("views", [c.get("view", "Main")])
 
 
 # ================================================================================================ art (VARIANT style)
@@ -268,12 +330,14 @@ def background(L, page, view, path):
         elif c["kind"] == "screen":
             d = ImageDraw.Draw(im)
             d.rectangle([box[0] - 3, box[1] - 3, box[2] + 2, box[3] + 2], fill=(10, 10, 10, 255), outline=(60, 57, 52, 255), width=2)
-        elif c["kind"] == "scroll":
+        elif c["kind"] in ("scroll", "meter"):
             ImageDraw.Draw(im).rounded_rectangle(box, 6, fill=(14, 13, 12, 255))
     if page == "SCREENS" and view == "Main":
         markers(im, MARK_TL)
-    if page == "PARAMETERS" and view == "Zoom":
-        markers(im, MARK_TL2)
+    if page in ("A", "B", "C", "D") and view == "Zoom":
+        markers(im, MARK_ZOOM["ABCD".index(page)])
+    if page == "MIXER":
+        markers(im, MARK_TL3)
     im.convert("RGB").save(path)
 
 
@@ -295,6 +359,52 @@ def text_fits(text, w, size):
     return f.getlength(text) <= w - 16
 
 
+def fader_art(w, h):
+    cap = "art/tiles/fader_cap_%dx44.png" % w
+    im = Image.new("RGBA", (w, 44), (0, 0, 0, 0))
+    shadow(im, (2, 2, w - 2, 38), 8, off=3, blur=3, alpha=160)
+    body(im, (2, 2, w - 2, 38), 8, OFF_TOP, OFF_BOT, OFF_EDGE)
+    ImageDraw.Draw(im).line([(14, 20), (w - 14, 20)], fill=ACC_RGB + (255,), width=4)
+    im.save(os.path.join(ROOT, cap))
+    base = "art/tiles/fader_slot_%dx%d.png" % (w, h)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rounded_rectangle([w // 2 - 8, 0, w // 2 + 8, h - 1], 8, fill=(14, 13, 12, 255))
+    im.save(os.path.join(ROOT, base))
+    return cap, base
+
+
+def pan_art(w, h):
+    cap = "art/tiles/pan_cap_%d.png" % h
+    im = Image.new("RGBA", (40, h), (0, 0, 0, 0))
+    shadow(im, (2, 2, 38, h - 6), 8, off=3, blur=3, alpha=160)
+    body(im, (2, 2, 38, h - 6), 8, OFF_TOP, OFF_BOT, OFF_EDGE)
+    ImageDraw.Draw(im).line([(20, 8), (20, h - 12)], fill=ACC_RGB + (255,), width=4)
+    im.save(os.path.join(ROOT, cap))
+    base = "art/tiles/pan_slot_%dx%d.png" % (w, h)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, h // 2 - 7, w - 1, h // 2 + 7], 7, fill=(14, 13, 12, 255))
+    d.line([(w // 2, h // 2 - 12), (w // 2, h // 2 + 12)], fill=(90, 86, 80, 255), width=2)
+    im.save(os.path.join(ROOT, base))
+    return cap, base
+
+
+def meter_art(w, h, frames=40):
+    """a filmstrip: frame i lit to i/(frames-1), bottom up, accent with a red top"""
+    name = "art/tiles/meter_%dx%d_%d.png" % (w, h, frames)
+    im = Image.new("RGBA", (w, h * frames), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for f in range(frames):
+        y0 = f * h
+        d.rounded_rectangle([0, y0, w - 1, y0 + h - 1], 6, fill=(14, 13, 12, 255))
+        top = int(h - (h - 8) * f / (frames - 1))
+        for y in range(h - 6, top, -7):
+            col = (230, 90, 90, 255) if y < h * 0.18 else ACC_RGB + (255,)
+            d.rectangle([5, y0 + y - 3, w - 6, y0 + y], fill=col)
+    im.save(os.path.join(ROOT, name))
+    return name, frames
+
+
 def build_conf(L, caps, tiles):
     out = ["# FM1EXXL layout. GENERATED by tools/gen.py from art/layout.json (the one placement file; panel editor exports it).",
            "# Look: VARIANT style, accent #b080f5. Text: Meta4MPCXXL sizes (tile rows >= 26 px bold).",
@@ -314,35 +424,41 @@ def build_conf(L, caps, tiles):
         for view in VIEWS[page]:
             when = ("%s:%s" % (vp, view)) if vp else None
             for c in [c for c in L if in_view(c, page, view) and not c.get("hidden")]:
-                if vp and c["view"] != view and not (page == "PARAMETERS" and view == "Zoom"):
-                    continue
                 cx, cy = c["x"] + c["w"] // 2, c["y"] + Y_OFF + c["h"] // 2
                 k = c["kind"]
-                if k == "strip":   # name above, value below (the Q-Link's live name and value)
+                if k == "strip":
                     out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + 34, w=c["w"] - 8, h=44, label="", key=c["name_key"],
                                          box=0, tsize=34, tweight=700, talign="center", tcolor=INK, when=when))
                     out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + 80, w=c["w"] - 8, h=40, label="", key=c["key"],
                                          box=0, tsize=30, tweight=700, talign="center", tcolor=ACC, when=when))
                 elif k == "name_tile":
-                    out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + 28, w=c["w"] - 12, h=42, label="", key=c["name_key"],
+                    out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + c["h"] // 2 - 16, w=c["w"] - 12, h=42, label="", key=c["name_key"],
                                          box=0, tsize=28, tweight=700, talign="center", tcolor=INK, when=when))
-                    out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + 62, w=c["w"] - 12, h=34, label="", key=c["sub_key"],
+                    out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + c["h"] // 2 + 20, w=c["w"] - 12, h=34, label="", key=c["sub_key"],
                                          box=0, tsize=26, tweight=700, talign="center", tcolor=ACC, when=when))
-                    tw, th = c["w"], c["h"]
-                    out.append(conf_line("button", cx=cx, cy=cy, w=tw, h=th, label="", key=c["key"],
-                                         img=tiles(tw, th, False, True), img_on=tiles(tw, th, True, True), when=when))
+                    out.append(conf_line("button", cx=cx, cy=cy, w=c["w"], h=c["h"], label="", key=c["key"],
+                                         img=tiles(c["w"], c["h"], False, True), img_on=tiles(c["w"], c["h"], True, True), when=when))
                 elif k == "screen":
-                    if c.get("key"):   # tap a screen: select that machine (the overlay draws over this plate)
+                    if c.get("key"):
                         out.append(conf_line("button", cx=cx, cy=cy, w=c["w"], h=c["h"], label="", key=c["key"],
                                              img=tiles(c["w"], c["h"], False, True), img_on=tiles(c["w"], c["h"], True, True), when=when))
                 elif k == "value_tile":
-                    out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + c["h"] // 2 - 26, w=c["w"] - 12, h=48, label="",
-                                         key=c["cap"], box=0, tsize=36, tweight=700, talign="center", tcolor=INK, when=when))
-                    out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + c["h"] // 2 + 26, w=c["w"] - 12, h=44, label="",
-                                         key=c["key"], box=0, tsize=34, tweight=700, talign="center", tcolor=ACC, when=when))
+                    if c.get("inline"):
+                        out.append(conf_line("readout", cx=c["x"] + c["w"] // 2 - 50, cy=cy, w=c["w"] // 2, h=44, label="", key=c["cap"],
+                                             box=0, tsize=30, tweight=700, talign="center", tcolor=INK, when=when))
+                        out.append(conf_line("readout", cx=c["x"] + c["w"] - 70, cy=cy, w=120, h=44, label="", key=c["key"],
+                                             box=0, tsize=30, tweight=700, talign="center", tcolor=ACC, when=when))
+                    else:
+                        out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + c["h"] // 2 - 26, w=c["w"] - 12, h=48, label="",
+                                             key=c["cap"], box=0, tsize=36, tweight=700, talign="center", tcolor=INK, when=when))
+                        out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + c["h"] // 2 + 26, w=c["w"] - 12, h=44, label="",
+                                             key=c["key"], box=0, tsize=34, tweight=700, talign="center", tcolor=ACC, when=when))
                 elif k == "text_tile":
                     out.append(conf_line("readout", cx=cx, cy=cy, w=c["w"] - 16, h=c["h"] - 10, label="", key=c["key"], box=0,
                                          tsize=c.get("tsize", 30), tweight=700, talign="center", tcolor=INK, when=when))
+                elif k == "readout":
+                    out.append(conf_line("readout", cx=cx, cy=cy, w=c["w"], h=c["h"], label="", key=c["key"], box=0,
+                                         tsize=c.get("tsize", 30), tweight=700, talign="center", tcolor=ACC, when=when))
                 elif k == "button":
                     cap = c["cap"]
                     if cap in caps and not text_fits(caps[cap], c["w"], c.get("tsize", 30)):
@@ -356,9 +472,17 @@ def build_conf(L, caps, tiles):
                                          key=c["key"], img=tiles(c["w"], th, False), img_on=tiles(c["w"], th, True),
                                          tsize=c.get("tsize", 34), tweight=700, tcolor=INK, talign="center", when=when))
                 elif k == "scroll":
-                    sh = c["h"] - 40   # the slider's touch box is 34 px taller than its track (value text): keep it inside the page
-                    out.append(conf_line("slider_v", cx=cx, cy=c["y"] + Y_OFF + sh // 2, w=c["w"], h=sh, label="", key=c["key"], ns=0, vs=1,
-                                         bw=40, img=scroll_art(c["w"], sh, True), base=scroll_art(c["w"], sh, False), when=when))
+                    sh = c["h"] - 40
+                    out.append(conf_line("slider_v", cx=cx, cy=c["y"] + Y_OFF + sh // 2, w=c["w"], h=sh, label="", key=c["key"], ns=0,
+                                         vs=1, bw=48, img=scroll_art(c["w"], sh, True), base=scroll_art(c["w"], sh, False), when=when))
+                elif k == "fader":
+                    capi, base = fader_art(c["w"], c["h"])
+                    out.append(conf_line("slider_v", cx=cx, cy=cy, w=c["w"], h=c["h"], label="", key=c["key"], ns=0, vs=1,
+                                         bw=c["w"] + 8, img=capi, base=base, when=when))
+                elif k == "pan":
+                    capi, base = pan_art(c["w"], c["h"])
+                    out.append(conf_line("slider_h", cx=cx, cy=cy, w=c["w"], h=c["h"], label="", key=c["key"], ns=0, vs=1,
+                                         bw=c["w"], img=capi, base=base, when=when))
         out.append('qlinks "%s" = %s' % (page, ",".join(QLINKS[page])))
         out.append("")
     return "\n".join(out), problems
@@ -407,7 +531,7 @@ def main():
     with open("docs/layout_map.csv", "w") as f:
         f.write("id,page,view,kind,x,y,w,h,parameter,caption\n")
         for c in L:
-            f.write("%s,%s,%s,%s,%d,%d,%d,%d,%s,%s\n" % (c["id"], c["page"], c["view"], c["kind"], c["x"], c["y"], c["w"], c["h"],
+            f.write("%s,%s,%s,%s,%d,%d,%d,%d,%s,%s\n" % (c["id"], c["page"], "|".join(c.get("views", ["Main"])), c["kind"], c["x"], c["y"], c["w"], c["h"],
                                                           c.get("key", ""), caps.get(c.get("cap", ""), "")))
     # numbered overlays: every control's id on each page and view, to point at one ("move PAR.btn3 to 30,150")
     os.makedirs("docs/overlay", exist_ok=True)

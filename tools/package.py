@@ -42,7 +42,7 @@ def main():
     run([sys.executable, os.path.join(MPC, "release.py"), "--so", "build/arm/fm1exxl.so", "--skin", "build/skin/" + NAME,
          "--entry", "build/pluginlist-entry.xml", "--version", ver, "--extra", "layout/screens.txt:fm1exxl/screens.txt",
          "--user-data", "fm1exxl/user", "--repo", "sunskiefer/FM1EXXL", "--license", "GPL-3.0-or-later", "--id", "fm1exxl",
-         "--about", "Four FM-1 firmwares at once, running natively on the Force, played from the Force's own MIDI by channel, "
+         "--about", "Four FM-1 firmwares at once, running natively on the Force, the selected one played from the Force's pads, "
                     "with their screens on the plugin page and their controls on the Q-Links.", "-o", "dist"])
     made = [f for f in os.listdir(dist) if f.startswith("FM1EXXL-%s" % ver) and f.endswith(".zip") and "engines" not in f]
     if not made:

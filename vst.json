@@ -2,7 +2,7 @@
   "name": "FM1EXXL",
   "vendor": "L'Cronx",
   "uid": "FM1X",
-  "version": 100,
+  "version": 101,
   "so": "fm1exxl.so",
   "params": "params.json",
   "layout": "layout.conf",
@@ -19,8 +19,19 @@
   },
   "build": {
     "root": ".",
-    "sources": ["src/fm1exxl.cc", "src/screens_ovl.c"],
-    "cflags": ["-Isrc", "-O2"],
-    "libs": ["-lm", "-ldl", "-lpthread"]
-  }
+    "sources": [
+      "src/fm1exxl.cc",
+      "src/screens_ovl.c"
+    ],
+    "cflags": [
+      "-Isrc",
+      "-O2"
+    ],
+    "libs": [
+      "-lm",
+      "-ldl",
+      "-lpthread"
+    ]
+  },
+  "skin_post": "tools/skin_post.py"
 }

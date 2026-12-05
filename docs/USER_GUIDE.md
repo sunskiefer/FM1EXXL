@@ -3,50 +3,58 @@
 ## The idea
 
 Four machines, A B C D. Each runs one FM-1 firmware (a groovebox, a drum machine, a synth...), exactly the program that runs
-on the FM-1, compiled for the Force. You play each one on its own MIDI channel, turn its knobs with the Q-Links, press its
-buttons on the PARAMETERS page and watch its own screen on the SCREENS page.
+on the FM-1, compiled for the Force. The Force's pads play the selected machine. Each machine has its own page with the FM-1's
+controls, the MIXER puts the four side by side, and SCREENS shows all four firmware screens.
 
 ## First steps
 
-1. Install the plugin and put the engines pack on a USB drive or SD card (README, "Install").
+1. Install the plugin and put the engines pack on a USB drive, SD card or SSD (README, "Install").
 2. Load FM1EXXL on a track. The four machines start empty: their screens show their letter and EMPTY.
 3. Tap **LOAD / SAVE**. The list opens in the drive's `FM1EXXL` folder (or PLACES when no drive has one). Open
    `engines`, then a letter group (A-C, D-G ...).
 4. Pick the target (**A**, **B**, **C**, **D** or **ALL**), tap a firmware once to highlight it and again (or **LOAD**) to load
    it. The machine's screen shows LOADING, then the firmware's own screen.
-5. **BACK** closes the list. Play notes on the machine's MIDI channel (A = 1 to start).
+5. **BACK** closes the list. Select a machine (tap its screen) and play the Force's pads.
 
-Or load a ready-made setup: **PLACES** > **FACTORY SETUPS** (switch to **SETUPS**), open a folder, tap a setup twice. A factory
-setup loads four firmwares on channels 1-4.
+Or load a ready-made setup: **PLACES** > **FACTORY SETUPS** (switch to **SETUPS**), open a folder, tap a setup twice.
 
 ## Pages
 
-The Force's own page change goes SCREENS > PARAMETERS > MIDI > LOADER.
+The Force's own page change goes SCREENS > A > B > C > D > MIXER > LOADER.
 
-### 1 SCREENS
-- **Q-Link strip** (top): the eight Q-Links of the selected machine, name and value.
-- **The four screens**, live. Tap a screen, or the tile under it, to select that machine. The selected one is outlined in purple.
-- **Machine tiles**: letter and firmware name, version underneath (or EMPTY, LOADING, MISSING, STOPPED).
-- **LOAD / SAVE** opens the loader over this page.
+### SCREENS
+- **Q-Link strip** (top): the four levels (Q-Links 1-4) and the four pans (5-8).
+- **The four screens**, live. Tap a screen, or the tile under it, to select that machine: the Force's pads play it.
+- **Machine tiles**: letter and firmware name; under it PADS PLAY IT (the selected one) or TAP TO PLAY.
+- **LOAD / SAVE** opens the loader over this page (the target is the selected machine).
 
-### 2 PARAMETERS
-- **Q-Link strip**, as on SCREENS.
-- **The 14 firmware buttons** of the selected machine: OCT -, OCT +, FX, SELECT, ENV, LFO, EDIT, GLOBAL, HOME, SAVE, ARP,
-  SEQ, PLAY, REC. A tap presses and releases the button (a hold isn't possible from a tap).
-- **LEVEL**: the selected machine's level (Q-Link 8 turns it).
-- **SCREEN**: shows the selected machine's screen over the middle of the buttons (the buttons under it are hidden while it
-  is on). Tap again to hide it.
+### A, B, C, D (one page per machine, all alike)
+Everything on a machine's page is that machine's own: its own parameters, so automation and MIDI learn stay on it whichever
+machine is selected.
+- **Q-Link strip**: the FM-1's eight controls in the FM-1's order: KNOB 1-4 (named by the firmware when it reports names),
+  SELECT, MASTER (the machine's level), PRESET, ALGO.
+- **The 14 FM-1 buttons**, laid out as on the FM-1: OCT - / OCT + at the left, then FX SEL ENV LFO EDIT GLO and HOME SAVE ARP
+  SEQ PLAY/STOP REC. A tap presses and releases the button.
+- **Machine tile** (bottom left): its firmware; tap it so the Force's pads play this machine.
+- **LEVEL**: the machine's level (Q-Link 6, MASTER, turns it too).
+- **KEYS**: the FM-1's keyboard. Top: the touch row (OP1 OP2 OP3, OP4 OP5, OP6 PIT GLO, MONO POLY, the long bar) and BACK.
+  Bottom: the 16 keys as big pads. Firmwares that read the FM-1's keys respond (X0X does); some play from MIDI only (FMini,
+  Golana, S1Vave). The Q-Link strip stays on top.
+- **LOAD / SAVE**: opens the loader over this page with this machine as the target.
+- **SCREEN**: shows this machine's screen over the middle of the buttons (the four buttons under it are hidden while it is
+  on). Tap again to hide it.
 
-### 3 MIDI
-- **Pickers** (top): A / B / C / D with their channels. Tap one to select that machine.
-- **1-16**: tap a number to give the selected machine that channel. Two machines may share a channel (both play).
-- **Q-Links 1-4** set the channels of A, B, C, D.
+### MIXER
+One channel per machine: its name (tap to select it), **PAN** with its value and a slider, the **level fader** with the
+machine's live meter beside it, **MUTE** and **SOLO** (when any machine is soloed only the soloed ones are heard), and the
+**LEVEL** readout. A muted machine keeps running (its sequencer and screen go on); only its sound is left out.
+Q-Links: the four levels (1-4) and the four pans (5-8).
 
-### 4 LOADER (and LOAD / SAVE on every other page)
+### LOADER (and LOAD / SAVE on SCREENS and the machine pages)
 - **The list**: the folder you are in. Folders end with `>`; `..  BACK` goes up. Tap a folder to open it; tap a file to
-  highlight it, tap it again to load it. The bar at the right, the **data wheel** (touch the bar first) and **Q-Link 1** move
-  through the list one row at a time.
-- **A B C D ALL**: where a firmware or machine file goes. Selecting a machine on another page sets it here too.
+  highlight it, tap it again to load it. The **data wheel**, **Q-Link 1** and the bar at the right move through the list one
+  row at a time (the loader's buttons never take the wheel away from the list).
+- **A B C D ALL**: where a firmware or machine file goes.
 - **FIRMWARES**: the list shows engines (`.fm1x`) and machine files (`.fm1m`). **SETUPS**: setups (`.fm1s`).
 - **PLACES**: the top: FACTORY SETUPS, PLUGIN FOLDER, and every drive the Force has mounted. **UP**: one folder up.
 - **LOAD**: loads the highlighted file. A setup always loads all four machines; a firmware or machine file goes to the target.
@@ -54,32 +62,33 @@ The Force's own page change goes SCREENS > PARAMETERS > MIDI > LOADER.
   setup. Files are named `SETUP 001`, `GHOULBOX 001` and so on, in the folder you are in (from PLACES or FACTORY: in the
   plugin's own folder). There is no limit.
 - **NEW FOLDER**: makes `FOLDER 01` ... in the folder you are in.
-- **BACK**: closes LOAD / SAVE on pages 1-3.
+- **BACK**: closes LOAD / SAVE.
 
 The top line shows the folder, or for a moment what just happened (LOADING ..., SAVED: SETUP 003, MISSING ...).
 
-## Q-Links
+## Q-Links on a machine page
 
 | Q-Link | Does |
 |---|---|
-| 1-4 | the firmware's four knobs (the four values its screen shows; the names follow the firmware) |
-| 5 | the firmware's select knob |
-| 6-7 | the firmware's other two knobs |
-| 8 | the machine's level |
+| 1-4 | KNOB 1-4: the firmware's four knobs under its screen (names follow the firmware) |
+| 5 | SELECT: the firmware's select knob |
+| 6 | MASTER: the machine's level |
+| 7 | PRESET: the firmware's preset knob |
+| 8 | ALGO: the firmware's algorithm knob |
 
 The FM-1's knobs turn endlessly, so a Q-Link turns the firmware's knob by as much as you turn it; the number on the strip is
-the Q-Link's own position (0-127), the firmware's real value is on its screen. On the MIDI page Q-Links 1-4 set the channels,
-on the LOADER page Q-Link 1 moves through the list.
+the Q-Link's own position (0-127), the firmware's real value is on its screen.
 
-## MIDI and tempo
+## Notes and tempo
 
-Notes, CCs, pitch bend and aftertouch go to every machine set to that channel. The Force's tempo and transport go to all four
-as MIDI clock, start and stop, so firmware sequencers that follow MIDI clock run in time with the Force (whether a firmware
-follows the clock is its own setting).
+The plugin track's notes, CCs, pitch bend and aftertouch go to the selected machine. A note that is held while you select
+another machine ends on the machine it started on. The Force's tempo and transport go to all four as MIDI clock, start and
+stop, so firmware sequencers that follow MIDI clock run in time with the Force (whether a firmware follows the clock is its
+own setting).
 
 ## Saving
 
-- **Projects** keep each machine's firmware, channel, level and Q-Links, and the firmware's own memory (sounds, patterns),
+- **Projects** keep each machine's firmware, level, pan, mute, solo and Q-Links, and the firmware's own memory (sounds, patterns),
   in `fm1exxl/user/projects/` of the plugin folder.
 - **Setups and machine files** keep the same, in the folder you save them to.
 - Everything is saved by the firmware's file name. If a firmware isn't found when a project opens (the drive is out), its machine
@@ -89,7 +98,7 @@ follows the clock is its own setting).
 
 - The plugin: `Synths/L'Cronx - VST - FM1EXXL/` (with `fm1exxl/` beside `fm1exxl.so`).
 - `fm1exxl/screens.txt`: where the screens are drawn (page pixels). `screens` = the four, `gap` = space between them, `zoom` =
-  the single one on PARAMETERS. To move them, copy it to `fm1exxl/user/screens.txt` and edit that one (updates keep it),
+  a machine's screen on its own page, `meters` / `meter_w` = the MIXER meters. To move them, copy it to `fm1exxl/user/screens.txt` and edit that one (updates keep it),
   then reload the plugin.
 - `fm1exxl/screens.log`: what the screen drawing found (read it if the screens don't show).
 - `fm1exxl/screens.off`: create this (empty) file to switch the screens off.

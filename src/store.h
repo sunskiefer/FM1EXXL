@@ -19,6 +19,8 @@ struct MachineData {
     int ch = 1;
     float lvl = 0.8f;
     float ql[7] = {0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f};
+    float pan = 0.5f;                 /* MIXER (0.1.1): saved on an "x" line after the "m" line; older files leave the defaults */
+    int mute = 0, solo = 0;
     std::vector<uint8_t> flash;     /* the firmware's own memory, may be empty */
 };
 
@@ -86,6 +88,8 @@ static std::string setup_text(const SetupData &s) {
         snprintf(line, sizeof line, "m %d %d %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %s|%s\n", m.index, m.ch, m.lvl, m.ql[0], m.ql[1],
                  m.ql[2], m.ql[3], m.ql[4], m.ql[5], m.ql[6], m.slug.empty() ? "-" : m.slug.c_str(), m.path.c_str());
         t += line;
+        snprintf(line, sizeof line, "x %d %.4f %d %d\n", m.index, m.pan, m.mute, m.solo);
+        t += line;
     }
     return t;
 }
@@ -100,6 +104,15 @@ static void setup_parse_text(SetupData &s, const char *t) {
         p = e ? e + 1 : p + line.size();
         if (line.compare(0, 5, "name ") == 0) s.name = line.substr(5);
         else if (line.compare(0, 4, "sel ") == 0) s.sel = atoi(line.c_str() + 4) & 3;
+        else if (line.compare(0, 2, "x ") == 0) {
+            int idx, mu, so;
+            float pa;
+            if (sscanf(line.c_str(), "x %d %f %d %d", &idx, &pa, &mu, &so) == 4 && idx >= 0 && idx < 4 && s.m[idx].index == idx) {
+                s.m[idx].pan = pa < 0 ? 0 : pa > 1 ? 1 : pa;
+                s.m[idx].mute = mu != 0;
+                s.m[idx].solo = so != 0;
+            }
+        }
         else if (line.compare(0, 2, "m ") == 0) {
             MachineData m;
             int idx, ch, used = 0;

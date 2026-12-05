@@ -11,7 +11,7 @@
 #define OVL_TILES_W 1280
 #define OVL_TILES_H 628
 #define OVL_LCD 240                 /* an FM-1 screen is 240 x 240 */
-#define OVL_PAGES 2                 /* 0: SCREENS (4 screens), 1: PARAMETERS with SCREEN on (the selected machine's) */
+#define OVL_PAGES 6                 /* 0: SCREENS (4 screens), 1-4: machine A-D's page with SCREEN on, 5: MIXER meters */
 
 typedef struct { uint32_t handle, pitch, fb_id; uint64_t size; uint8_t *map; } ovl_buf_t;
 
@@ -21,6 +21,8 @@ typedef struct {
     void *ctx;
     unsigned (*fetch)(void *ctx, int m, uint16_t *dst);
     int (*selected)(void *ctx);
+    /* the four machines' output peaks since the last call (L, R per machine, 0..1 after level, pan, mute), for the MIXER meters */
+    void (*levels)(void *ctx, float pk[8]);
 } ovl_source_t;
 
 typedef struct {
@@ -39,9 +41,11 @@ typedef struct {
     double ms_avg;
     /* the overlay's box on the page that is shown (page pixels) */
     int pad_x, pad_y, bw, bh;
-    /* the boxes per page (screens.txt): page 0 the 4-screen strip, page 1 the single screen */
+    /* the boxes per page (screens.txt): page 0 the 4-screen strip, pages 1-4 the single screen, page 5 the meters */
     int box[OVL_PAGES][4];
     int gap;                        /* pixels between the 4 screens */
+    int meter_w;                    /* MIXER: one meter's width; the four sit evenly across box[2] */
+    float meter_v[8];               /* MIXER: what the meters show (0..1, falling back slowly) */
     int page;                       /* which page's markers were found */
     int have_page, rot, lw, lh, pw, ph, bufd, pl_x, pl_y;
     unsigned fb_w, fb_h, geom;

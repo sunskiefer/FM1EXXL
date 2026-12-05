@@ -65,8 +65,7 @@ const C=D.controls, CAP=D.captions; let sel=[], snap=2, hist=[], SC=1;
 const pg=document.getElementById('pg'), vw=document.getElementById('vw'), P=document.getElementById('page');
 D.pages.forEach(p=>pg.add(new Option(p,p)));
 function views(){vw.innerHTML='';D.views[pg.value].forEach(v=>vw.add(new Option(v,v)));}
-function inView(c){ if(c.page!==pg.value) return false; if(c.view===vw.value) return true;
-  return pg.value==='PARAMETERS'&&vw.value==='Zoom'&&c.view==='Main'&&!c.zoom_hide; }
+function inView(c){ if(c.page!==pg.value) return false; return (c.views||[c.view||'Main']).indexOf(vw.value)>=0; }
 function label(c){ if(c.cap) return CAP[c.cap]||''; if(c.kind==='strip') return 'Q-LINK '+c.key.slice(2); if(c.kind==='name_tile') return c.key[0].toUpperCase()+'  FIRMWARE';
   if(c.kind==='list') return 'LIST ('+c.rows+' rows)'; if(c.kind==='screen') return 'FM-1 SCREEN'; if(c.kind==='text_tile') return 'FOLDER'; if(c.kind==='value_tile') return (CAP[c.cap]||'')+' / VALUE'; return ''; }
 function draw(){ P.innerHTML=''; C.filter(inView).sort((a,b)=>(a.kind==='tray'?0:1)-(b.kind==='tray'?0:1)).forEach(c=>{

@@ -1,6 +1,25 @@
 # Changelog
 
-## 0.1.0 (2026-12-05), first build, not yet tested on a Force
+## 0.1.1 (2026-12-05), not yet tested on a Force
+
+From the 0.1.0 test on the Force (sound and all four screens worked):
+- **LOAD / SAVE now opens the loader** (0.1.0: nothing happened). LOAD / SAVE, KEYS, SCREEN are taps that switch the view.
+- **The data wheel scrolls the loader list**: the list is one row per wheel click, and the loader's buttons no longer take
+  the wheel's focus away from it.
+- **The Force's pads play the selected machine.** The MIDI page and the per-machine MIDI channels are gone (the Force sends a
+  plugin track's notes on one channel, so all notes reached the same machine). A held note ends on the machine it began on.
+- **One page per machine (A, B, C, D), each with its own parameters**, so automation and MIDI learn stay on that machine:
+  the FM-1's eight controls on the Q-Links in the FM-1's order (KNOB 1-4, SELECT, MASTER, PRESET, ALGO), the 14 buttons laid
+  out as on the FM-1, a machine tile (tap: the pads play it), LEVEL, KEYS, LOAD / SAVE, SCREEN.
+- **KEYS view**: the FM-1's touch row (OP1 OP2 OP3 | OP4 OP5 | OP6 PIT GLO | MONO POLY | bar) and 16 keys as big pads.
+- **MIXER page**: per machine name (select), PAN, level fader, live meter (drawn by the screens overlay, so it is never
+  recorded as automation), MUTE, SOLO, level readout.
+- SCREENS: the Q-Links are the four levels and pans; machine tiles show which machine the pads play.
+- Pages: SCREENS, A, B, C, D, MIXER, LOADER.
+- Projects, setups and machine files also keep pan, mute and solo (0.1.0 files still load).
+- Engines pack unchanged (0.1.0). All 42 firmwares make their own sound; none is MIDI-only, so none was removed.
+
+## 0.1.0 (2026-12-05), first build, tested on a Force: sound and screens work
 
 - Four FM-1 firmwares at once (machines A-D), each running natively on the Force from an engine file (`.fm1x`).
 - 42 engines (the engines pack): every FM-1 firmware that EFM Rack has as a native host build, translated for ARMv7.

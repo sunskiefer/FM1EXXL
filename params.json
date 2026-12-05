@@ -14,93 +14,38 @@
    "refresh_display": true
   },
   {
-   "key": "ql1",
-   "name": "Q-Link 1",
-   "min": 0.0,
-   "max": 1.0,
-   "default": 0.5,
-   "dynamic_name": true,
-   "dynamic_display": true
-  },
-  {
-   "key": "ql2",
-   "name": "Q-Link 2",
-   "min": 0.0,
-   "max": 1.0,
-   "default": 0.5,
-   "dynamic_name": true,
-   "dynamic_display": true
-  },
-  {
-   "key": "ql3",
-   "name": "Q-Link 3",
-   "min": 0.0,
-   "max": 1.0,
-   "default": 0.5,
-   "dynamic_name": true,
-   "dynamic_display": true
-  },
-  {
-   "key": "ql4",
-   "name": "Q-Link 4",
-   "min": 0.0,
-   "max": 1.0,
-   "default": 0.5,
-   "dynamic_name": true,
-   "dynamic_display": true
-  },
-  {
-   "key": "ql5",
-   "name": "Q-Link 5",
-   "min": 0.0,
-   "max": 1.0,
-   "default": 0.5,
-   "dynamic_name": true,
-   "dynamic_display": true
-  },
-  {
-   "key": "ql6",
-   "name": "Q-Link 6",
-   "min": 0.0,
-   "max": 1.0,
-   "default": 0.5,
-   "dynamic_name": true,
-   "dynamic_display": true
-  },
-  {
-   "key": "ql7",
-   "name": "Q-Link 7",
-   "min": 0.0,
-   "max": 1.0,
-   "default": 0.5,
-   "dynamic_name": true,
-   "dynamic_display": true
-  },
-  {
-   "key": "ql8",
-   "name": "Q-Link 8",
-   "min": 0.0,
-   "max": 1.0,
-   "default": 0.5,
-   "dynamic_name": true,
-   "dynamic_display": true
-  },
-  {
-   "key": "a_ch",
-   "name": "A MIDI CH",
-   "min": 1.0,
-   "max": 16.0,
-   "default": 1.0,
-   "display": "int",
-   "refresh_display": true
-  },
-  {
    "key": "a_lvl",
    "name": "A LEVEL",
    "min": 0.0,
    "max": 1.0,
    "default": 0.8,
    "dynamic_display": true
+  },
+  {
+   "key": "a_pan",
+   "name": "A PAN",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_display": true
+  },
+  {
+   "key": "a_mute",
+   "name": "A MUTE",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "a_solo",
+   "name": "A SOLO",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
   },
   {
    "key": "a_sel",
@@ -128,20 +73,549 @@
    "display": "string"
   },
   {
-   "key": "a_chcap",
-   "name": "A CHANNEL",
+   "key": "a_play",
+   "name": "A PLAYS",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
    "display": "string"
   },
   {
-   "key": "b_ch",
-   "name": "B MIDI CH",
-   "min": 1.0,
-   "max": 16.0,
-   "default": 2.0,
-   "display": "int",
+   "key": "a_ql1",
+   "name": "A KNOB 1",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "a_ql2",
+   "name": "A KNOB 2",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "a_ql3",
+   "name": "A KNOB 3",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "a_ql4",
+   "name": "A KNOB 4",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "a_ql5",
+   "name": "A SELECT",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "a_ql7",
+   "name": "A PRESET",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "a_ql8",
+   "name": "A ALGO",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "a_qn1",
+   "name": "A Q-Link 1 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "a_qn2",
+   "name": "A Q-Link 2 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "a_qn3",
+   "name": "A Q-Link 3 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "a_qn4",
+   "name": "A Q-Link 4 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "a_qn5",
+   "name": "A Q-Link 5 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "a_qn6",
+   "name": "A Q-Link 6 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "a_qn7",
+   "name": "A Q-Link 7 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "a_qn8",
+   "name": "A Q-Link 8 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "a_b0",
+   "name": "A OCT -",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_b1",
+   "name": "A OCT +",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_b2",
+   "name": "A FX",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_b3",
+   "name": "A SEL",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_b4",
+   "name": "A ENV",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_b5",
+   "name": "A LFO",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_b6",
+   "name": "A EDIT",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_b7",
+   "name": "A GLO",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_b8",
+   "name": "A HOME",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_b9",
+   "name": "A SAVE",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_b10",
+   "name": "A ARP",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_b11",
+   "name": "A SEQ",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_b12",
+   "name": "A PLAY/STOP",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_b13",
+   "name": "A REC",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k0",
+   "name": "A Key 1",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k1",
+   "name": "A Key 2",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k2",
+   "name": "A Key 3",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k3",
+   "name": "A Key 4",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k4",
+   "name": "A Key 5",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k5",
+   "name": "A Key 6",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k6",
+   "name": "A Key 7",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k7",
+   "name": "A Key 8",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k8",
+   "name": "A Key 9",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k9",
+   "name": "A Key 10",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k10",
+   "name": "A Key 11",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k11",
+   "name": "A Key 12",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k12",
+   "name": "A Key 13",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k13",
+   "name": "A Key 14",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k14",
+   "name": "A Key 15",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k15",
+   "name": "A Key 16",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k16",
+   "name": "A Key 17",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k17",
+   "name": "A Key 18",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k18",
+   "name": "A Key 19",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k19",
+   "name": "A Key 20",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k20",
+   "name": "A Key 21",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k21",
+   "name": "A Key 22",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k22",
+   "name": "A Key 23",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k23",
+   "name": "A Key 24",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k24",
+   "name": "A Key 25",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k25",
+   "name": "A Key 26",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_k26",
+   "name": "A Key 27",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "a_go_ld",
+   "name": "A Load Save",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "a_go_zoom",
+   "name": "A Screen",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "a_go_keys",
+   "name": "A Keys",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "a_v",
+   "name": "A view",
+   "options": [
+    "Main",
+    "Zoom",
+    "Keys",
+    "Loader"
+   ],
+   "default": 0,
    "refresh_display": true
   },
   {
@@ -151,6 +625,32 @@
    "max": 1.0,
    "default": 0.8,
    "dynamic_display": true
+  },
+  {
+   "key": "b_pan",
+   "name": "B PAN",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_display": true
+  },
+  {
+   "key": "b_mute",
+   "name": "B MUTE",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "b_solo",
+   "name": "B SOLO",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
   },
   {
    "key": "b_sel",
@@ -178,20 +678,549 @@
    "display": "string"
   },
   {
-   "key": "b_chcap",
-   "name": "B CHANNEL",
+   "key": "b_play",
+   "name": "B PLAYS",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
    "display": "string"
   },
   {
-   "key": "c_ch",
-   "name": "C MIDI CH",
-   "min": 1.0,
-   "max": 16.0,
-   "default": 3.0,
-   "display": "int",
+   "key": "b_ql1",
+   "name": "B KNOB 1",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "b_ql2",
+   "name": "B KNOB 2",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "b_ql3",
+   "name": "B KNOB 3",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "b_ql4",
+   "name": "B KNOB 4",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "b_ql5",
+   "name": "B SELECT",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "b_ql7",
+   "name": "B PRESET",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "b_ql8",
+   "name": "B ALGO",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "b_qn1",
+   "name": "B Q-Link 1 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "b_qn2",
+   "name": "B Q-Link 2 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "b_qn3",
+   "name": "B Q-Link 3 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "b_qn4",
+   "name": "B Q-Link 4 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "b_qn5",
+   "name": "B Q-Link 5 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "b_qn6",
+   "name": "B Q-Link 6 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "b_qn7",
+   "name": "B Q-Link 7 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "b_qn8",
+   "name": "B Q-Link 8 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "b_b0",
+   "name": "B OCT -",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_b1",
+   "name": "B OCT +",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_b2",
+   "name": "B FX",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_b3",
+   "name": "B SEL",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_b4",
+   "name": "B ENV",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_b5",
+   "name": "B LFO",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_b6",
+   "name": "B EDIT",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_b7",
+   "name": "B GLO",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_b8",
+   "name": "B HOME",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_b9",
+   "name": "B SAVE",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_b10",
+   "name": "B ARP",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_b11",
+   "name": "B SEQ",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_b12",
+   "name": "B PLAY/STOP",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_b13",
+   "name": "B REC",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k0",
+   "name": "B Key 1",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k1",
+   "name": "B Key 2",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k2",
+   "name": "B Key 3",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k3",
+   "name": "B Key 4",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k4",
+   "name": "B Key 5",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k5",
+   "name": "B Key 6",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k6",
+   "name": "B Key 7",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k7",
+   "name": "B Key 8",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k8",
+   "name": "B Key 9",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k9",
+   "name": "B Key 10",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k10",
+   "name": "B Key 11",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k11",
+   "name": "B Key 12",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k12",
+   "name": "B Key 13",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k13",
+   "name": "B Key 14",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k14",
+   "name": "B Key 15",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k15",
+   "name": "B Key 16",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k16",
+   "name": "B Key 17",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k17",
+   "name": "B Key 18",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k18",
+   "name": "B Key 19",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k19",
+   "name": "B Key 20",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k20",
+   "name": "B Key 21",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k21",
+   "name": "B Key 22",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k22",
+   "name": "B Key 23",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k23",
+   "name": "B Key 24",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k24",
+   "name": "B Key 25",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k25",
+   "name": "B Key 26",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_k26",
+   "name": "B Key 27",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "b_go_ld",
+   "name": "B Load Save",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "b_go_zoom",
+   "name": "B Screen",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "b_go_keys",
+   "name": "B Keys",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "b_v",
+   "name": "B view",
+   "options": [
+    "Main",
+    "Zoom",
+    "Keys",
+    "Loader"
+   ],
+   "default": 0,
    "refresh_display": true
   },
   {
@@ -201,6 +1230,32 @@
    "max": 1.0,
    "default": 0.8,
    "dynamic_display": true
+  },
+  {
+   "key": "c_pan",
+   "name": "C PAN",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_display": true
+  },
+  {
+   "key": "c_mute",
+   "name": "C MUTE",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "c_solo",
+   "name": "C SOLO",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
   },
   {
    "key": "c_sel",
@@ -228,20 +1283,549 @@
    "display": "string"
   },
   {
-   "key": "c_chcap",
-   "name": "C CHANNEL",
+   "key": "c_play",
+   "name": "C PLAYS",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
    "display": "string"
   },
   {
-   "key": "d_ch",
-   "name": "D MIDI CH",
-   "min": 1.0,
-   "max": 16.0,
-   "default": 4.0,
-   "display": "int",
+   "key": "c_ql1",
+   "name": "C KNOB 1",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "c_ql2",
+   "name": "C KNOB 2",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "c_ql3",
+   "name": "C KNOB 3",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "c_ql4",
+   "name": "C KNOB 4",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "c_ql5",
+   "name": "C SELECT",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "c_ql7",
+   "name": "C PRESET",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "c_ql8",
+   "name": "C ALGO",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "c_qn1",
+   "name": "C Q-Link 1 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "c_qn2",
+   "name": "C Q-Link 2 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "c_qn3",
+   "name": "C Q-Link 3 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "c_qn4",
+   "name": "C Q-Link 4 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "c_qn5",
+   "name": "C Q-Link 5 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "c_qn6",
+   "name": "C Q-Link 6 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "c_qn7",
+   "name": "C Q-Link 7 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "c_qn8",
+   "name": "C Q-Link 8 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "c_b0",
+   "name": "C OCT -",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_b1",
+   "name": "C OCT +",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_b2",
+   "name": "C FX",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_b3",
+   "name": "C SEL",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_b4",
+   "name": "C ENV",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_b5",
+   "name": "C LFO",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_b6",
+   "name": "C EDIT",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_b7",
+   "name": "C GLO",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_b8",
+   "name": "C HOME",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_b9",
+   "name": "C SAVE",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_b10",
+   "name": "C ARP",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_b11",
+   "name": "C SEQ",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_b12",
+   "name": "C PLAY/STOP",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_b13",
+   "name": "C REC",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k0",
+   "name": "C Key 1",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k1",
+   "name": "C Key 2",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k2",
+   "name": "C Key 3",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k3",
+   "name": "C Key 4",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k4",
+   "name": "C Key 5",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k5",
+   "name": "C Key 6",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k6",
+   "name": "C Key 7",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k7",
+   "name": "C Key 8",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k8",
+   "name": "C Key 9",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k9",
+   "name": "C Key 10",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k10",
+   "name": "C Key 11",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k11",
+   "name": "C Key 12",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k12",
+   "name": "C Key 13",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k13",
+   "name": "C Key 14",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k14",
+   "name": "C Key 15",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k15",
+   "name": "C Key 16",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k16",
+   "name": "C Key 17",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k17",
+   "name": "C Key 18",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k18",
+   "name": "C Key 19",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k19",
+   "name": "C Key 20",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k20",
+   "name": "C Key 21",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k21",
+   "name": "C Key 22",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k22",
+   "name": "C Key 23",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k23",
+   "name": "C Key 24",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k24",
+   "name": "C Key 25",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k25",
+   "name": "C Key 26",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_k26",
+   "name": "C Key 27",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "c_go_ld",
+   "name": "C Load Save",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "c_go_zoom",
+   "name": "C Screen",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "c_go_keys",
+   "name": "C Keys",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "c_v",
+   "name": "C view",
+   "options": [
+    "Main",
+    "Zoom",
+    "Keys",
+    "Loader"
+   ],
+   "default": 0,
    "refresh_display": true
   },
   {
@@ -251,6 +1835,32 @@
    "max": 1.0,
    "default": 0.8,
    "dynamic_display": true
+  },
+  {
+   "key": "d_pan",
+   "name": "D PAN",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_display": true
+  },
+  {
+   "key": "d_mute",
+   "name": "D MUTE",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "d_solo",
+   "name": "D SOLO",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
   },
   {
    "key": "d_sel",
@@ -278,80 +1888,143 @@
    "display": "string"
   },
   {
-   "key": "d_chcap",
-   "name": "D CHANNEL",
+   "key": "d_play",
+   "name": "D PLAYS",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
    "display": "string"
   },
   {
-   "key": "qn1",
-   "name": "Q-Link 1 name",
+   "key": "d_ql1",
+   "name": "D KNOB 1",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "d_ql2",
+   "name": "D KNOB 2",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "d_ql3",
+   "name": "D KNOB 3",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "d_ql4",
+   "name": "D KNOB 4",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "d_ql5",
+   "name": "D SELECT",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "d_ql7",
+   "name": "D PRESET",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "d_ql8",
+   "name": "D ALGO",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "d_qn1",
+   "name": "D Q-Link 1 name",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
    "display": "string"
   },
   {
-   "key": "qn2",
-   "name": "Q-Link 2 name",
+   "key": "d_qn2",
+   "name": "D Q-Link 2 name",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
    "display": "string"
   },
   {
-   "key": "qn3",
-   "name": "Q-Link 3 name",
+   "key": "d_qn3",
+   "name": "D Q-Link 3 name",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
    "display": "string"
   },
   {
-   "key": "qn4",
-   "name": "Q-Link 4 name",
+   "key": "d_qn4",
+   "name": "D Q-Link 4 name",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
    "display": "string"
   },
   {
-   "key": "qn5",
-   "name": "Q-Link 5 name",
+   "key": "d_qn5",
+   "name": "D Q-Link 5 name",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
    "display": "string"
   },
   {
-   "key": "qn6",
-   "name": "Q-Link 6 name",
+   "key": "d_qn6",
+   "name": "D Q-Link 6 name",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
    "display": "string"
   },
   {
-   "key": "qn7",
-   "name": "Q-Link 7 name",
+   "key": "d_qn7",
+   "name": "D Q-Link 7 name",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
    "display": "string"
   },
   {
-   "key": "qn8",
-   "name": "Q-Link 8 name",
+   "key": "d_qn8",
+   "name": "D Q-Link 8 name",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
    "display": "string"
   },
   {
-   "key": "btn0",
-   "name": "OCT -",
+   "key": "d_b0",
+   "name": "D OCT -",
    "min": 0.0,
    "max": 1.0,
    "default": 0.0,
@@ -359,8 +2032,8 @@
    "type": "trigger"
   },
   {
-   "key": "btn1",
-   "name": "OCT +",
+   "key": "d_b1",
+   "name": "D OCT +",
    "min": 0.0,
    "max": 1.0,
    "default": 0.0,
@@ -368,8 +2041,8 @@
    "type": "trigger"
   },
   {
-   "key": "btn2",
-   "name": "FX",
+   "key": "d_b2",
+   "name": "D FX",
    "min": 0.0,
    "max": 1.0,
    "default": 0.0,
@@ -377,8 +2050,8 @@
    "type": "trigger"
   },
   {
-   "key": "btn3",
-   "name": "SELECT",
+   "key": "d_b3",
+   "name": "D SEL",
    "min": 0.0,
    "max": 1.0,
    "default": 0.0,
@@ -386,8 +2059,8 @@
    "type": "trigger"
   },
   {
-   "key": "btn4",
-   "name": "ENV",
+   "key": "d_b4",
+   "name": "D ENV",
    "min": 0.0,
    "max": 1.0,
    "default": 0.0,
@@ -395,8 +2068,8 @@
    "type": "trigger"
   },
   {
-   "key": "btn5",
-   "name": "LFO",
+   "key": "d_b5",
+   "name": "D LFO",
    "min": 0.0,
    "max": 1.0,
    "default": 0.0,
@@ -404,8 +2077,8 @@
    "type": "trigger"
   },
   {
-   "key": "btn6",
-   "name": "EDIT",
+   "key": "d_b6",
+   "name": "D EDIT",
    "min": 0.0,
    "max": 1.0,
    "default": 0.0,
@@ -413,8 +2086,8 @@
    "type": "trigger"
   },
   {
-   "key": "btn7",
-   "name": "GLOBAL",
+   "key": "d_b7",
+   "name": "D GLO",
    "min": 0.0,
    "max": 1.0,
    "default": 0.0,
@@ -422,8 +2095,8 @@
    "type": "trigger"
   },
   {
-   "key": "btn8",
-   "name": "HOME",
+   "key": "d_b8",
+   "name": "D HOME",
    "min": 0.0,
    "max": 1.0,
    "default": 0.0,
@@ -431,8 +2104,8 @@
    "type": "trigger"
   },
   {
-   "key": "btn9",
-   "name": "SAVE",
+   "key": "d_b9",
+   "name": "D SAVE",
    "min": 0.0,
    "max": 1.0,
    "default": 0.0,
@@ -440,8 +2113,8 @@
    "type": "trigger"
   },
   {
-   "key": "btn10",
-   "name": "ARP",
+   "key": "d_b10",
+   "name": "D ARP",
    "min": 0.0,
    "max": 1.0,
    "default": 0.0,
@@ -449,8 +2122,8 @@
    "type": "trigger"
   },
   {
-   "key": "btn11",
-   "name": "SEQ",
+   "key": "d_b11",
+   "name": "D SEQ",
    "min": 0.0,
    "max": 1.0,
    "default": 0.0,
@@ -458,8 +2131,8 @@
    "type": "trigger"
   },
   {
-   "key": "btn12",
-   "name": "PLAY",
+   "key": "d_b12",
+   "name": "D PLAY/STOP",
    "min": 0.0,
    "max": 1.0,
    "default": 0.0,
@@ -467,8 +2140,8 @@
    "type": "trigger"
   },
   {
-   "key": "btn13",
-   "name": "REC",
+   "key": "d_b13",
+   "name": "D REC",
    "min": 0.0,
    "max": 1.0,
    "default": 0.0,
@@ -476,21 +2149,286 @@
    "type": "trigger"
   },
   {
-   "key": "zoom",
-   "name": "Screen",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 0,
+   "key": "d_k0",
+   "name": "D Key 1",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k1",
+   "name": "D Key 2",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k2",
+   "name": "D Key 3",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k3",
+   "name": "D Key 4",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k4",
+   "name": "D Key 5",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k5",
+   "name": "D Key 6",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k6",
+   "name": "D Key 7",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k7",
+   "name": "D Key 8",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k8",
+   "name": "D Key 9",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k9",
+   "name": "D Key 10",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k10",
+   "name": "D Key 11",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k11",
+   "name": "D Key 12",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k12",
+   "name": "D Key 13",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k13",
+   "name": "D Key 14",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k14",
+   "name": "D Key 15",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k15",
+   "name": "D Key 16",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k16",
+   "name": "D Key 17",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k17",
+   "name": "D Key 18",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k18",
+   "name": "D Key 19",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k19",
+   "name": "D Key 20",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k20",
+   "name": "D Key 21",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k21",
+   "name": "D Key 22",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k22",
+   "name": "D Key 23",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k23",
+   "name": "D Key 24",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k24",
+   "name": "D Key 25",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k25",
+   "name": "D Key 26",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_k26",
+   "name": "D Key 27",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "d_go_ld",
+   "name": "D Load Save",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
    "refresh_display": true
   },
   {
-   "key": "ld_open",
-   "name": "Load Save",
+   "key": "d_go_zoom",
+   "name": "D Screen",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "d_go_keys",
+   "name": "D Keys",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "d_v",
+   "name": "D view",
    "options": [
-    "Off",
-    "On"
+    "Main",
+    "Zoom",
+    "Keys",
+    "Loader"
    ],
    "default": 0,
    "refresh_display": true
@@ -502,26 +2440,18 @@
     "Main",
     "Loader"
    ],
-   "default": 0
+   "default": 0,
+   "refresh_display": true
   },
   {
-   "key": "v2",
-   "name": "v2",
-   "options": [
-    "Main",
-    "Zoom",
-    "Loader"
-   ],
-   "default": 0
-  },
-  {
-   "key": "v3",
-   "name": "v3",
-   "options": [
-    "Main",
-    "Loader"
-   ],
-   "default": 0
+   "key": "go_ld",
+   "name": "Load Save",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
   },
   {
    "key": "ld_m_fw",
@@ -714,154 +2644,12 @@
    "key": "ld_sel",
    "name": "List",
    "min": 0.0,
-   "max": 1.0,
+   "max": 499.0,
    "default": 0.0,
+   "display": "int",
    "dynamic_display": true,
+   "nudge_pct": 10,
    "refresh_display": true
-  },
-  {
-   "key": "ch_1",
-   "name": "Channel 1",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 1
-  },
-  {
-   "key": "ch_2",
-   "name": "Channel 2",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 0
-  },
-  {
-   "key": "ch_3",
-   "name": "Channel 3",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 0
-  },
-  {
-   "key": "ch_4",
-   "name": "Channel 4",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 0
-  },
-  {
-   "key": "ch_5",
-   "name": "Channel 5",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 0
-  },
-  {
-   "key": "ch_6",
-   "name": "Channel 6",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 0
-  },
-  {
-   "key": "ch_7",
-   "name": "Channel 7",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 0
-  },
-  {
-   "key": "ch_8",
-   "name": "Channel 8",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 0
-  },
-  {
-   "key": "ch_9",
-   "name": "Channel 9",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 0
-  },
-  {
-   "key": "ch_10",
-   "name": "Channel 10",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 0
-  },
-  {
-   "key": "ch_11",
-   "name": "Channel 11",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 0
-  },
-  {
-   "key": "ch_12",
-   "name": "Channel 12",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 0
-  },
-  {
-   "key": "ch_13",
-   "name": "Channel 13",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 0
-  },
-  {
-   "key": "ch_14",
-   "name": "Channel 14",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 0
-  },
-  {
-   "key": "ch_15",
-   "name": "Channel 15",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 0
-  },
-  {
-   "key": "ch_16",
-   "name": "Channel 16",
-   "options": [
-    "Off",
-    "On"
-   ],
-   "default": 0
   },
   {
    "key": "cap_loadsave",
@@ -875,6 +2663,15 @@
   {
    "key": "cap_screen",
    "name": "SCREEN",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_keys",
+   "name": "KEYS",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
@@ -972,6 +2769,33 @@
    "poll": false
   },
   {
+   "key": "cap_mute",
+   "name": "MUTE",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_solo",
+   "name": "SOLO",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_pan",
+   "name": "PAN",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
    "key": "cap_b0",
    "name": "OCT -",
    "min": 0.0,
@@ -1000,7 +2824,7 @@
   },
   {
    "key": "cap_b3",
-   "name": "SELECT",
+   "name": "SEL",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
@@ -1036,7 +2860,7 @@
   },
   {
    "key": "cap_b7",
-   "name": "GLOBAL",
+   "name": "GLO",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
@@ -1081,7 +2905,7 @@
   },
   {
    "key": "cap_b12",
-   "name": "PLAY",
+   "name": "PLAY/STOP",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
@@ -1098,8 +2922,269 @@
    "poll": false
   },
   {
+   "key": "cap_k1",
+   "name": "OP1",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k3",
+   "name": "OP2",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k5",
+   "name": "OP3",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k8",
+   "name": "OP4",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k10",
+   "name": "OP5",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k13",
+   "name": "OP6",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k15",
+   "name": "PIT",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k17",
+   "name": "GLO",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k20",
+   "name": "MONO",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k22",
+   "name": "POLY",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k25",
+   "name": "BAR",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k0",
+   "name": "1",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k2",
+   "name": "2",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k4",
+   "name": "3",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k6",
+   "name": "4",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k7",
+   "name": "5",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k9",
+   "name": "6",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k11",
+   "name": "7",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k12",
+   "name": "8",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k14",
+   "name": "9",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k16",
+   "name": "10",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k18",
+   "name": "11",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k19",
+   "name": "12",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k21",
+   "name": "13",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k23",
+   "name": "14",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k24",
+   "name": "15",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_k26",
+   "name": "16",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
    "key": "cap_a",
    "name": "A",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_a_lvl",
+   "name": "A LEVEL",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_a_pan",
+   "name": "A PAN",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
@@ -1116,8 +3201,44 @@
    "poll": false
   },
   {
+   "key": "cap_b_lvl",
+   "name": "B LEVEL",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_b_pan",
+   "name": "B PAN",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
    "key": "cap_c",
    "name": "C",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_c_lvl",
+   "name": "C LEVEL",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_c_pan",
+   "name": "C PAN",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
@@ -1134,8 +3255,8 @@
    "poll": false
   },
   {
-   "key": "cap_n1",
-   "name": "1",
+   "key": "cap_d_lvl",
+   "name": "D LEVEL",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,
@@ -1143,134 +3264,8 @@
    "poll": false
   },
   {
-   "key": "cap_n2",
-   "name": "2",
-   "min": 0.0,
-   "max": 0.0,
-   "default": 0.0,
-   "display": "string",
-   "poll": false
-  },
-  {
-   "key": "cap_n3",
-   "name": "3",
-   "min": 0.0,
-   "max": 0.0,
-   "default": 0.0,
-   "display": "string",
-   "poll": false
-  },
-  {
-   "key": "cap_n4",
-   "name": "4",
-   "min": 0.0,
-   "max": 0.0,
-   "default": 0.0,
-   "display": "string",
-   "poll": false
-  },
-  {
-   "key": "cap_n5",
-   "name": "5",
-   "min": 0.0,
-   "max": 0.0,
-   "default": 0.0,
-   "display": "string",
-   "poll": false
-  },
-  {
-   "key": "cap_n6",
-   "name": "6",
-   "min": 0.0,
-   "max": 0.0,
-   "default": 0.0,
-   "display": "string",
-   "poll": false
-  },
-  {
-   "key": "cap_n7",
-   "name": "7",
-   "min": 0.0,
-   "max": 0.0,
-   "default": 0.0,
-   "display": "string",
-   "poll": false
-  },
-  {
-   "key": "cap_n8",
-   "name": "8",
-   "min": 0.0,
-   "max": 0.0,
-   "default": 0.0,
-   "display": "string",
-   "poll": false
-  },
-  {
-   "key": "cap_n9",
-   "name": "9",
-   "min": 0.0,
-   "max": 0.0,
-   "default": 0.0,
-   "display": "string",
-   "poll": false
-  },
-  {
-   "key": "cap_n10",
-   "name": "10",
-   "min": 0.0,
-   "max": 0.0,
-   "default": 0.0,
-   "display": "string",
-   "poll": false
-  },
-  {
-   "key": "cap_n11",
-   "name": "11",
-   "min": 0.0,
-   "max": 0.0,
-   "default": 0.0,
-   "display": "string",
-   "poll": false
-  },
-  {
-   "key": "cap_n12",
-   "name": "12",
-   "min": 0.0,
-   "max": 0.0,
-   "default": 0.0,
-   "display": "string",
-   "poll": false
-  },
-  {
-   "key": "cap_n13",
-   "name": "13",
-   "min": 0.0,
-   "max": 0.0,
-   "default": 0.0,
-   "display": "string",
-   "poll": false
-  },
-  {
-   "key": "cap_n14",
-   "name": "14",
-   "min": 0.0,
-   "max": 0.0,
-   "default": 0.0,
-   "display": "string",
-   "poll": false
-  },
-  {
-   "key": "cap_n15",
-   "name": "15",
-   "min": 0.0,
-   "max": 0.0,
-   "default": 0.0,
-   "display": "string",
-   "poll": false
-  },
-  {
-   "key": "cap_n16",
-   "name": "16",
+   "key": "cap_d_pan",
+   "name": "D PAN",
    "min": 0.0,
    "max": 0.0,
    "default": 0.0,

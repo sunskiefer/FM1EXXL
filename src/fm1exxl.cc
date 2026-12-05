@@ -35,8 +35,17 @@ extern "C" {
 #include "font5x7.h"
 
 #define SR 44100
-static const int ROLE_OF_QL[7] = {3, 4, 5, 6, 2, 0, 1};   /* Q-Links 1-4: the four knobs under the screen, 5 select, 6-7 the others */
+/* the FM-1's eight controls on the Q-Links, in the FM-1's order: KNOB 1-4 (under the screen), SELECT, MASTER, PRESET, ALGO.
+ * Seven are firmware encoders (by role: 0 SELECT, 1 ALGORITHM, 2 PRESETS, 3-6 KNOB 1-4); MASTER is the machine's level. */
+enum { Q_MASTER = 5 };
+static const int SLOT_OF_QL[8] = {0, 1, 2, 3, 4, -1, 5, 6};   /* Q-Link -> the machine's encoder slot */
+static const int ROLE_OF_SLOT[7] = {3, 4, 5, 6, 0, 2, 1};
+static const char *const QL_FALLBACK[8] = {"KNOB 1", "KNOB 2", "KNOB 3", "KNOB 4", "SELECT", "MASTER", "PRESET", "ALGO"};
 static const char *const MNAME = "ABCD";
+/* every machine has its own block of parameters (params.json: A's, then B's ...); S = one block */
+#define S (P_B_LVL - P_A_LVL)
+static inline int mp(int m, int a_param) { return a_param + m * S; }
+static const int QL_P[8] = {P_A_QL1, P_A_QL2, P_A_QL3, P_A_QL4, P_A_QL5, P_A_LVL, P_A_QL7, P_A_QL8};   /* A's Q-Link 1-8 */
 enum { LD_ROWS = 7 };
 
 static double now_s() { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec + t.tv_nsec * 1e-9; }
@@ -75,8 +84,13 @@ struct Machine {
     float acc[7] = {0};
     std::string slug, path, name;             /* what this machine runs (or should run) */
     char status[24] = "EMPTY";               /* EMPTY / LOADING / MISSING / STOPPED, or "" while running */
+    float pan = 0.5f;
+    bool mute = false, solo = false;
     int hold[14] = {0};                       /* firmware buttons: ms they stay down at least */
     bool up_asked[14] = {false};
+    int khold[27] = {0};                      /* the keyboard (KEYS view), the same way */
+    bool kup[27] = {false};
+    bool zoom = false, keys = false;          /* its page: SCREEN on, KEYS on */
     char lab[7][24] = {{0}};
     int epoch = -1;
 };
@@ -138,6 +152,13 @@ struct Plug {
     /* MIDI clock from the host's song position */
     bool was_playing = false;
     double next_pulse = -1;
+    /* the loader over SCREENS and the machine pages (v1 and a_v.. follow it) */
+    bool ld_open = false;
+    /* which machine got each held note (channel, note), so a note ends where it began after the selection changed */
+    int8_t note_owner[16][128];
+    int label_turn = 0;
+    /* MIXER meters: output peaks per machine (L, R), held until the overlay reads them */
+    float peak[8] = {0};
     /* project */
     char project_id[24] = {0};
     double t_create = 0;
@@ -164,8 +185,7 @@ struct Plug {
         set_opt(P_SEL, sel);
         for (int k = 0; k < 4; k++) set_opt(P_A_SEL + k * (P_B_SEL - P_A_SEL), k == sel);
         set_target(sel);
-        for (int c = 1; c <= 16; c++) set_opt(P_CH_1 + c - 1, M[sel].ch == c);
-        for (int q = 0; q < 8; q++) { changed(P_QL1 + q); changed(P_QN1 + q); }
+        for (int k = 0; k < 4; k++) changed(mp(k, P_A_PLAY));
         bump();
     }
     void set_target(int t) {   /* 0..3 = A..D, 4 = ALL */
@@ -179,10 +199,8 @@ struct Plug {
     }
     bool setups_mode() const { return pv[P_LD_M_SET] > 0.5f; }
     void views() {
-        bool ld = pv[P_LD_OPEN] > 0.5f, z = pv[P_ZOOM] > 0.5f;
-        set_opt(P_V1, ld ? 1 : 0);
-        set_opt(P_V2, ld ? 2 : z ? 1 : 0);
-        set_opt(P_V3, ld ? 1 : 0);
+        set_opt(P_V1, ld_open ? 1 : 0);
+        for (int m = 0; m < 4; m++) set_opt(mp(m, P_A_V), ld_open ? 3 : M[m].keys ? 2 : M[m].zoom ? 1 : 0);
         bump();
     }
 
@@ -200,8 +218,8 @@ struct Plug {
         M[m].path = path;
         M[m].name = engine_display(slug);
         snprintf(M[m].status, sizeof M[m].status, "LOADING");
-        changed(P_A_CAP + m * (P_B_SEL - P_A_SEL));
-        changed(P_A_VER + m * (P_B_SEL - P_A_SEL));
+        changed(mp(m, P_A_CAP));
+        changed(mp(m, P_A_VER));
         post(j);
         bump();
     }
@@ -231,40 +249,42 @@ struct Plug {
             int base = m * (P_B_SEL - P_A_SEL);
             changed(P_A_CAP + base);
             changed(P_A_VER + base);
-            if (m == sel) for (int q = 0; q < 8; q++) { changed(P_QL1 + q); changed(P_QN1 + q); }
+            for (int q = 0; q < 8; q++) { changed(mp(m, QL_P[q])); changed(mp(m, P_A_QN1) + q); }
             bump();
         }
     }
 
-    void ql_set(int q, float v) {
-        Machine &mc = M[sel];
-        if (q == 7) { mc.lvl = v; pv[P_A_LVL + sel * (P_B_SEL - P_A_SEL)] = v; changed(P_A_LVL + sel * (P_B_SEL - P_A_SEL)); return; }
-        float d = (v - mc.ql[q]) * 127.0f + mc.acc[q];
+    void ql_set(int m, int q, float v) {
+        Machine &mc = M[m];
+        if (q == Q_MASTER) { mc.lvl = v; pv[mp(m, P_A_LVL)] = v; return; }
+        const int k = SLOT_OF_QL[q];
+        float d = (v - mc.ql[k]) * 127.0f + mc.acc[k];
         int steps = (int)d;
-        mc.acc[q] = d - (float)steps;
-        mc.ql[q] = v;
-        if (mc.fw && !mc.fw->dead()) mc.fw->turn(ROLE_OF_QL[q], steps);
+        mc.acc[k] = d - (float)steps;
+        mc.ql[k] = v;
+        pv[mp(m, QL_P[q])] = v;
+        if (mc.fw && !mc.fw->dead()) mc.fw->turn(ROLE_OF_SLOT[k], steps);
     }
-    void ql_name(int q, char *buf, int n) {
-        if (q == 7) { snprintf(buf, n, "LEVEL"); return; }
-        Machine &mc = M[sel];
-        const char *l = mc.lab[q];
-        if (l[0]) snprintf(buf, n, "%s", l);
-        else snprintf(buf, n, q == 4 ? "SELECT" : "ENC %d", q + 1);
+    void ql_name(int m, int q, char *buf, int n) {
+        const int k = SLOT_OF_QL[q];
+        const char *l = k >= 0 ? M[m].lab[k] : "";
+        snprintf(buf, n, "%s", l[0] ? l : QL_FALLBACK[q]);
     }
-    void refresh_labels() {
-        Machine &mc = M[sel];
+    float ql_value(int m, int q) { return q == Q_MASTER ? M[m].lvl : M[m].ql[SLOT_OF_QL[q]]; }
+    void refresh_labels() {   /* one machine per call, in turn */
+        const int m = label_turn = (label_turn + 1) & 3;
+        Machine &mc = M[m];
         if (!mc.fw || mc.fw->dead()) return;
         int e = mc.fw->labels_epoch();
         if (e == mc.epoch) return;
         mc.epoch = e;
         for (int q = 0; q < 7; q++) {
             char l[24];
-            mc.fw->label(ROLE_OF_QL[q], l, sizeof l);
+            mc.fw->label(ROLE_OF_SLOT[q], l, sizeof l);
             std::string u = upper(l);
             snprintf(mc.lab[q], sizeof mc.lab[q], "%s", u.c_str());
         }
-        for (int q = 0; q < 8; q++) { changed(P_QL1 + q); changed(P_QN1 + q); }
+        for (int q = 0; q < 8; q++) { changed(mp(m, QL_P[q])); changed(mp(m, P_A_QN1) + q); }
         bump();
     }
 
@@ -345,7 +365,7 @@ struct Plug {
         ld_cur = n ? std::max(0, std::min(n - 1, c)) : 0;
         if (ld_cur < ld_top) ld_top = ld_cur;
         if (ld_cur >= ld_top + LD_ROWS) ld_top = ld_cur - LD_ROWS + 1;
-        float v = n > 1 ? (float)ld_cur / (float)(n - 1) : 0.0f;
+        float v = (float)ld_cur;
         pthread_mutex_unlock(&ld_mu);
         pv[P_LD_SEL] = v;
         ld_sel_last = v;
@@ -410,6 +430,7 @@ struct Plug {
             d.path = M[m].path;
             d.ch = M[m].ch;
             d.lvl = M[m].lvl;
+            d.pan = M[m].pan; d.mute = M[m].mute; d.solo = M[m].solo;
             for (int q = 0; q < 7; q++) d.ql[q] = M[m].ql[q];
             if (with_flash && M[m].fw && !M[m].fw->dead() && !M[m].status[0]) {
                 uint8_t *b; uint32_t n;
@@ -758,6 +779,10 @@ static unsigned ovl_fetch(void *ctx, int m, uint16_t *dst) {
     return q;
 }
 static int ovl_selected(void *ctx) { return ((Plug *)ctx)->sel; }
+static void ovl_levels(void *ctx, float pk[8]) {   /* a harmless race with render: a meter may miss one block's peak */
+    Plug *s = (Plug *)ctx;
+    for (int i = 0; i < 8; i++) { pk[i] = s->peak[i]; s->peak[i] = 0; }
+}
 
 /* ------------------------------------------------------------------------------------------------ the engine interface */
 static void *create(const char *data_dir) {
@@ -776,15 +801,13 @@ static void *create(const char *data_dir) {
     s->pv[P_LD_M_FW] = 1;
     s->pv[P_A_SEL] = 1;
     s->pv[P_LD_T_A] = 1;
-    s->pv[P_CH_1] = 1;
-    for (int q = 0; q < 8; q++) s->pv[P_QL1 + q] = 0.5f;
+    memset(s->note_owner, -1, sizeof s->note_owner);
     for (int m = 0; m < 4; m++) {
         s->M[m].ch = m + 1;
-        int b = m * (P_B_SEL - P_A_SEL);
-        s->pv[P_A_CH + b] = (float)(m + 1);
-        s->pv[P_A_LVL + b] = 0.8f;
+        for (int q = 0; q < 8; q++) s->pv[mp(m, QL_P[q])] = 0.5f;
+        s->pv[mp(m, P_A_LVL)] = 0.8f;
+        s->pv[mp(m, P_A_PAN)] = 0.5f;
     }
-    s->pv[P_QL8] = 0.8f;
     unsigned long long r = (unsigned long long)time(nullptr) ^ ((unsigned long long)getpid() << 20) ^ (unsigned long long)(uintptr_t)s;
     snprintf(s->project_id, sizeof s->project_id, "%016llx", r * 0x9E3779B97F4A7C15ULL);
     pthread_create(&s->worker, nullptr, worker_main, s);
@@ -794,7 +817,7 @@ static void *create(const char *data_dir) {
     if (start == "places:" && is_dir(s->dir + "/engines")) { start = s->dir + "/engines"; root = start; }
     s->go(start, root);
     for (int m = 0; m < 4; m++) s->placeholder(m);
-    ovl_source_t src = {s, ovl_fetch, ovl_selected};
+    ovl_source_t src = {s, ovl_fetch, ovl_selected, ovl_levels};
     screens_start(&s->ovl, s->dir.c_str(), src);
     return s;
 }
@@ -817,8 +840,23 @@ static void midi(void *inst, const uint8_t *msg, int len) {
     if (len < 1) return;
     if (msg[0] >= 0xf8) { s->realtime(msg[0]); return; }
     if (msg[0] < 0x80 || msg[0] >= 0xf0) return;
-    int ch = (msg[0] & 15) + 1;
-    for (int m = 0; m < 4; m++) if (s->M[m].ch == ch) s->midi_to(m, msg, len);
+    /* the plugin track's notes (the Force's pads) play the selected machine; a note ends on the machine it began on */
+    const int st = msg[0] & 0xf0, ch = msg[0] & 15;
+    if ((st == 0x80 || st == 0x90) && len >= 3) {
+        const int note = msg[1] & 0x7f;
+        const bool on = st == 0x90 && msg[2] > 0;
+        if (on) { s->note_owner[ch][note] = (int8_t)s->sel; s->midi_to(s->sel, msg, len); return; }
+        const int m = s->note_owner[ch][note] >= 0 ? s->note_owner[ch][note] : s->sel;
+        s->note_owner[ch][note] = -1;
+        s->midi_to(m, msg, len);
+        return;
+    }
+    if (st == 0xb0 && len >= 3 && (msg[1] == 120 || msg[1] == 123)) {   /* all sound / notes off: every machine */
+        for (int m = 0; m < 4; m++) s->midi_to(m, msg, len);
+        memset(s->note_owner[ch], -1, sizeof s->note_owner[ch]);
+        return;
+    }
+    s->midi_to(s->sel, msg, len);
 }
 
 static bool tap(Plug *s, int p, float v) {   /* a trigger fires once per tap (a tap can arrive as several writes) */
@@ -838,36 +876,44 @@ static void set_param(void *inst, const char *key, const char *val) {
     for (int i = 0; i < P_COUNT; i++) if (!strcmp(PKEY[i], key)) { p = i; break; }
     if (p < 0) return;
     float v = (float)atof(val);
-    const int stride = P_B_SEL - P_A_SEL;
     if (p == P_SEL) { s->select((int)lroundf(v)); return; }
-    if (p >= P_QL1 && p <= P_QL8) { s->pv[p] = v; s->ql_set(p - P_QL1, v); return; }
-    if (p >= P_A_CH && p < P_A_CH + 4 * stride) {
-        int m = (p - P_A_CH) / stride, f = (p - P_A_CH) % stride;
-        if (f == P_A_CH - P_A_CH) {
-            int c = std::max(1, std::min(16, (int)lroundf(v)));
-            s->M[m].ch = c; s->pv[p] = (float)c;
-            s->changed(P_A_CHCAP + m * stride);
-            if (m == s->sel) for (int k = 1; k <= 16; k++) s->set_opt(P_CH_1 + k - 1, k == c);
-            s->bump();
-        } else if (f == P_A_LVL - P_A_CH) {
-            s->M[m].lvl = v; s->pv[p] = v;
-            if (m == s->sel) { s->pv[P_QL8] = v; s->changed(P_QL8); }
-        } else if (f == P_A_SEL - P_A_CH) {
+    if (p >= P_A_LVL && p < P_A_LVL + 4 * S) {   /* a machine's own parameters */
+        const int m = (p - P_A_LVL) / S, f = p - m * S;
+        Machine &mc = s->M[m];
+        if (f == P_A_LVL) { mc.lvl = std::max(0.0f, std::min(1.0f, v)); s->pv[p] = mc.lvl; return; }
+        if (f == P_A_PAN) { mc.pan = std::max(0.0f, std::min(1.0f, v)); s->pv[p] = mc.pan; return; }
+        if (f == P_A_MUTE) { mc.mute = v >= 0.5f; s->pv[p] = mc.mute; return; }
+        if (f == P_A_SOLO) { mc.solo = v >= 0.5f; s->pv[p] = mc.solo; return; }
+        if (f == P_A_SEL) {
             if (v >= 0.5f || m == s->sel) s->select(v >= 0.5f ? m : s->sel);
             if (m == s->sel) { s->pv[p] = 1; s->changed(p); }
+            return;
         }
+        for (int q = 0; q < 8; q++) if (f == QL_P[q]) { s->ql_set(m, q, v); return; }
+        if (f >= P_A_B0 && f <= P_A_B13) {
+            const int b = f - P_A_B0;
+            if (v >= 0.5f) { if (mc.fw && !mc.fw->dead()) mc.fw->button(b, true); mc.hold[b] = 60; mc.up_asked[b] = false; }
+            else mc.up_asked[b] = true;
+            return;
+        }
+        if (f >= P_A_K0 && f <= P_A_K26) {   /* the FM-1 keyboard (KEYS view) */
+            const int k = f - P_A_K0;
+            if (v >= 0.5f) { if (mc.fw && !mc.fw->dead()) mc.fw->key(k, true); mc.khold[k] = 90; mc.kup[k] = false; }
+            else mc.kup[k] = true;
+            return;
+        }
+        /* the page buttons: each tap flips its view (the host sends 1 on the tap and 0 when the button lets go) */
+        if (f == P_A_GO_LD) {
+            if (tap(s, p, v)) { s->ld_open = !s->ld_open; if (s->ld_open) { s->set_target(m); s->list_now(); } s->views(); }
+            return;
+        }
+        if (f == P_A_GO_ZOOM) { if (tap(s, p, v)) { mc.zoom = !mc.zoom; mc.keys = false; s->views(); } return; }
+        if (f == P_A_GO_KEYS) { if (tap(s, p, v)) { mc.keys = !mc.keys; mc.zoom = false; s->views(); } return; }
+        if (f == P_A_V) { s->views(); return; }   /* the plugin decides the views */
         return;
     }
-    if (p >= P_BTN0 && p <= P_BTN13) {
-        int b = p - P_BTN0;
-        Machine &mc = s->M[s->sel];
-        if (v >= 0.5f) { if (mc.fw) mc.fw->button(b, true); mc.hold[b] = 60; mc.up_asked[b] = false; }
-        else mc.up_asked[b] = true;
-        return;
-    }
-    if (p == P_ZOOM) { s->pv[p] = v >= 0.5f; s->views(); return; }
-    if (p == P_LD_OPEN) { s->pv[p] = v >= 0.5f; if (v >= 0.5f) s->list_now(); s->views(); return; }
-    if (p == P_V1 || p == P_V2 || p == P_V3) { s->views(); return; }   /* the plugin decides the views */
+    if (p == P_GO_LD) { if (tap(s, p, v)) { s->ld_open = !s->ld_open; if (s->ld_open) { s->set_target(s->sel); s->list_now(); } s->views(); } return; }
+    if (p == P_V1) { s->views(); return; }   /* the plugin decides the views */
     if (p == P_LD_M_FW || p == P_LD_M_SET) {
         bool set = (p == P_LD_M_SET) == (v >= 0.5f);
         s->set_opt(P_LD_M_SET, set); s->set_opt(P_LD_M_FW, !set);
@@ -882,30 +928,12 @@ static void set_param(void *inst, const char *key, const char *val) {
     if (p == P_LD_LOAD) { if (tap(s, p, v)) s->load_selected(); return; }
     if (p == P_LD_SAVE) { if (tap(s, p, v)) s->save(); return; }
     if (p == P_LD_NEWDIR) { if (tap(s, p, v)) s->new_folder(); return; }
-    if (p == P_LD_BACK) { if (tap(s, p, v)) { s->pv[P_LD_OPEN] = 0; s->changed(P_LD_OPEN); s->views(); } return; }
+    if (p == P_LD_BACK) { if (tap(s, p, v)) { s->ld_open = false; s->views(); } return; }
     if (p >= P_LD_ROW_1 && p <= P_LD_ROW_7) { if (tap(s, p, v)) s->row_tap(p - P_LD_ROW_1); return; }
     if (p == P_LD_SEL) {
-        /* the list's scroll bar, Q-Link and data wheel: a small move steps one row, a big one (a touch on the bar) jumps */
-        int n = s->count();
-        if (n < 1) return;
-        float d = v - s->ld_sel_last;
-        pthread_mutex_lock(&s->ld_mu);
-        int cur = s->ld_cur;
-        pthread_mutex_unlock(&s->ld_mu);
-        int to = cur;
-        if (fabsf(d) * (float)(n - 1) >= 1.5f) to = (int)lroundf(v * (float)(n - 1));
-        else if (d > 1e-5f) to = cur + 1;
-        else if (d < -1e-5f) to = cur - 1;
-        s->cursor(to, true);
-        return;
-    }
-    if (p >= P_CH_1 && p <= P_CH_16) {
-        int c = p - P_CH_1 + 1;
-        int m = s->sel;
-        if (v >= 0.5f) { s->M[m].ch = c; s->pv[P_A_CH + m * stride] = (float)c; s->changed(P_A_CH + m * stride); s->changed(P_A_CHCAP + m * stride); }
-        for (int k = 1; k <= 16; k++) s->set_opt(P_CH_1 + k - 1, k == s->M[m].ch);
-        s->changed(p);
-        s->bump();
+        /* the list's row: the data wheel and the Q-Link step it one row a click (an int list), the scroll bar jumps */
+        if (s->count() < 1) return;
+        s->cursor((int)lroundf(v), true);
         return;
     }
 }
@@ -917,7 +945,7 @@ static int get_param(void *inst, const char *key, char *buf, int n) {
         SetupData d = s->snapshot(15, true);
         d.kind = FILE_PROJECT;
         d.name = s->project_id;
-        std::string t = "FM1EXXL 1\nid " + std::string(s->project_id) + "\nzoom " + std::to_string((int)(s->pv[P_ZOOM] > 0.5f)) + "\n" +
+        std::string t = "FM1EXXL 1\nid " + std::string(s->project_id) + "\nzoom " + std::to_string((int)s->M[0].zoom | (int)s->M[1].zoom << 1 | (int)s->M[2].zoom << 2 | (int)s->M[3].zoom << 3) + "\n" +
                         setup_text(d);
         Job *j = new Job();   /* the firmwares' own memory goes to a file of the plugin's, named by this project's id */
         j->type = Job::SAVE;
@@ -940,7 +968,6 @@ static int get_param(void *inst, const char *key, char *buf, int n) {
     int p = -1;
     for (int i = 0; i < P_COUNT; i++) if (!strcmp(PKEY[i], base)) { p = i; break; }
     if (p < 0) return 0;
-    const int stride = P_B_SEL - P_A_SEL;
     if (suffix == 3) {
         if (p < P_LD_ROW_1 || p > P_LD_ROW_7) return 0;
         pthread_mutex_lock(&s->ld_mu);
@@ -948,31 +975,38 @@ static int get_param(void *inst, const char *key, char *buf, int n) {
         pthread_mutex_unlock(&s->ld_mu);
         return snprintf(buf, n, "%d", on);
     }
-    if (p >= P_QL1 && p <= P_QL8) {
-        int q = p - P_QL1;
-        if (suffix == 2) { s->ql_name(q, buf, n); return (int)strlen(buf); }
-        if (suffix == 1) {
-            if (q == 7) return snprintf(buf, n, "%d%%", (int)lroundf(s->M[s->sel].lvl * 100));
-            return snprintf(buf, n, "%d", (int)lroundf(s->M[s->sel].ql[q] * 127));
-        }
-        return snprintf(buf, n, "%g", q == 7 ? s->M[s->sel].lvl : s->M[s->sel].ql[q]);
-    }
-    if (p >= P_QN1 && p <= P_QN8) {
-        char t[32];
-        s->ql_name(p - P_QN1, t, sizeof t);
-        return snprintf(buf, n, "%s", clip(t, 8).c_str());
-    }
-    if (p >= P_A_CH && p < P_A_CH + 4 * stride) {
-        int m = (p - P_A_CH) / stride, f = (p - P_A_CH) % stride;
+    if (p >= P_A_LVL && p < P_A_LVL + 4 * S) {
+        const int m = (p - P_A_LVL) / S, f = p - m * S;
         Machine &mc = s->M[m];
-        if (f == P_A_CH - P_A_CH) return snprintf(buf, n, "%d", mc.ch);
-        if (f == P_A_LVL - P_A_CH) return suffix == 1 ? snprintf(buf, n, "%d%%", (int)lroundf(mc.lvl * 100)) : snprintf(buf, n, "%g", mc.lvl);
-        if (f == P_A_SEL - P_A_CH) return snprintf(buf, n, "%d", m == s->sel);
-        if (f == P_A_CHCAP - P_A_CH) return snprintf(buf, n, "%c  CH %d", MNAME[m], mc.ch);
+        for (int q = 0; q < 8; q++)
+            if (f == QL_P[q]) {
+                if (suffix == 2) { s->ql_name(m, q, buf, n); return (int)strlen(buf); }
+                if (suffix == 1) return q == Q_MASTER ? snprintf(buf, n, "%d%%", (int)lroundf(mc.lvl * 100))
+                                                      : snprintf(buf, n, "%d", (int)lroundf(s->ql_value(m, q) * 127));
+                return snprintf(buf, n, "%g", s->ql_value(m, q));
+            }
+        if (f >= P_A_QN1 && f <= P_A_QN8) {
+            char t[32];
+            s->ql_name(m, f - P_A_QN1, t, sizeof t);
+            return snprintf(buf, n, "%s", clip(t, 8).c_str());
+        }
+        if (f == P_A_PAN) {
+            if (suffix != 1) return snprintf(buf, n, "%g", mc.pan);
+            int pc = (int)lroundf((mc.pan - 0.5f) * 200.0f);
+            return pc == 0 ? snprintf(buf, n, "C") : snprintf(buf, n, "%c %d", pc < 0 ? 'L' : 'R', abs(pc));
+        }
+        if (f == P_A_MUTE) return snprintf(buf, n, "%d", (int)mc.mute);
+        if (f == P_A_SOLO) return snprintf(buf, n, "%d", (int)mc.solo);
+        if (f == P_A_SEL) return snprintf(buf, n, "%d", m == s->sel);
+        if (f == P_A_PLAY) return snprintf(buf, n, "%s", m == s->sel ? "PADS PLAY IT" : "TAP TO PLAY");
         std::string b, v;
         split_name(mc.slug.empty() ? std::string("") : mc.name, b, v);
-        if (f == P_A_CAP - P_A_CH) return snprintf(buf, n, "%c  %s", MNAME[m], clip(b.empty() ? std::string("EMPTY") : b, 15).c_str());
-        if (f == P_A_VER - P_A_CH) return snprintf(buf, n, "%s", mc.status[0] ? mc.status : v.empty() ? " " : v.c_str());
+        if (f == P_A_CAP) return snprintf(buf, n, "%c  %s", MNAME[m], clip(b.empty() ? std::string("EMPTY") : b, 14).c_str());
+        if (f == P_A_VER) return snprintf(buf, n, "%s", mc.status[0] ? mc.status : v.empty() ? " " : v.c_str());
+        if (suffix) return 0;
+        if ((f >= P_A_B0 && f <= P_A_B13) || (f >= P_A_K0 && f <= P_A_K26) || f == P_A_GO_LD || f == P_A_GO_ZOOM || f == P_A_GO_KEYS)
+            return snprintf(buf, n, "0");
+        return snprintf(buf, n, "%g", s->pv[p]);
     }
     if (p == P_LD_PATH) { s->path_text(buf, n); return (int)strlen(buf); }
     if (p >= P_LD_ROW_1 && p <= P_LD_ROW_7) { s->row_text(p - P_LD_ROW_1, buf, n); return (int)strlen(buf); }
@@ -987,8 +1021,8 @@ static int get_param(void *inst, const char *key, char *buf, int n) {
     }
     if (PCAP[p]) return snprintf(buf, n, "%s", PCAP[p]);
     if (suffix) return 0;
-    if (p >= P_BTN0 && p <= P_BTN13) return snprintf(buf, n, "0");
     if (p >= P_LD_PLACES && p <= P_LD_BACK) return snprintf(buf, n, "0");
+    if (p == P_GO_LD) return snprintf(buf, n, "0");
     return snprintf(buf, n, "%g", s->pv[p]);
 }
 
@@ -999,7 +1033,9 @@ static void restore_state(Plug *s, const char *val) {
     if (q) sscanf(q + 4, "%23s", id);
     if (id[0]) snprintf(s->project_id, sizeof s->project_id, "%s", id);
     q = strstr(val, "\nzoom ");
-    if (q) s->pv[P_ZOOM] = atoi(q + 6) ? 1.0f : 0.0f;
+    const int zm = q ? atoi(q + 6) : 0;
+    for (int m = 0; m < 4; m++) { s->M[m].zoom = zm >> m & 1; s->M[m].keys = false; }
+    s->ld_open = false;
     SetupData d;
     setup_parse_text(d, val);
     std::string proj = s->dir + "/user/projects/" + std::string(s->project_id) + ".fm1p";   /* read by the worker */
@@ -1008,10 +1044,13 @@ static void restore_state(Plug *s, const char *val) {
         if (d.m[m].index != m) continue;
         Machine &mc = s->M[m];
         mc.ch = d.m[m].ch; mc.lvl = d.m[m].lvl;
+        mc.pan = d.m[m].pan; mc.mute = d.m[m].mute; mc.solo = d.m[m].solo;
         for (int k = 0; k < 7; k++) { mc.ql[k] = d.m[m].ql[k]; mc.acc[k] = 0; }
-        s->pv[P_A_CH + m * stride] = (float)mc.ch; s->changed(P_A_CH + m * stride);
         s->pv[P_A_LVL + m * stride] = mc.lvl; s->changed(P_A_LVL + m * stride);
-        s->changed(P_A_CHCAP + m * stride);
+        for (int k = 0; k < 8; k++) if (k != Q_MASTER) { s->pv[mp(m, QL_P[k])] = mc.ql[SLOT_OF_QL[k]]; s->changed(mp(m, QL_P[k])); }
+        s->pv[P_A_PAN + m * stride] = mc.pan; s->changed(P_A_PAN + m * stride);
+        s->pv[P_A_MUTE + m * stride] = mc.mute; s->changed(P_A_MUTE + m * stride);
+        s->pv[P_A_SOLO + m * stride] = mc.solo; s->changed(P_A_SOLO + m * stride);
         if (d.m[m].slug.empty()) continue;
         s->load(m, d.m[m].path, d.m[m].slug, {}, proj);
     }
@@ -1032,11 +1071,15 @@ static void render(void *inst, int16_t *out, int frames) {
                 const MachineData &d = s->pend_data.m[m];
                 if (s->pend_data.kind != FILE_MACHINE) mc.ch = d.ch;
                 mc.lvl = d.lvl;
+                if (s->pend_data.kind != FILE_MACHINE) { mc.pan = d.pan; mc.mute = d.mute; mc.solo = d.solo; }
                 for (int k = 0; k < 7; k++) { mc.ql[k] = d.ql[k]; mc.acc[k] = 0; }
                 mc.slug = d.slug; mc.name = engine_display(d.slug); mc.path = d.path;
-                s->pv[P_A_CH + m * stride] = (float)mc.ch; s->changed(P_A_CH + m * stride);
                 s->pv[P_A_LVL + m * stride] = mc.lvl; s->changed(P_A_LVL + m * stride);
-                s->changed(P_A_CHCAP + m * stride); s->changed(P_A_CAP + m * stride); s->changed(P_A_VER + m * stride);
+                for (int k = 0; k < 8; k++) if (k != Q_MASTER) { s->pv[mp(m, QL_P[k])] = mc.ql[SLOT_OF_QL[k]]; s->changed(mp(m, QL_P[k])); }
+                s->pv[P_A_PAN + m * stride] = mc.pan; s->changed(P_A_PAN + m * stride);
+                s->pv[P_A_MUTE + m * stride] = mc.mute; s->changed(P_A_MUTE + m * stride);
+                s->pv[P_A_SOLO + m * stride] = mc.solo; s->changed(P_A_SOLO + m * stride);
+                s->changed(P_A_CAP + m * stride); s->changed(P_A_VER + m * stride);
             }
             s->select(s->sel);
             s->pend = false;
@@ -1053,6 +1096,8 @@ static void render(void *inst, int16_t *out, int frames) {
     float L[128], R[128];
     memset(L, 0, sizeof L);
     memset(R, 0, sizeof R);
+    bool any_solo = false;
+    for (int m = 0; m < 4; m++) any_solo |= s->M[m].solo;
     for (int m = 0; m < 4; m++) {
         Machine &mc = s->M[m];
         if (!mc.fw || mc.fw->dead()) {
@@ -1067,10 +1112,23 @@ static void render(void *inst, int16_t *out, int frames) {
             if (mc.hold[b] > 0) mc.hold[b] -= 3;
             if (mc.up_asked[b] && mc.hold[b] <= 0) { mc.fw->button(b, false); mc.up_asked[b] = false; }
         }
-        mc.fw->block();
+        for (int k = 0; k < 27; k++) {   /* and the keys */
+            if (mc.khold[k] > 0) mc.khold[k] -= 3;
+            if (mc.kup[k] && mc.khold[k] <= 0) { mc.fw->key(k, false); mc.kup[k] = false; }
+        }
+        mc.fw->block();   /* a muted machine keeps running (its sequencer, its screen); only its sound is left out */
         const int16_t *a = mc.fw->audio();
-        const float g = mc.lvl / 32768.0f;
-        for (int i = 0; i < 128; i++) { L[i] += a[2 * i] * g; R[i] += a[2 * i + 1] * g; }
+        const bool heard = !mc.mute && (!any_solo || mc.solo);
+        const float g = heard ? mc.lvl / 32768.0f : 0.0f;
+        const float gl = g * std::min(1.0f, 2.0f * (1.0f - mc.pan)), gr = g * std::min(1.0f, 2.0f * mc.pan);   /* balance */
+        float pl = 0, pr = 0;
+        for (int i = 0; i < 128; i++) {
+            const float l = a[2 * i] * gl, r = a[2 * i + 1] * gr;
+            L[i] += l; R[i] += r;
+            pl = std::max(pl, fabsf(l)); pr = std::max(pr, fabsf(r));
+        }
+        s->peak[2 * m] = std::max(s->peak[2 * m], pl);
+        s->peak[2 * m + 1] = std::max(s->peak[2 * m + 1], pr);
     }
     if (frames > 128) frames = 128;
     for (int i = 0; i < frames; i++) {
