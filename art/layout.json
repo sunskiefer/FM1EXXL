@@ -163,7 +163,7 @@
    ],
    "key": "a_sel",
    "name_key": "a_cap",
-   "sub_key": "a_play"
+   "sub_key": "a_ver"
   },
   {
    "id": "SCR.screen_b",
@@ -191,7 +191,7 @@
    ],
    "key": "b_sel",
    "name_key": "b_cap",
-   "sub_key": "b_play"
+   "sub_key": "b_ver"
   },
   {
    "id": "SCR.screen_c",
@@ -219,7 +219,7 @@
    ],
    "key": "c_sel",
    "name_key": "c_cap",
-   "sub_key": "c_play"
+   "sub_key": "c_ver"
   },
   {
    "id": "SCR.screen_d",
@@ -247,7 +247,7 @@
    ],
    "key": "d_sel",
    "name_key": "d_cap",
-   "sub_key": "d_play"
+   "sub_key": "d_ver"
   },
   {
    "id": "SCR.loadsave",
@@ -1634,7 +1634,7 @@
    ],
    "key": "a_sel",
    "name_key": "a_name",
-   "sub_key": "a_play"
+   "sub_key": "a_ver"
   },
   {
    "id": "A.level",

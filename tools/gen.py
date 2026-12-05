@@ -139,7 +139,7 @@ def default_layout():
     for k, m in enumerate(MACHINES):
         x = 25 + k * 313
         c("SCR.screen_" + m, "SCREENS", "screen", x, 150, 300, 300, key=m + "_sel")
-        c("SCR.tile_" + m, "SCREENS", "name_tile", x, 462, 300, 86, key=m + "_sel", name_key=m + "_cap", sub_key=m + "_play")
+        c("SCR.tile_" + m, "SCREENS", "name_tile", x, 462, 300, 86, key=m + "_sel", name_key=m + "_cap", sub_key=m + "_ver")
     c("SCR.loadsave", "SCREENS", "button", 20, 566, 1240, 52, key="go_ld", cap="cap_loadsave", tsize=32)
     # one page per machine, all alike: the FM-1's eight controls, its 14 buttons, its keyboard, its own parameters
     for m in MACHINES:
@@ -163,7 +163,7 @@ def default_layout():
         # the machine's own firmware screen, always on its page (bigger than on SCREENS); place and size it in the editor
         c(p + ".fwscreen", page, "screen", 490, 150, 300, 300, ("Main",))
         # bottom row: the machine (tap: the Force's pads play it), LEVEL, HOLD, KEYS, LOAD / SAVE, SCREEN
-        c(p + ".play", page, "name_tile", 20, 452, 200, 166, pv, key=m + "_sel", name_key=m + "_name", sub_key=m + "_play")
+        c(p + ".play", page, "name_tile", 20, 452, 200, 166, pv, key=m + "_sel", name_key=m + "_name", sub_key=m + "_ver")
         c(p + ".level", page, "value_tile", 228, 452, 200, 166, pv, key=m + "_lvl", cap="cap_level")
         c(p + ".hold", page, "button", 436, 452, 200, 166, pv, key=m + "_hold", cap=m + "_holdcap", tsize=32)
         c(p + ".keys", page, "button", 644, 452, 200, 166, pv, key=m + "_go_keys", cap="cap_keys", tsize=36)

@@ -25,7 +25,7 @@ The Force's own page change goes SCREENS > A > B > C > D > MIXER > LOADER.
 ### SCREENS
 - **Q-Link strip** (top): the four levels (Q-Links 1-4) and the four pans (5-8).
 - **The four screens**, live. Tap a screen, or the tile under it, to select that machine: the Force's pads play it.
-- **Machine tiles**: letter and firmware name; under it PADS PLAY IT (the selected one) or TAP TO PLAY.
+- **Machine tiles**: letter and firmware name, its version underneath (or LOADING / MISSING). The lit one is the machine the pads play.
 - **LOAD / SAVE** opens the loader over this page (the target is the selected machine).
 
 ### A, B, C, D (one page per machine, all alike)
@@ -39,7 +39,7 @@ machine is selected.
   and releases the button. Most firmwares use OCT + as ENTER / OK and OCT - as BACK.
 - **HOLD**: tap HOLD (it shows TAP ONE), then the button or key to hold: it stays pressed and HOLD shows its name. Tap another
   button for a combination (SEL + REC, HOME + a key ...). Tap the held one, or HOLD, to let go.
-- **Machine tile**: its firmware; tap it so the Force's pads play this machine.
+- **Machine tile**: its firmware name and version; tap it so the Force's pads play this machine (it lights up).
 - **LEVEL**: the machine's level (Q-Link 6, MASTER, turns it too).
 - **LOAD / SAVE**: opens the loader over this page with this machine as the target.
 - **KEYS**: the FM-1's keyboard. Top: the touch row (OP1 OP2 OP3, OP4 OP5, OP6 PIT GLO, MONO POLY, the long bar), HOLD and

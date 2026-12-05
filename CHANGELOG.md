@@ -10,7 +10,8 @@
 - **HOLD**: tap HOLD, then a button or key: it stays pressed (a held press, or held while you tap another: SEL + REC,
   HOME + a key ...). Tap it or HOLD again to let go. On the machine page and on KEYS.
 - Button taps last 100 ms and key taps 120 ms, so every firmware sees them.
-- Long firmware names are cut to fit the machine tile; LOAD / SAVE is written on two lines in its tile.
+- Long firmware names are cut to fit the machine tile, with the version underneath (the "PADS PLAY IT" text is gone: the
+  lit tile shows which machine the pads play); LOAD / SAVE is written on two lines in its tile.
 - Machine page editor (`panel_editor/FM1EXXL-machine-page-editor.html`): size several at once to the same size, Same size,
   Space across / Space down (even gaps or an exact gap), Delete.
 
@@ -35,7 +36,7 @@ From the 0.1.0 test on the Force (sound and all four screens worked):
 - **KEYS view**: the FM-1's touch row (OP1 OP2 OP3 | OP4 OP5 | OP6 PIT GLO | MONO POLY | bar) and 16 keys as big pads.
 - **MIXER page**: per machine name (select), PAN, level fader, live meter (drawn by the screens overlay, so it is never
   recorded as automation), MUTE, SOLO, level readout.
-- SCREENS: the Q-Links are the four levels and pans; machine tiles show which machine the pads play.
+- SCREENS: the Q-Links are the four levels and pans; the lit machine tile is the one the pads play.
 - Pages: SCREENS, A, B, C, D, MIXER, LOADER.
 - Projects, setups and machine files also keep pan, mute and solo (0.1.0 files still load).
 - Engines pack unchanged (0.1.0). All 42 firmwares make their own sound; none is MIDI-only, so none was removed.
