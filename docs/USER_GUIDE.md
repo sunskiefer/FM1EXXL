@@ -31,18 +31,20 @@ The Force's own page change goes SCREENS > A > B > C > D > MIXER > LOADER.
 ### A, B, C, D (one page per machine, all alike)
 Everything on a machine's page is that machine's own: its own parameters, so automation and MIDI learn stay on it whichever
 machine is selected.
+- **The machine's screen**, big, always shown while the page is up. It disappears completely when you leave the page, open
+  KEYS or LOAD / SAVE.
 - **Q-Link strip**: the FM-1's eight controls in the FM-1's order: KNOB 1-4 (named by the firmware when it reports names),
   SELECT, MASTER (the machine's level), PRESET, ALGO.
-- **The 14 FM-1 buttons**, laid out as on the FM-1: OCT - / OCT + at the left, then FX SEL ENV LFO EDIT GLO and HOME SAVE ARP
-  SEQ PLAY/STOP REC. A tap presses and releases the button.
-- **Machine tile** (bottom left): its firmware; tap it so the Force's pads play this machine.
+- **The 14 FM-1 buttons**: OCT + / OCT -, FX, ARP, SEQ, HOME, ENV, LFO, SEL, REC, SAVE, EDIT, GLO, PLAY/STOP. A tap presses
+  and releases the button. Most firmwares use OCT + as ENTER / OK and OCT - as BACK.
+- **HOLD**: tap HOLD (it shows TAP ONE), then the button or key to hold: it stays pressed and HOLD shows its name. Tap another
+  button for a combination (SEL + REC, HOME + a key ...). Tap the held one, or HOLD, to let go.
+- **Machine tile**: its firmware; tap it so the Force's pads play this machine.
 - **LEVEL**: the machine's level (Q-Link 6, MASTER, turns it too).
-- **KEYS**: the FM-1's keyboard. Top: the touch row (OP1 OP2 OP3, OP4 OP5, OP6 PIT GLO, MONO POLY, the long bar) and BACK.
-  Bottom: the 16 keys as big pads. Firmwares that read the FM-1's keys respond (X0X does); some play from MIDI only (FMini,
-  Golana, S1Vave). The Q-Link strip stays on top.
 - **LOAD / SAVE**: opens the loader over this page with this machine as the target.
-- **SCREEN**: shows this machine's screen over the middle of the buttons (the four buttons under it are hidden while it is
-  on). Tap again to hide it.
+- **KEYS**: the FM-1's keyboard. Top: the touch row (OP1 OP2 OP3, OP4 OP5, OP6 PIT GLO, MONO POLY, the long bar), HOLD and
+  BACK. Bottom: the 16 keys as big pads. Firmwares that read the FM-1's keys respond (X0X does); some play from MIDI only
+  (FMini, Golana, S1Vave). The Q-Link strip stays on top.
 
 ### MIXER
 One channel per machine: its name (tap to select it), **PAN** with its value and a slider, the **level fader** with the
@@ -99,7 +101,7 @@ own setting).
 
 - The plugin: `Synths/L'Cronx - VST - FM1EXXL/` (with `fm1exxl/` beside `fm1exxl.so`).
 - `fm1exxl/screens.txt`: where the screens are drawn (page pixels). `screens` = the four, `gap` = space between them, `zoom` =
-  a machine's screen on its own page, `meters` / `meter_w` = the MIXER meters. To move them, copy it to `fm1exxl/user/screens.txt` and edit that one (updates keep it),
+  a machine's screen on its own page (written from the layout), `meters` / `meter_w` = the MIXER meters. To move them, copy it to `fm1exxl/user/screens.txt` and edit that one (updates keep it),
   then reload the plugin.
 - `fm1exxl/screens.log`: what the screen drawing found (read it if the screens don't show).
 - `fm1exxl/screens.off`: create this (empty) file to switch the screens off.

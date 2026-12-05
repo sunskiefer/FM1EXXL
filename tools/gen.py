@@ -9,6 +9,7 @@ Look: VARIANT style (warm dark tiles lit from the top, recessed trays, soft shad
 Text sizes: Meta4MPCXXL rule (tile rows 26 px bold and up; names 34-36 px; values 30 px).
 """
 import json
+import re
 import os
 import sys
 
@@ -74,6 +75,10 @@ def params():
             add(key=m + "_" + k, name=M + " " + n, min=0.0, max=1.0, default=0.0, momentary=True, type="trigger",
                 refresh_display=True)
         add(key=m + "_v", name=M + " view", options=["Main", "Zoom", "Keys", "Loader"], default=0, refresh_display=True)
+        # HOLD: tap it, then a button or key: that one stays pressed (a long press, or held while another is tapped)
+        add(key=m + "_hold", name=M + " HOLD", options=["Off", "On"], default=0)
+        add(key=m + "_holdcap", name=M + " HOLD text", min=0.0, max=0.0, default=0.0, display="string")
+        add(key=m + "_name", name=M + " short name", min=0.0, max=0.0, default=0.0, display="string")
     add(key="v1", name="v1", options=["Main", "Loader"], default=0, refresh_display=True)
     add(key="go_ld", name="Load Save", min=0.0, max=1.0, default=0.0, momentary=True, type="trigger", refresh_display=True)
     add(key="ld_m_fw", name="Firmwares", options=["Off", "On"], default=1)
@@ -155,12 +160,15 @@ def default_layout():
                 c("%s.b%d" % (p, b), page, "button", 190 + col * 178, 148 + r * 144, 168, 134, ("Main",) if hide else pv,
                   key="%s_b%d" % (m, b), cap="cap_b%d" % b, tsize=30 if b == 12 else 32)
         c(p + ".zoom_screen", page, "screen", 580, 148, 278, 278, ("Zoom",))
-        # bottom row: the machine (tap: the Force's pads play it), LEVEL, KEYS, LOAD / SAVE, SCREEN
-        c(p + ".play", page, "name_tile", 20, 452, 240, 166, pv, key=m + "_sel", name_key=m + "_cap", sub_key=m + "_play")
-        c(p + ".level", page, "value_tile", 270, 452, 240, 166, pv, key=m + "_lvl", cap="cap_level")
-        c(p + ".keys", page, "button", 520, 452, 240, 166, pv, key=m + "_go_keys", cap="cap_keys", tsize=36)
-        c(p + ".loadsave", page, "button", 770, 452, 240, 166, pv, key=m + "_go_ld", cap="cap_loadsave", tsize=34)
-        c(p + ".screen", page, "button", 1020, 452, 240, 166, pv, key=m + "_go_zoom", cap="cap_screen", tsize=36)
+        # the machine's own firmware screen, always on its page (bigger than on SCREENS); place and size it in the editor
+        c(p + ".fwscreen", page, "screen", 490, 150, 300, 300, ("Main",))
+        # bottom row: the machine (tap: the Force's pads play it), LEVEL, HOLD, KEYS, LOAD / SAVE, SCREEN
+        c(p + ".play", page, "name_tile", 20, 452, 200, 166, pv, key=m + "_sel", name_key=m + "_name", sub_key=m + "_play")
+        c(p + ".level", page, "value_tile", 228, 452, 200, 166, pv, key=m + "_lvl", cap="cap_level")
+        c(p + ".hold", page, "button", 436, 452, 200, 166, pv, key=m + "_hold", cap=m + "_holdcap", tsize=32)
+        c(p + ".keys", page, "button", 644, 452, 200, 166, pv, key=m + "_go_keys", cap="cap_keys", tsize=36)
+        c(p + ".loadsave", page, "button", 852, 452, 200, 166, pv, key=m + "_go_ld", cap="cap_loadsave", tsize=30)
+        c(p + ".screen", page, "button", 1060, 452, 200, 166, pv, key=m + "_go_zoom", cap="cap_screen", tsize=36)
         # KEYS view: the FM-1 keyboard. Top: the touch row (the black keys), bottom: the 16 pads (the white keys)
         kv = ("Keys",)
         c(p + ".ktray1", page, "tray", 14, 138, 1252, 192, kv)
@@ -172,7 +180,8 @@ def default_layout():
                 x += 97
                 n += 1
             x += 10
-        c(p + ".kback", page, "button", 1136, 150, 120, 168, kv, key=m + "_go_keys", cap="cap_back", tsize=34)
+        c(p + ".khold", page, "button", 1136, 150, 120, 80, kv, key=m + "_hold", cap=m + "_holdcap", tsize=26)
+        c(p + ".kback", page, "button", 1136, 238, 120, 80, kv, key=m + "_go_keys", cap="cap_back", tsize=32)
         c(p + ".ktray2", page, "tray", 14, 342, 1252, 282, kv)
         for i, k in enumerate(WHITE):
             c("%s.k%d" % (p, k), page, "button", 24 + i * 77, 352, 70, 262, kv, key="%s_k%d" % (m, k), cap="cap_k%d" % k, tsize=28)
@@ -216,7 +225,7 @@ def default_layout():
 PAGES = ["SCREENS"] + [page_of(m) for m in MACHINES] + ["MIXER", "LOADER"]
 VIEW_PARAM = dict({"SCREENS": "v1", "MIXER": None, "LOADER": None}, **{page_of(m): m + "_v" for m in MACHINES})
 VIEWS = dict({"SCREENS": ["Main", "Loader"], "MIXER": ["Main"], "LOADER": ["Main"]},
-             **{page_of(m): ["Main", "Zoom", "Keys", "Loader"] for m in MACHINES})
+             **{page_of(m): ["Main", "Keys", "Loader"] for m in MACHINES})   # the machine's screen is always on Main
 QLINKS = dict({"SCREENS": [m + "_lvl" for m in MACHINES] + [m + "_pan" for m in MACHINES],
                "MIXER": [m + "_lvl" for m in MACHINES] + [m + "_pan" for m in MACHINES], "LOADER": ["ld_sel"]},
               **{page_of(m): [ql_key(m, i) for i in range(1, 9)] for m in MACHINES})
@@ -334,7 +343,7 @@ def background(L, page, view, path):
             ImageDraw.Draw(im).rounded_rectangle(box, 6, fill=(14, 13, 12, 255))
     if page == "SCREENS" and view == "Main":
         markers(im, MARK_TL)
-    if page in ("A", "B", "C", "D") and view == "Zoom":
+    if page in ("A", "B", "C", "D") and view == "Main":   # the overlay draws this machine's screen in its box
         markers(im, MARK_ZOOM["ABCD".index(page)])
     if page == "MIXER":
         markers(im, MARK_TL3)
@@ -357,6 +366,33 @@ def conf_line(kind, **kw):
 def text_fits(text, w, size):
     f = ImageFont.truetype(FONT, int(size))
     return f.getlength(text) <= w - 16
+
+
+def two_lines(text, w, h, size):
+    """split a caption at the space nearest its middle when both halves fit the tile at this size; else None"""
+    words = text.split(" ")
+    best = None
+    for i in range(1, len(words)):
+        a, b = " ".join(words[:i]), " ".join(words[i:])
+        if text_fits(a, w, size) and text_fits(b, w, size) and h >= size * 2.6:
+            d = abs(len(a) - len(b)) + (100 if b.startswith("/") else 0)   # "LOAD /" + "SAVE", not "LOAD" + "/ SAVE"
+            if best is None or d < best[0]:
+                best = (d, (a, b))
+    return best[1] if best else None
+
+
+def baked_caption(w, h, on, lines, size, tiles):
+    """the tile picture with a fixed two-line caption drawn on it (Titillium, the Meta4 size it was given)"""
+    base = Image.open(os.path.join(ROOT, tiles(w, h, on))).convert("RGBA")
+    d = ImageDraw.Draw(base)
+    f = ImageFont.truetype(FONT, int(size))
+    lh = size * 1.12
+    y0 = h / 2 - lh / 2
+    for i, t in enumerate(lines):
+        d.text((w / 2, y0 + i * lh), t, font=f, fill="#" + INK, anchor="mm")
+    name = "art/tiles/cap_%dx%d_%s_%s.png" % (w, h, "_".join(re.sub("[^A-Za-z0-9]", "", t) for t in lines), "on" if on else "off")
+    base.save(os.path.join(ROOT, name))
+    return name
 
 
 def fader_art(w, h):
@@ -426,11 +462,12 @@ def build_conf(L, caps, tiles):
             for c in [c for c in L if in_view(c, page, view) and not c.get("hidden")]:
                 cx, cy = c["x"] + c["w"] // 2, c["y"] + Y_OFF + c["h"] // 2
                 k = c["kind"]
-                if k == "strip":
-                    out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + 34, w=c["w"] - 8, h=44, label="", key=c["name_key"],
-                                         box=0, tsize=34, tweight=700, talign="center", tcolor=INK, when=when))
-                    out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + 80, w=c["w"] - 8, h=40, label="", key=c["key"],
-                                         box=0, tsize=30, tweight=700, talign="center", tcolor=ACC, when=when))
+                if k == "strip":   # name over value, placed by the tile's own height
+                    big = c["h"] >= 96
+                    out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + int(c["h"] * 0.31), w=c["w"] - 8, h=40, label="",
+                                         key=c["name_key"], box=0, tsize=34 if big else 30, tweight=700, talign="center", tcolor=INK, when=when))
+                    out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + int(c["h"] * 0.73), w=c["w"] - 8, h=36, label="",
+                                         key=c["key"], box=0, tsize=30 if big else 28, tweight=700, talign="center", tcolor=ACC, when=when))
                 elif k == "name_tile":
                     out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + c["h"] // 2 - 16, w=c["w"] - 12, h=42, label="", key=c["name_key"],
                                          box=0, tsize=28, tweight=700, talign="center", tcolor=INK, when=when))
@@ -462,6 +499,12 @@ def build_conf(L, caps, tiles):
                 elif k == "button":
                     cap = c["cap"]
                     if cap in caps and not text_fits(caps[cap], c["w"], c.get("tsize", 30)):
+                        two = two_lines(caps[cap], c["w"], c["h"], c.get("tsize", 30))
+                        if two:
+                            imgs = [baked_caption(c["w"], c["h"], on, two, c.get("tsize", 30), tiles) for on in (False, True)]
+                            out.append(conf_line("button", cx=cx, cy=cy, w=c["w"], h=c["h"], label="", key=c["key"],
+                                                 img=imgs[0], img_on=imgs[1], when=when))
+                            continue
                         problems.append("%s: caption %r does not fit %d px at %s px" % (c["id"], caps[cap], c["w"], c.get("tsize")))
                     out.append(conf_line("button", cx=cx, cy=cy, w=c["w"], h=c["h"], label="", key=c["key"], get=cap,
                                          tsize=c.get("tsize", 30), tweight=700, tcolor=INK, talign="center",
@@ -488,6 +531,33 @@ def build_conf(L, caps, tiles):
     return "\n".join(out), problems
 
 
+def machine_pages_from_a(L):
+    """one machine page layout: A's controls, copied to B, C and D (ids, pages and each machine's own parameters)"""
+    A = [c for c in L if c["page"] == "A"]
+    out = [c for c in L if c["page"] not in ("B", "C", "D")]
+    for m in "bcd":
+        M = m.upper()
+        for c in A:
+            d = json.loads(json.dumps(c))
+            d["id"] = M + c["id"][1:]
+            d["page"] = M
+            for k in ("key", "name_key", "sub_key", "cap"):
+                if isinstance(d.get(k), str) and d[k].startswith("a_"):
+                    d[k] = m + d[k][1:]
+            out.append(d)
+    return out
+
+
+def write_screens_txt(L):
+    """layout/screens.txt: the overlay's boxes, from the layout (the SCREENS strip, machine A's screen, the MIXER meters)"""
+    fw = next((c for c in L if c["id"] == "A.fwscreen"), None)
+    p = os.path.join(ROOT, "layout", "screens.txt")
+    t = open(p).read()
+    if fw:
+        t = re.sub(r"(?m)^zoom .*$", "zoom %d %d %d %d" % (fw["x"], fw["y"], fw["w"], fw["h"]), t)
+    open(p, "w").write(t)
+
+
 # ================================================================================================ main
 def main():
     os.chdir(ROOT)
@@ -502,7 +572,9 @@ def main():
     if not os.path.exists(lay_path):
         json.dump({"note": "FM1EXXL placement: page pixels (1280 x 628). Edit with the panel editor; tools/gen.py reads this.",
                    "controls": default_layout()}, open(lay_path, "w"), indent=1)
-    L = json.load(open(lay_path))["controls"]
+    L = [c for c in json.load(open(lay_path))["controls"] if not c.get("deleted")]   # deleted in the editor: gone
+    L = machine_pages_from_a(L)
+    write_screens_txt(L)
     json.dump({"name": "FM1EXXL", "params": P}, open("params.json", "w"), indent=1)
     keys = [p["key"] for p in P]
     with open("src/param_ids.h", "w") as f:

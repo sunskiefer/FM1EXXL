@@ -10,8 +10,8 @@ and running natively on the Force, not emulated. The Force's pads play the selec
 Built from [EFM Rack](https://github.com/slimtome-svg/efm-rack) (FM-1 firmware player for VCV Rack 2, GPL-3.0-or-later),
 which plays two firmwares at a time; FM1EXXL plays four.
 
-**Status: 0.1.2, built for the Force (ARMv7).** 0.1.0 and 0.1.1 were tested on a Force (sound, the four screens, the machine
-pages, LOAD / SAVE). 0.1.2 fixes MUTE / SOLO staying on and the loader staying open; not yet tested on a Force: see
+**Status: 0.1.3, built for the Force (ARMv7).** 0.1.0-0.1.2 were tested on a Force (sound, the four screens, the machine
+pages, LOAD / SAVE). 0.1.3 (the new machine page with the big screen, HOLD) is not yet tested on a Force: see
 `docs/CHECKLIST.md`.
 
 ## What it does
@@ -21,15 +21,15 @@ pages, LOAD / SAVE). 0.1.2 fixes MUTE / SOLO staying on and the loader staying o
 - **The Force's pads play the selected machine.** The plugin track's notes go to the machine you select (tap its screen or
   tile on SCREENS, its name on MIXER, or its tile on its own page). A held note ends on the machine it started on. The Force's
   tempo and transport drive the firmwares' own sequencers (MIDI clock, start and stop) on all four.
-- **One page per machine, its own parameters.** Pages A, B, C and D are alike, each with the FM-1's controls for that
-  machine: the eight Q-Links in the FM-1's order (KNOB 1-4 with the firmware's own names, SELECT, MASTER, PRESET, ALGO), the
-  14 buttons laid out as on the FM-1 (OCT - / OCT +, FX SEL ENV LFO EDIT GLO, HOME SAVE ARP SEQ PLAY/STOP REC), LEVEL, KEYS,
-  LOAD / SAVE and SCREEN. Every machine has its own parameters, so automation and MIDI learn stay on that machine.
+- **One page per machine, its own parameters.** Pages A, B, C and D are alike: the machine's own firmware screen, big and
+  always shown, the eight Q-Links in the FM-1's order (KNOB 1-4 with the firmware's own names, SELECT, MASTER, PRESET,
+  ALGO), the 14 FM-1 buttons, HOLD (keeps a button or key pressed, for held presses and two-button combinations), the
+  machine tile, LEVEL, LOAD / SAVE and KEYS. Every machine has its own parameters, so automation and MIDI learn stay on it.
 - **KEYS.** The FM-1's keyboard for that machine: the touch row (OP1 OP2 OP3, OP4 OP5, OP6 PIT GLO, MONO POLY, the long bar)
   and the 16 keys as big pads. Firmwares that read the FM-1's keys respond (X0X does; FMini, Golana and others play from MIDI only).
 - **MIXER.** One channel per machine: name (tap to select), PAN, level fader with a live meter, MUTE, SOLO, level readout.
-- **The screens.** All four firmware screens (colour, about 20 pictures a second) are drawn over the SCREENS page; a
-  machine's screen can also show on its own page (SCREEN). Their place is yours to set (`fm1exxl/screens.txt`).
+- **The screens.** All four firmware screens (colour, about 20 pictures a second) are drawn over the SCREENS page; each
+  machine's page shows its own screen big. Their place is yours to set (`fm1exxl/screens.txt`).
 - **LOAD / SAVE from any page.** Browse any folder on the Force, a USB drive or an SD card. Load a firmware into A, B, C, D or
   all four; save and load one machine (`.fm1m`) or all four as a setup (`.fm1s`), with each firmware's own memory (its sounds
   and patterns) saved by firmware name. No limit on saves. **190 factory setups** built in (`docs/FACTORY_SETUPS.md`).
@@ -42,7 +42,7 @@ The Force's own page change goes through them in this order:
 
 1. **SCREENS**: the four screens, the four machine tiles (tap one, or its screen, to select it), LOAD / SAVE. Q-Links: the four
    levels and the four pans.
-2. **A**, 3. **B**, 4. **C**, 5. **D**: each machine's own page (Q-Links, 14 buttons, machine tile, LEVEL, KEYS, LOAD / SAVE, SCREEN).
+2. **A**, 3. **B**, 4. **C**, 5. **D**: each machine's own page (its screen, Q-Links, 14 buttons, HOLD, machine tile, LEVEL, LOAD / SAVE, KEYS).
 6. **MIXER**: the four channels. Q-Links: the four levels and the four pans.
 7. **LOADER** (also opened by LOAD / SAVE over SCREENS or a machine page; it closes once something is loaded): the folder list, A / B / C / D / ALL,
    FIRMWARES / SETUPS, PLACES, UP, LOAD, SAVE, BACK, NEW FOLDER. The data wheel and Q-Link 1 scroll the list.
@@ -51,7 +51,7 @@ Full guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
 ## Install
 
-1. **The plugin**: `FM1EXXL-0.1.2-mpc-armv7.zip` from the release. Unzip, copy the folder to the Force and run its
+1. **The plugin**: `FM1EXXL-0.1.3-mpc-armv7.zip` from the release. Unzip, copy the folder to the Force and run its
    `install.sh` as root (the zip's `INSTALL.md` has the steps; it asks nothing about your network, use your Force's own address).
 2. **The firmwares**: `FM1EXXL-engines-0.1.0-mpc-armv7.zip` (unchanged since 0.1.0). Unzip it to the top of a USB drive or SD card that stays in the
    Force (you get `FM1EXXL/engines/...` on the drive). FM1EXXL finds it there. You can also copy the `engines` folder into the
@@ -66,8 +66,9 @@ Full guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
 ## Build
 
-ARMv7 only: `./build.sh` (plugin), `./build.sh engines` (also the 42 engine files), then `python3 tools/package.py 0.1.2`.
-Placement lives in one file, `art/layout.json`; edit it with the panel editor (`panel_editor/FM1EXXL-panel-editor.html`), and
+ARMv7 only: `./build.sh` (plugin), `./build.sh engines` (also the 42 engine files), then `python3 tools/package.py 0.1.3`.
+Placement lives in one file, `art/layout.json`; edit it with the panel editor (`panel_editor/FM1EXXL-panel-editor.html`, or
+`FM1EXXL-machine-page-editor.html` for the machine page: A is edited, B-D are copied from it), and
 see `docs/overlay/` for every control's id. How the engines are made: `engines_src/SOURCE.md`.
 
 ## Licence and credits

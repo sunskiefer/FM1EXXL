@@ -92,6 +92,10 @@ struct Machine {
     bool kup[27] = {false};
     bool zoom = false, keys = false;          /* its page: SCREEN on, KEYS on */
     bool ld = false;                          /* its page: LOAD / SAVE open */
+    /* HOLD: 0 off, 1 waiting for the button or key to hold, 2 holding it (held_key: a key, else a button) */
+    int hold_state = 0, held = -1;
+    bool held_key = false;
+    double hold_t = 0;
     char lab[7][24] = {{0}};
     int epoch = -1;
 };
@@ -204,8 +208,36 @@ struct Plug {
     bool setups_mode() const { return pv[P_LD_M_SET] > 0.5f; }
     void views() {
         set_opt(P_V1, ld_scr ? 1 : 0);
-        for (int m = 0; m < 4; m++) set_opt(mp(m, P_A_V), M[m].ld ? 3 : M[m].keys ? 2 : M[m].zoom ? 1 : 0);
+        for (int m = 0; m < 4; m++) set_opt(mp(m, P_A_V), M[m].ld ? 3 : M[m].keys ? 2 : 0);   /* the screen is always on Main */
         bump();
+    }
+    /* HOLD */
+    void hold_report(int m) { pv[mp(m, P_A_HOLD)] = M[m].hold_state > 0; changed(mp(m, P_A_HOLD)); bump(); }
+    void hold_release(int m) {
+        Machine &mc = M[m];
+        if (mc.hold_state == 2 && mc.held >= 0 && mc.fw && !mc.fw->dead()) {
+            if (mc.held_key) mc.fw->key(mc.held, false); else mc.fw->button(mc.held, false);
+        }
+        mc.hold_state = 0; mc.held = -1;
+        hold_report(m);
+    }
+    void hold_tap(int m) {
+        Machine &mc = M[m];
+        if (mc.hold_state == 0) { mc.hold_state = 1; hold_report(m); }
+        else hold_release(m);
+    }
+    /* a button or key tap on machine m: true when HOLD took it (held down, or let go) */
+    bool hold_take(int m, bool key, int idx) {
+        Machine &mc = M[m];
+        if (mc.hold_state == 1) {
+            if (mc.fw && !mc.fw->dead()) { if (key) mc.fw->key(idx, true); else mc.fw->button(idx, true); }
+            mc.hold_state = 2; mc.held = idx; mc.held_key = key;
+            if (key) { mc.kup[idx] = false; mc.khold[idx] = 0; } else { mc.up_asked[idx] = false; mc.hold[idx] = 0; }
+            hold_report(m);
+            return true;
+        }
+        if (mc.hold_state == 2 && mc.held == idx && mc.held_key == key) { hold_release(m); return true; }
+        return false;
     }
     void close_loader() {   /* after a load, and BACK: every page goes back to its own view */
         ld_scr = false;
@@ -871,10 +903,10 @@ static void midi(void *inst, const uint8_t *msg, int len) {
     s->midi_to(s->sel, msg, len);
 }
 
-static bool tap(Plug *s, int p, float v) {   /* a trigger fires once per tap (a tap can arrive as several writes) */
+static bool tap(Plug *s, int p, float v, double gap = 0.2) {   /* a trigger fires once per tap (a tap can arrive as several writes) */
     if (v < 0.5f) return false;
     double t = now_s();
-    if (t - s->trig_t[p] < 0.2) return false;
+    if (t - s->trig_t[p] < gap) return false;
     s->trig_t[p] = t;
     return true;
 }
@@ -932,16 +964,30 @@ static void set_param(void *inst, const char *key, const char *val) {
             return;
         }
         for (int q = 0; q < 8; q++) if (f == QL_P[q]) { s->ql_set(m, q, v); return; }
-        if (f >= P_A_B0 && f <= P_A_B13) {
+        if (f >= P_A_B0 && f <= P_A_B13) {   /* a tap: pressed, let go 100 ms later (or held by HOLD) */
             const int b = f - P_A_B0;
-            if (v >= 0.5f) { if (mc.fw && !mc.fw->dead()) mc.fw->button(b, true); mc.hold[b] = 60; mc.up_asked[b] = false; }
-            else mc.up_asked[b] = true;
+            if (v >= 0.5f) {
+                if (!tap(s, p, v, 0.06)) return;   /* the second write of the same tap comes within a few ms */
+                if (s->hold_take(m, false, b)) return;
+                if (mc.fw && !mc.fw->dead()) mc.fw->button(b, true);
+                mc.hold[b] = 100; mc.up_asked[b] = true;
+            }
             return;
         }
         if (f >= P_A_K0 && f <= P_A_K26) {   /* the FM-1 keyboard (KEYS view) */
             const int k = f - P_A_K0;
-            if (v >= 0.5f) { if (mc.fw && !mc.fw->dead()) mc.fw->key(k, true); mc.khold[k] = 90; mc.kup[k] = false; }
-            else mc.kup[k] = true;
+            if (v >= 0.5f) {
+                if (!tap(s, p, v, 0.06)) return;
+                if (s->hold_take(m, true, k)) return;
+                if (mc.fw && !mc.fw->dead()) mc.fw->key(k, true);
+                mc.khold[k] = 120; mc.kup[k] = true;
+            }
+            return;
+        }
+        if (f == P_A_HOLD) {   /* a tap arrives as two quick writes: the first of a burst is the tap */
+            const double t = now_s();
+            if (t - mc.hold_t > 0.35) { mc.hold_t = t; s->hold_tap(m); }
+            else s->hold_report(m);
             return;
         }
         /* the page buttons: each tap flips its view (the host sends 1 on the tap and 0 when the button lets go) */
@@ -949,7 +995,7 @@ static void set_param(void *inst, const char *key, const char *val) {
             if (tap(s, p, v)) { mc.ld = !mc.ld; if (mc.ld) { s->set_target(m); s->list_now(); } s->views(); }
             return;
         }
-        if (f == P_A_GO_ZOOM) { if (tap(s, p, v)) { mc.zoom = !mc.zoom; mc.keys = false; s->views(); } return; }
+        if (f == P_A_GO_ZOOM) return;   /* 0.1.3: no SCREEN tile, the machine's screen has its own place on its page */
         if (f == P_A_GO_KEYS) { if (tap(s, p, v)) { mc.keys = !mc.keys; mc.zoom = false; s->views(); } return; }
         if (f == P_A_V) { s->views(); return; }   /* the plugin decides the views */
         return;
@@ -1041,9 +1087,21 @@ static int get_param(void *inst, const char *key, char *buf, int n) {
         if (f == P_A_SOLO) return snprintf(buf, n, "%d", (int)mc.solo);
         if (f == P_A_SEL) return snprintf(buf, n, "%d", m == s->sel);
         if (f == P_A_PLAY) return snprintf(buf, n, "%s", m == s->sel ? "PADS PLAY IT" : "TAP TO PLAY");
+        if (f == P_A_HOLDCAP) {
+            if (mc.hold_state == 1) return snprintf(buf, n, "TAP ONE");
+            if (mc.hold_state == 2 && mc.held >= 0) {
+                static const char *const BN[14] = {"OCT -", "OCT +", "FX", "SEL", "ENV", "LFO", "EDIT", "GLO", "HOME", "SAVE", "ARP", "SEQ", "PLAY", "REC"};
+                static const char *const KN[27] = {"KEY 1", "OP1", "KEY 2", "OP2", "KEY 3", "OP3", "KEY 4", "KEY 5", "OP4", "KEY 6", "OP5", "KEY 7",
+                                                   "KEY 8", "OP6", "KEY 9", "PIT", "KEY 10", "GLO", "KEY 11", "KEY 12", "MONO", "KEY 13", "POLY",
+                                                   "KEY 14", "KEY 15", "BAR", "KEY 16"};
+                return snprintf(buf, n, "%s", mc.held_key ? KN[mc.held] : BN[mc.held]);
+            }
+            return snprintf(buf, n, "HOLD");
+        }
         std::string b, v;
         split_name(mc.slug.empty() ? std::string("") : mc.name, b, v);
         if (f == P_A_CAP) return snprintf(buf, n, "%c  %s", MNAME[m], clip(b.empty() ? std::string("EMPTY") : b, 14).c_str());
+        if (f == P_A_NAME) return snprintf(buf, n, "%s", clip(b.empty() ? std::string("EMPTY") : b, 9).c_str());
         if (f == P_A_VER) return snprintf(buf, n, "%s", mc.status[0] ? mc.status : v.empty() ? " " : v.c_str());
         if (suffix) return 0;
         if ((f >= P_A_B0 && f <= P_A_B13) || (f >= P_A_K0 && f <= P_A_K26) || f == P_A_GO_LD || f == P_A_GO_ZOOM || f == P_A_GO_KEYS)

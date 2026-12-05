@@ -1,5 +1,5 @@
 {
- "note": "FM1EXXL placement: page pixels (1280 x 628). Edit with the panel editor; tools/gen.py reads this.",
+ "note": "FM1EXXL placement: page pixels (1280 x 628). Machine page A is the one layout; tools/gen.py copies it to B, C and D.",
  "controls": [
   {
    "id": "SCR.strip",
@@ -263,3646 +263,6 @@
    "key": "go_ld",
    "cap": "cap_loadsave",
    "tsize": 32
-  },
-  {
-   "id": "A.strip",
-   "page": "A",
-   "kind": "tray",
-   "x": 14,
-   "y": 6,
-   "w": 1252,
-   "h": 122,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ]
-  },
-  {
-   "id": "A.q1",
-   "page": "A",
-   "kind": "strip",
-   "x": 22,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "a_ql1",
-   "name_key": "a_qn1"
-  },
-  {
-   "id": "A.q2",
-   "page": "A",
-   "kind": "strip",
-   "x": 177,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "a_ql2",
-   "name_key": "a_qn2"
-  },
-  {
-   "id": "A.q3",
-   "page": "A",
-   "kind": "strip",
-   "x": 332,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "a_ql3",
-   "name_key": "a_qn3"
-  },
-  {
-   "id": "A.q4",
-   "page": "A",
-   "kind": "strip",
-   "x": 487,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "a_ql4",
-   "name_key": "a_qn4"
-  },
-  {
-   "id": "A.q5",
-   "page": "A",
-   "kind": "strip",
-   "x": 642,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "a_ql5",
-   "name_key": "a_qn5"
-  },
-  {
-   "id": "A.q6",
-   "page": "A",
-   "kind": "strip",
-   "x": 797,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "a_lvl",
-   "name_key": "a_qn6"
-  },
-  {
-   "id": "A.q7",
-   "page": "A",
-   "kind": "strip",
-   "x": 952,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "a_ql7",
-   "name_key": "a_qn7"
-  },
-  {
-   "id": "A.q8",
-   "page": "A",
-   "kind": "strip",
-   "x": 1107,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "a_ql8",
-   "name_key": "a_qn8"
-  },
-  {
-   "id": "A.tray",
-   "page": "A",
-   "kind": "tray",
-   "x": 14,
-   "y": 138,
-   "w": 1252,
-   "h": 298,
-   "views": [
-    "Main",
-    "Zoom"
-   ]
-  },
-  {
-   "id": "A.b0",
-   "page": "A",
-   "kind": "button",
-   "x": 24,
-   "y": 148,
-   "w": 150,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "a_b0",
-   "cap": "cap_b0",
-   "tsize": 32
-  },
-  {
-   "id": "A.b1",
-   "page": "A",
-   "kind": "button",
-   "x": 24,
-   "y": 292,
-   "w": 150,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "a_b1",
-   "cap": "cap_b1",
-   "tsize": 32
-  },
-  {
-   "id": "A.b2",
-   "page": "A",
-   "kind": "button",
-   "x": 190,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "a_b2",
-   "cap": "cap_b2",
-   "tsize": 32
-  },
-  {
-   "id": "A.b3",
-   "page": "A",
-   "kind": "button",
-   "x": 368,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "a_b3",
-   "cap": "cap_b3",
-   "tsize": 32
-  },
-  {
-   "id": "A.b4",
-   "page": "A",
-   "kind": "button",
-   "x": 546,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main"
-   ],
-   "key": "a_b4",
-   "cap": "cap_b4",
-   "tsize": 32
-  },
-  {
-   "id": "A.b5",
-   "page": "A",
-   "kind": "button",
-   "x": 724,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main"
-   ],
-   "key": "a_b5",
-   "cap": "cap_b5",
-   "tsize": 32
-  },
-  {
-   "id": "A.b6",
-   "page": "A",
-   "kind": "button",
-   "x": 902,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "a_b6",
-   "cap": "cap_b6",
-   "tsize": 32
-  },
-  {
-   "id": "A.b7",
-   "page": "A",
-   "kind": "button",
-   "x": 1080,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "a_b7",
-   "cap": "cap_b7",
-   "tsize": 32
-  },
-  {
-   "id": "A.b8",
-   "page": "A",
-   "kind": "button",
-   "x": 190,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "a_b8",
-   "cap": "cap_b8",
-   "tsize": 32
-  },
-  {
-   "id": "A.b9",
-   "page": "A",
-   "kind": "button",
-   "x": 368,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "a_b9",
-   "cap": "cap_b9",
-   "tsize": 32
-  },
-  {
-   "id": "A.b10",
-   "page": "A",
-   "kind": "button",
-   "x": 546,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main"
-   ],
-   "key": "a_b10",
-   "cap": "cap_b10",
-   "tsize": 32
-  },
-  {
-   "id": "A.b11",
-   "page": "A",
-   "kind": "button",
-   "x": 724,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main"
-   ],
-   "key": "a_b11",
-   "cap": "cap_b11",
-   "tsize": 32
-  },
-  {
-   "id": "A.b12",
-   "page": "A",
-   "kind": "button",
-   "x": 902,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "a_b12",
-   "cap": "cap_b12",
-   "tsize": 30
-  },
-  {
-   "id": "A.b13",
-   "page": "A",
-   "kind": "button",
-   "x": 1080,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "a_b13",
-   "cap": "cap_b13",
-   "tsize": 32
-  },
-  {
-   "id": "A.zoom_screen",
-   "page": "A",
-   "kind": "screen",
-   "x": 580,
-   "y": 148,
-   "w": 278,
-   "h": 278,
-   "views": [
-    "Zoom"
-   ]
-  },
-  {
-   "id": "A.play",
-   "page": "A",
-   "kind": "name_tile",
-   "x": 20,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "a_sel",
-   "name_key": "a_cap",
-   "sub_key": "a_play"
-  },
-  {
-   "id": "A.level",
-   "page": "A",
-   "kind": "value_tile",
-   "x": 270,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "a_lvl",
-   "cap": "cap_level"
-  },
-  {
-   "id": "A.keys",
-   "page": "A",
-   "kind": "button",
-   "x": 520,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "a_go_keys",
-   "cap": "cap_keys",
-   "tsize": 36
-  },
-  {
-   "id": "A.loadsave",
-   "page": "A",
-   "kind": "button",
-   "x": 770,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "a_go_ld",
-   "cap": "cap_loadsave",
-   "tsize": 34
-  },
-  {
-   "id": "A.screen",
-   "page": "A",
-   "kind": "button",
-   "x": 1020,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "a_go_zoom",
-   "cap": "cap_screen",
-   "tsize": 36
-  },
-  {
-   "id": "A.ktray1",
-   "page": "A",
-   "kind": "tray",
-   "x": 14,
-   "y": 138,
-   "w": 1252,
-   "h": 192,
-   "views": [
-    "Keys"
-   ]
-  },
-  {
-   "id": "A.k1",
-   "page": "A",
-   "kind": "button",
-   "x": 24,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k1",
-   "cap": "cap_k1",
-   "tsize": 26
-  },
-  {
-   "id": "A.k3",
-   "page": "A",
-   "kind": "button",
-   "x": 121,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k3",
-   "cap": "cap_k3",
-   "tsize": 26
-  },
-  {
-   "id": "A.k5",
-   "page": "A",
-   "kind": "button",
-   "x": 218,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k5",
-   "cap": "cap_k5",
-   "tsize": 26
-  },
-  {
-   "id": "A.k8",
-   "page": "A",
-   "kind": "button",
-   "x": 325,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k8",
-   "cap": "cap_k8",
-   "tsize": 26
-  },
-  {
-   "id": "A.k10",
-   "page": "A",
-   "kind": "button",
-   "x": 422,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k10",
-   "cap": "cap_k10",
-   "tsize": 26
-  },
-  {
-   "id": "A.k13",
-   "page": "A",
-   "kind": "button",
-   "x": 529,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k13",
-   "cap": "cap_k13",
-   "tsize": 26
-  },
-  {
-   "id": "A.k15",
-   "page": "A",
-   "kind": "button",
-   "x": 626,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k15",
-   "cap": "cap_k15",
-   "tsize": 26
-  },
-  {
-   "id": "A.k17",
-   "page": "A",
-   "kind": "button",
-   "x": 723,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k17",
-   "cap": "cap_k17",
-   "tsize": 26
-  },
-  {
-   "id": "A.k20",
-   "page": "A",
-   "kind": "button",
-   "x": 830,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k20",
-   "cap": "cap_k20",
-   "tsize": 26
-  },
-  {
-   "id": "A.k22",
-   "page": "A",
-   "kind": "button",
-   "x": 927,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k22",
-   "cap": "cap_k22",
-   "tsize": 26
-  },
-  {
-   "id": "A.k25",
-   "page": "A",
-   "kind": "button",
-   "x": 1034,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k25",
-   "cap": "cap_k25",
-   "tsize": 26
-  },
-  {
-   "id": "A.kback",
-   "page": "A",
-   "kind": "button",
-   "x": 1136,
-   "y": 150,
-   "w": 120,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_go_keys",
-   "cap": "cap_back",
-   "tsize": 34
-  },
-  {
-   "id": "A.ktray2",
-   "page": "A",
-   "kind": "tray",
-   "x": 14,
-   "y": 342,
-   "w": 1252,
-   "h": 282,
-   "views": [
-    "Keys"
-   ]
-  },
-  {
-   "id": "A.k0",
-   "page": "A",
-   "kind": "button",
-   "x": 24,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k0",
-   "cap": "cap_k0",
-   "tsize": 28
-  },
-  {
-   "id": "A.k2",
-   "page": "A",
-   "kind": "button",
-   "x": 101,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k2",
-   "cap": "cap_k2",
-   "tsize": 28
-  },
-  {
-   "id": "A.k4",
-   "page": "A",
-   "kind": "button",
-   "x": 178,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k4",
-   "cap": "cap_k4",
-   "tsize": 28
-  },
-  {
-   "id": "A.k6",
-   "page": "A",
-   "kind": "button",
-   "x": 255,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k6",
-   "cap": "cap_k6",
-   "tsize": 28
-  },
-  {
-   "id": "A.k7",
-   "page": "A",
-   "kind": "button",
-   "x": 332,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k7",
-   "cap": "cap_k7",
-   "tsize": 28
-  },
-  {
-   "id": "A.k9",
-   "page": "A",
-   "kind": "button",
-   "x": 409,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k9",
-   "cap": "cap_k9",
-   "tsize": 28
-  },
-  {
-   "id": "A.k11",
-   "page": "A",
-   "kind": "button",
-   "x": 486,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k11",
-   "cap": "cap_k11",
-   "tsize": 28
-  },
-  {
-   "id": "A.k12",
-   "page": "A",
-   "kind": "button",
-   "x": 563,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k12",
-   "cap": "cap_k12",
-   "tsize": 28
-  },
-  {
-   "id": "A.k14",
-   "page": "A",
-   "kind": "button",
-   "x": 640,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k14",
-   "cap": "cap_k14",
-   "tsize": 28
-  },
-  {
-   "id": "A.k16",
-   "page": "A",
-   "kind": "button",
-   "x": 717,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k16",
-   "cap": "cap_k16",
-   "tsize": 28
-  },
-  {
-   "id": "A.k18",
-   "page": "A",
-   "kind": "button",
-   "x": 794,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k18",
-   "cap": "cap_k18",
-   "tsize": 28
-  },
-  {
-   "id": "A.k19",
-   "page": "A",
-   "kind": "button",
-   "x": 871,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k19",
-   "cap": "cap_k19",
-   "tsize": 28
-  },
-  {
-   "id": "A.k21",
-   "page": "A",
-   "kind": "button",
-   "x": 948,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k21",
-   "cap": "cap_k21",
-   "tsize": 28
-  },
-  {
-   "id": "A.k23",
-   "page": "A",
-   "kind": "button",
-   "x": 1025,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k23",
-   "cap": "cap_k23",
-   "tsize": 28
-  },
-  {
-   "id": "A.k24",
-   "page": "A",
-   "kind": "button",
-   "x": 1102,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k24",
-   "cap": "cap_k24",
-   "tsize": 28
-  },
-  {
-   "id": "A.k26",
-   "page": "A",
-   "kind": "button",
-   "x": 1179,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "a_k26",
-   "cap": "cap_k26",
-   "tsize": 28
-  },
-  {
-   "id": "B.strip",
-   "page": "B",
-   "kind": "tray",
-   "x": 14,
-   "y": 6,
-   "w": 1252,
-   "h": 122,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ]
-  },
-  {
-   "id": "B.q1",
-   "page": "B",
-   "kind": "strip",
-   "x": 22,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "b_ql1",
-   "name_key": "b_qn1"
-  },
-  {
-   "id": "B.q2",
-   "page": "B",
-   "kind": "strip",
-   "x": 177,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "b_ql2",
-   "name_key": "b_qn2"
-  },
-  {
-   "id": "B.q3",
-   "page": "B",
-   "kind": "strip",
-   "x": 332,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "b_ql3",
-   "name_key": "b_qn3"
-  },
-  {
-   "id": "B.q4",
-   "page": "B",
-   "kind": "strip",
-   "x": 487,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "b_ql4",
-   "name_key": "b_qn4"
-  },
-  {
-   "id": "B.q5",
-   "page": "B",
-   "kind": "strip",
-   "x": 642,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "b_ql5",
-   "name_key": "b_qn5"
-  },
-  {
-   "id": "B.q6",
-   "page": "B",
-   "kind": "strip",
-   "x": 797,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "b_lvl",
-   "name_key": "b_qn6"
-  },
-  {
-   "id": "B.q7",
-   "page": "B",
-   "kind": "strip",
-   "x": 952,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "b_ql7",
-   "name_key": "b_qn7"
-  },
-  {
-   "id": "B.q8",
-   "page": "B",
-   "kind": "strip",
-   "x": 1107,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "b_ql8",
-   "name_key": "b_qn8"
-  },
-  {
-   "id": "B.tray",
-   "page": "B",
-   "kind": "tray",
-   "x": 14,
-   "y": 138,
-   "w": 1252,
-   "h": 298,
-   "views": [
-    "Main",
-    "Zoom"
-   ]
-  },
-  {
-   "id": "B.b0",
-   "page": "B",
-   "kind": "button",
-   "x": 24,
-   "y": 148,
-   "w": 150,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "b_b0",
-   "cap": "cap_b0",
-   "tsize": 32
-  },
-  {
-   "id": "B.b1",
-   "page": "B",
-   "kind": "button",
-   "x": 24,
-   "y": 292,
-   "w": 150,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "b_b1",
-   "cap": "cap_b1",
-   "tsize": 32
-  },
-  {
-   "id": "B.b2",
-   "page": "B",
-   "kind": "button",
-   "x": 190,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "b_b2",
-   "cap": "cap_b2",
-   "tsize": 32
-  },
-  {
-   "id": "B.b3",
-   "page": "B",
-   "kind": "button",
-   "x": 368,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "b_b3",
-   "cap": "cap_b3",
-   "tsize": 32
-  },
-  {
-   "id": "B.b4",
-   "page": "B",
-   "kind": "button",
-   "x": 546,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main"
-   ],
-   "key": "b_b4",
-   "cap": "cap_b4",
-   "tsize": 32
-  },
-  {
-   "id": "B.b5",
-   "page": "B",
-   "kind": "button",
-   "x": 724,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main"
-   ],
-   "key": "b_b5",
-   "cap": "cap_b5",
-   "tsize": 32
-  },
-  {
-   "id": "B.b6",
-   "page": "B",
-   "kind": "button",
-   "x": 902,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "b_b6",
-   "cap": "cap_b6",
-   "tsize": 32
-  },
-  {
-   "id": "B.b7",
-   "page": "B",
-   "kind": "button",
-   "x": 1080,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "b_b7",
-   "cap": "cap_b7",
-   "tsize": 32
-  },
-  {
-   "id": "B.b8",
-   "page": "B",
-   "kind": "button",
-   "x": 190,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "b_b8",
-   "cap": "cap_b8",
-   "tsize": 32
-  },
-  {
-   "id": "B.b9",
-   "page": "B",
-   "kind": "button",
-   "x": 368,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "b_b9",
-   "cap": "cap_b9",
-   "tsize": 32
-  },
-  {
-   "id": "B.b10",
-   "page": "B",
-   "kind": "button",
-   "x": 546,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main"
-   ],
-   "key": "b_b10",
-   "cap": "cap_b10",
-   "tsize": 32
-  },
-  {
-   "id": "B.b11",
-   "page": "B",
-   "kind": "button",
-   "x": 724,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main"
-   ],
-   "key": "b_b11",
-   "cap": "cap_b11",
-   "tsize": 32
-  },
-  {
-   "id": "B.b12",
-   "page": "B",
-   "kind": "button",
-   "x": 902,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "b_b12",
-   "cap": "cap_b12",
-   "tsize": 30
-  },
-  {
-   "id": "B.b13",
-   "page": "B",
-   "kind": "button",
-   "x": 1080,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "b_b13",
-   "cap": "cap_b13",
-   "tsize": 32
-  },
-  {
-   "id": "B.zoom_screen",
-   "page": "B",
-   "kind": "screen",
-   "x": 580,
-   "y": 148,
-   "w": 278,
-   "h": 278,
-   "views": [
-    "Zoom"
-   ]
-  },
-  {
-   "id": "B.play",
-   "page": "B",
-   "kind": "name_tile",
-   "x": 20,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "b_sel",
-   "name_key": "b_cap",
-   "sub_key": "b_play"
-  },
-  {
-   "id": "B.level",
-   "page": "B",
-   "kind": "value_tile",
-   "x": 270,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "b_lvl",
-   "cap": "cap_level"
-  },
-  {
-   "id": "B.keys",
-   "page": "B",
-   "kind": "button",
-   "x": 520,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "b_go_keys",
-   "cap": "cap_keys",
-   "tsize": 36
-  },
-  {
-   "id": "B.loadsave",
-   "page": "B",
-   "kind": "button",
-   "x": 770,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "b_go_ld",
-   "cap": "cap_loadsave",
-   "tsize": 34
-  },
-  {
-   "id": "B.screen",
-   "page": "B",
-   "kind": "button",
-   "x": 1020,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "b_go_zoom",
-   "cap": "cap_screen",
-   "tsize": 36
-  },
-  {
-   "id": "B.ktray1",
-   "page": "B",
-   "kind": "tray",
-   "x": 14,
-   "y": 138,
-   "w": 1252,
-   "h": 192,
-   "views": [
-    "Keys"
-   ]
-  },
-  {
-   "id": "B.k1",
-   "page": "B",
-   "kind": "button",
-   "x": 24,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k1",
-   "cap": "cap_k1",
-   "tsize": 26
-  },
-  {
-   "id": "B.k3",
-   "page": "B",
-   "kind": "button",
-   "x": 121,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k3",
-   "cap": "cap_k3",
-   "tsize": 26
-  },
-  {
-   "id": "B.k5",
-   "page": "B",
-   "kind": "button",
-   "x": 218,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k5",
-   "cap": "cap_k5",
-   "tsize": 26
-  },
-  {
-   "id": "B.k8",
-   "page": "B",
-   "kind": "button",
-   "x": 325,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k8",
-   "cap": "cap_k8",
-   "tsize": 26
-  },
-  {
-   "id": "B.k10",
-   "page": "B",
-   "kind": "button",
-   "x": 422,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k10",
-   "cap": "cap_k10",
-   "tsize": 26
-  },
-  {
-   "id": "B.k13",
-   "page": "B",
-   "kind": "button",
-   "x": 529,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k13",
-   "cap": "cap_k13",
-   "tsize": 26
-  },
-  {
-   "id": "B.k15",
-   "page": "B",
-   "kind": "button",
-   "x": 626,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k15",
-   "cap": "cap_k15",
-   "tsize": 26
-  },
-  {
-   "id": "B.k17",
-   "page": "B",
-   "kind": "button",
-   "x": 723,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k17",
-   "cap": "cap_k17",
-   "tsize": 26
-  },
-  {
-   "id": "B.k20",
-   "page": "B",
-   "kind": "button",
-   "x": 830,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k20",
-   "cap": "cap_k20",
-   "tsize": 26
-  },
-  {
-   "id": "B.k22",
-   "page": "B",
-   "kind": "button",
-   "x": 927,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k22",
-   "cap": "cap_k22",
-   "tsize": 26
-  },
-  {
-   "id": "B.k25",
-   "page": "B",
-   "kind": "button",
-   "x": 1034,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k25",
-   "cap": "cap_k25",
-   "tsize": 26
-  },
-  {
-   "id": "B.kback",
-   "page": "B",
-   "kind": "button",
-   "x": 1136,
-   "y": 150,
-   "w": 120,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_go_keys",
-   "cap": "cap_back",
-   "tsize": 34
-  },
-  {
-   "id": "B.ktray2",
-   "page": "B",
-   "kind": "tray",
-   "x": 14,
-   "y": 342,
-   "w": 1252,
-   "h": 282,
-   "views": [
-    "Keys"
-   ]
-  },
-  {
-   "id": "B.k0",
-   "page": "B",
-   "kind": "button",
-   "x": 24,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k0",
-   "cap": "cap_k0",
-   "tsize": 28
-  },
-  {
-   "id": "B.k2",
-   "page": "B",
-   "kind": "button",
-   "x": 101,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k2",
-   "cap": "cap_k2",
-   "tsize": 28
-  },
-  {
-   "id": "B.k4",
-   "page": "B",
-   "kind": "button",
-   "x": 178,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k4",
-   "cap": "cap_k4",
-   "tsize": 28
-  },
-  {
-   "id": "B.k6",
-   "page": "B",
-   "kind": "button",
-   "x": 255,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k6",
-   "cap": "cap_k6",
-   "tsize": 28
-  },
-  {
-   "id": "B.k7",
-   "page": "B",
-   "kind": "button",
-   "x": 332,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k7",
-   "cap": "cap_k7",
-   "tsize": 28
-  },
-  {
-   "id": "B.k9",
-   "page": "B",
-   "kind": "button",
-   "x": 409,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k9",
-   "cap": "cap_k9",
-   "tsize": 28
-  },
-  {
-   "id": "B.k11",
-   "page": "B",
-   "kind": "button",
-   "x": 486,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k11",
-   "cap": "cap_k11",
-   "tsize": 28
-  },
-  {
-   "id": "B.k12",
-   "page": "B",
-   "kind": "button",
-   "x": 563,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k12",
-   "cap": "cap_k12",
-   "tsize": 28
-  },
-  {
-   "id": "B.k14",
-   "page": "B",
-   "kind": "button",
-   "x": 640,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k14",
-   "cap": "cap_k14",
-   "tsize": 28
-  },
-  {
-   "id": "B.k16",
-   "page": "B",
-   "kind": "button",
-   "x": 717,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k16",
-   "cap": "cap_k16",
-   "tsize": 28
-  },
-  {
-   "id": "B.k18",
-   "page": "B",
-   "kind": "button",
-   "x": 794,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k18",
-   "cap": "cap_k18",
-   "tsize": 28
-  },
-  {
-   "id": "B.k19",
-   "page": "B",
-   "kind": "button",
-   "x": 871,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k19",
-   "cap": "cap_k19",
-   "tsize": 28
-  },
-  {
-   "id": "B.k21",
-   "page": "B",
-   "kind": "button",
-   "x": 948,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k21",
-   "cap": "cap_k21",
-   "tsize": 28
-  },
-  {
-   "id": "B.k23",
-   "page": "B",
-   "kind": "button",
-   "x": 1025,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k23",
-   "cap": "cap_k23",
-   "tsize": 28
-  },
-  {
-   "id": "B.k24",
-   "page": "B",
-   "kind": "button",
-   "x": 1102,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k24",
-   "cap": "cap_k24",
-   "tsize": 28
-  },
-  {
-   "id": "B.k26",
-   "page": "B",
-   "kind": "button",
-   "x": 1179,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "b_k26",
-   "cap": "cap_k26",
-   "tsize": 28
-  },
-  {
-   "id": "C.strip",
-   "page": "C",
-   "kind": "tray",
-   "x": 14,
-   "y": 6,
-   "w": 1252,
-   "h": 122,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ]
-  },
-  {
-   "id": "C.q1",
-   "page": "C",
-   "kind": "strip",
-   "x": 22,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "c_ql1",
-   "name_key": "c_qn1"
-  },
-  {
-   "id": "C.q2",
-   "page": "C",
-   "kind": "strip",
-   "x": 177,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "c_ql2",
-   "name_key": "c_qn2"
-  },
-  {
-   "id": "C.q3",
-   "page": "C",
-   "kind": "strip",
-   "x": 332,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "c_ql3",
-   "name_key": "c_qn3"
-  },
-  {
-   "id": "C.q4",
-   "page": "C",
-   "kind": "strip",
-   "x": 487,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "c_ql4",
-   "name_key": "c_qn4"
-  },
-  {
-   "id": "C.q5",
-   "page": "C",
-   "kind": "strip",
-   "x": 642,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "c_ql5",
-   "name_key": "c_qn5"
-  },
-  {
-   "id": "C.q6",
-   "page": "C",
-   "kind": "strip",
-   "x": 797,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "c_lvl",
-   "name_key": "c_qn6"
-  },
-  {
-   "id": "C.q7",
-   "page": "C",
-   "kind": "strip",
-   "x": 952,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "c_ql7",
-   "name_key": "c_qn7"
-  },
-  {
-   "id": "C.q8",
-   "page": "C",
-   "kind": "strip",
-   "x": 1107,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "c_ql8",
-   "name_key": "c_qn8"
-  },
-  {
-   "id": "C.tray",
-   "page": "C",
-   "kind": "tray",
-   "x": 14,
-   "y": 138,
-   "w": 1252,
-   "h": 298,
-   "views": [
-    "Main",
-    "Zoom"
-   ]
-  },
-  {
-   "id": "C.b0",
-   "page": "C",
-   "kind": "button",
-   "x": 24,
-   "y": 148,
-   "w": 150,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "c_b0",
-   "cap": "cap_b0",
-   "tsize": 32
-  },
-  {
-   "id": "C.b1",
-   "page": "C",
-   "kind": "button",
-   "x": 24,
-   "y": 292,
-   "w": 150,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "c_b1",
-   "cap": "cap_b1",
-   "tsize": 32
-  },
-  {
-   "id": "C.b2",
-   "page": "C",
-   "kind": "button",
-   "x": 190,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "c_b2",
-   "cap": "cap_b2",
-   "tsize": 32
-  },
-  {
-   "id": "C.b3",
-   "page": "C",
-   "kind": "button",
-   "x": 368,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "c_b3",
-   "cap": "cap_b3",
-   "tsize": 32
-  },
-  {
-   "id": "C.b4",
-   "page": "C",
-   "kind": "button",
-   "x": 546,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main"
-   ],
-   "key": "c_b4",
-   "cap": "cap_b4",
-   "tsize": 32
-  },
-  {
-   "id": "C.b5",
-   "page": "C",
-   "kind": "button",
-   "x": 724,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main"
-   ],
-   "key": "c_b5",
-   "cap": "cap_b5",
-   "tsize": 32
-  },
-  {
-   "id": "C.b6",
-   "page": "C",
-   "kind": "button",
-   "x": 902,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "c_b6",
-   "cap": "cap_b6",
-   "tsize": 32
-  },
-  {
-   "id": "C.b7",
-   "page": "C",
-   "kind": "button",
-   "x": 1080,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "c_b7",
-   "cap": "cap_b7",
-   "tsize": 32
-  },
-  {
-   "id": "C.b8",
-   "page": "C",
-   "kind": "button",
-   "x": 190,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "c_b8",
-   "cap": "cap_b8",
-   "tsize": 32
-  },
-  {
-   "id": "C.b9",
-   "page": "C",
-   "kind": "button",
-   "x": 368,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "c_b9",
-   "cap": "cap_b9",
-   "tsize": 32
-  },
-  {
-   "id": "C.b10",
-   "page": "C",
-   "kind": "button",
-   "x": 546,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main"
-   ],
-   "key": "c_b10",
-   "cap": "cap_b10",
-   "tsize": 32
-  },
-  {
-   "id": "C.b11",
-   "page": "C",
-   "kind": "button",
-   "x": 724,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main"
-   ],
-   "key": "c_b11",
-   "cap": "cap_b11",
-   "tsize": 32
-  },
-  {
-   "id": "C.b12",
-   "page": "C",
-   "kind": "button",
-   "x": 902,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "c_b12",
-   "cap": "cap_b12",
-   "tsize": 30
-  },
-  {
-   "id": "C.b13",
-   "page": "C",
-   "kind": "button",
-   "x": 1080,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "c_b13",
-   "cap": "cap_b13",
-   "tsize": 32
-  },
-  {
-   "id": "C.zoom_screen",
-   "page": "C",
-   "kind": "screen",
-   "x": 580,
-   "y": 148,
-   "w": 278,
-   "h": 278,
-   "views": [
-    "Zoom"
-   ]
-  },
-  {
-   "id": "C.play",
-   "page": "C",
-   "kind": "name_tile",
-   "x": 20,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "c_sel",
-   "name_key": "c_cap",
-   "sub_key": "c_play"
-  },
-  {
-   "id": "C.level",
-   "page": "C",
-   "kind": "value_tile",
-   "x": 270,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "c_lvl",
-   "cap": "cap_level"
-  },
-  {
-   "id": "C.keys",
-   "page": "C",
-   "kind": "button",
-   "x": 520,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "c_go_keys",
-   "cap": "cap_keys",
-   "tsize": 36
-  },
-  {
-   "id": "C.loadsave",
-   "page": "C",
-   "kind": "button",
-   "x": 770,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "c_go_ld",
-   "cap": "cap_loadsave",
-   "tsize": 34
-  },
-  {
-   "id": "C.screen",
-   "page": "C",
-   "kind": "button",
-   "x": 1020,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "c_go_zoom",
-   "cap": "cap_screen",
-   "tsize": 36
-  },
-  {
-   "id": "C.ktray1",
-   "page": "C",
-   "kind": "tray",
-   "x": 14,
-   "y": 138,
-   "w": 1252,
-   "h": 192,
-   "views": [
-    "Keys"
-   ]
-  },
-  {
-   "id": "C.k1",
-   "page": "C",
-   "kind": "button",
-   "x": 24,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k1",
-   "cap": "cap_k1",
-   "tsize": 26
-  },
-  {
-   "id": "C.k3",
-   "page": "C",
-   "kind": "button",
-   "x": 121,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k3",
-   "cap": "cap_k3",
-   "tsize": 26
-  },
-  {
-   "id": "C.k5",
-   "page": "C",
-   "kind": "button",
-   "x": 218,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k5",
-   "cap": "cap_k5",
-   "tsize": 26
-  },
-  {
-   "id": "C.k8",
-   "page": "C",
-   "kind": "button",
-   "x": 325,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k8",
-   "cap": "cap_k8",
-   "tsize": 26
-  },
-  {
-   "id": "C.k10",
-   "page": "C",
-   "kind": "button",
-   "x": 422,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k10",
-   "cap": "cap_k10",
-   "tsize": 26
-  },
-  {
-   "id": "C.k13",
-   "page": "C",
-   "kind": "button",
-   "x": 529,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k13",
-   "cap": "cap_k13",
-   "tsize": 26
-  },
-  {
-   "id": "C.k15",
-   "page": "C",
-   "kind": "button",
-   "x": 626,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k15",
-   "cap": "cap_k15",
-   "tsize": 26
-  },
-  {
-   "id": "C.k17",
-   "page": "C",
-   "kind": "button",
-   "x": 723,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k17",
-   "cap": "cap_k17",
-   "tsize": 26
-  },
-  {
-   "id": "C.k20",
-   "page": "C",
-   "kind": "button",
-   "x": 830,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k20",
-   "cap": "cap_k20",
-   "tsize": 26
-  },
-  {
-   "id": "C.k22",
-   "page": "C",
-   "kind": "button",
-   "x": 927,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k22",
-   "cap": "cap_k22",
-   "tsize": 26
-  },
-  {
-   "id": "C.k25",
-   "page": "C",
-   "kind": "button",
-   "x": 1034,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k25",
-   "cap": "cap_k25",
-   "tsize": 26
-  },
-  {
-   "id": "C.kback",
-   "page": "C",
-   "kind": "button",
-   "x": 1136,
-   "y": 150,
-   "w": 120,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_go_keys",
-   "cap": "cap_back",
-   "tsize": 34
-  },
-  {
-   "id": "C.ktray2",
-   "page": "C",
-   "kind": "tray",
-   "x": 14,
-   "y": 342,
-   "w": 1252,
-   "h": 282,
-   "views": [
-    "Keys"
-   ]
-  },
-  {
-   "id": "C.k0",
-   "page": "C",
-   "kind": "button",
-   "x": 24,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k0",
-   "cap": "cap_k0",
-   "tsize": 28
-  },
-  {
-   "id": "C.k2",
-   "page": "C",
-   "kind": "button",
-   "x": 101,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k2",
-   "cap": "cap_k2",
-   "tsize": 28
-  },
-  {
-   "id": "C.k4",
-   "page": "C",
-   "kind": "button",
-   "x": 178,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k4",
-   "cap": "cap_k4",
-   "tsize": 28
-  },
-  {
-   "id": "C.k6",
-   "page": "C",
-   "kind": "button",
-   "x": 255,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k6",
-   "cap": "cap_k6",
-   "tsize": 28
-  },
-  {
-   "id": "C.k7",
-   "page": "C",
-   "kind": "button",
-   "x": 332,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k7",
-   "cap": "cap_k7",
-   "tsize": 28
-  },
-  {
-   "id": "C.k9",
-   "page": "C",
-   "kind": "button",
-   "x": 409,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k9",
-   "cap": "cap_k9",
-   "tsize": 28
-  },
-  {
-   "id": "C.k11",
-   "page": "C",
-   "kind": "button",
-   "x": 486,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k11",
-   "cap": "cap_k11",
-   "tsize": 28
-  },
-  {
-   "id": "C.k12",
-   "page": "C",
-   "kind": "button",
-   "x": 563,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k12",
-   "cap": "cap_k12",
-   "tsize": 28
-  },
-  {
-   "id": "C.k14",
-   "page": "C",
-   "kind": "button",
-   "x": 640,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k14",
-   "cap": "cap_k14",
-   "tsize": 28
-  },
-  {
-   "id": "C.k16",
-   "page": "C",
-   "kind": "button",
-   "x": 717,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k16",
-   "cap": "cap_k16",
-   "tsize": 28
-  },
-  {
-   "id": "C.k18",
-   "page": "C",
-   "kind": "button",
-   "x": 794,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k18",
-   "cap": "cap_k18",
-   "tsize": 28
-  },
-  {
-   "id": "C.k19",
-   "page": "C",
-   "kind": "button",
-   "x": 871,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k19",
-   "cap": "cap_k19",
-   "tsize": 28
-  },
-  {
-   "id": "C.k21",
-   "page": "C",
-   "kind": "button",
-   "x": 948,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k21",
-   "cap": "cap_k21",
-   "tsize": 28
-  },
-  {
-   "id": "C.k23",
-   "page": "C",
-   "kind": "button",
-   "x": 1025,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k23",
-   "cap": "cap_k23",
-   "tsize": 28
-  },
-  {
-   "id": "C.k24",
-   "page": "C",
-   "kind": "button",
-   "x": 1102,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k24",
-   "cap": "cap_k24",
-   "tsize": 28
-  },
-  {
-   "id": "C.k26",
-   "page": "C",
-   "kind": "button",
-   "x": 1179,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "c_k26",
-   "cap": "cap_k26",
-   "tsize": 28
-  },
-  {
-   "id": "D.strip",
-   "page": "D",
-   "kind": "tray",
-   "x": 14,
-   "y": 6,
-   "w": 1252,
-   "h": 122,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ]
-  },
-  {
-   "id": "D.q1",
-   "page": "D",
-   "kind": "strip",
-   "x": 22,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "d_ql1",
-   "name_key": "d_qn1"
-  },
-  {
-   "id": "D.q2",
-   "page": "D",
-   "kind": "strip",
-   "x": 177,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "d_ql2",
-   "name_key": "d_qn2"
-  },
-  {
-   "id": "D.q3",
-   "page": "D",
-   "kind": "strip",
-   "x": 332,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "d_ql3",
-   "name_key": "d_qn3"
-  },
-  {
-   "id": "D.q4",
-   "page": "D",
-   "kind": "strip",
-   "x": 487,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "d_ql4",
-   "name_key": "d_qn4"
-  },
-  {
-   "id": "D.q5",
-   "page": "D",
-   "kind": "strip",
-   "x": 642,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "d_ql5",
-   "name_key": "d_qn5"
-  },
-  {
-   "id": "D.q6",
-   "page": "D",
-   "kind": "strip",
-   "x": 797,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "d_lvl",
-   "name_key": "d_qn6"
-  },
-  {
-   "id": "D.q7",
-   "page": "D",
-   "kind": "strip",
-   "x": 952,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "d_ql7",
-   "name_key": "d_qn7"
-  },
-  {
-   "id": "D.q8",
-   "page": "D",
-   "kind": "strip",
-   "x": 1107,
-   "y": 14,
-   "w": 143,
-   "h": 106,
-   "views": [
-    "Main",
-    "Zoom",
-    "Keys"
-   ],
-   "key": "d_ql8",
-   "name_key": "d_qn8"
-  },
-  {
-   "id": "D.tray",
-   "page": "D",
-   "kind": "tray",
-   "x": 14,
-   "y": 138,
-   "w": 1252,
-   "h": 298,
-   "views": [
-    "Main",
-    "Zoom"
-   ]
-  },
-  {
-   "id": "D.b0",
-   "page": "D",
-   "kind": "button",
-   "x": 24,
-   "y": 148,
-   "w": 150,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "d_b0",
-   "cap": "cap_b0",
-   "tsize": 32
-  },
-  {
-   "id": "D.b1",
-   "page": "D",
-   "kind": "button",
-   "x": 24,
-   "y": 292,
-   "w": 150,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "d_b1",
-   "cap": "cap_b1",
-   "tsize": 32
-  },
-  {
-   "id": "D.b2",
-   "page": "D",
-   "kind": "button",
-   "x": 190,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "d_b2",
-   "cap": "cap_b2",
-   "tsize": 32
-  },
-  {
-   "id": "D.b3",
-   "page": "D",
-   "kind": "button",
-   "x": 368,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "d_b3",
-   "cap": "cap_b3",
-   "tsize": 32
-  },
-  {
-   "id": "D.b4",
-   "page": "D",
-   "kind": "button",
-   "x": 546,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main"
-   ],
-   "key": "d_b4",
-   "cap": "cap_b4",
-   "tsize": 32
-  },
-  {
-   "id": "D.b5",
-   "page": "D",
-   "kind": "button",
-   "x": 724,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main"
-   ],
-   "key": "d_b5",
-   "cap": "cap_b5",
-   "tsize": 32
-  },
-  {
-   "id": "D.b6",
-   "page": "D",
-   "kind": "button",
-   "x": 902,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "d_b6",
-   "cap": "cap_b6",
-   "tsize": 32
-  },
-  {
-   "id": "D.b7",
-   "page": "D",
-   "kind": "button",
-   "x": 1080,
-   "y": 148,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "d_b7",
-   "cap": "cap_b7",
-   "tsize": 32
-  },
-  {
-   "id": "D.b8",
-   "page": "D",
-   "kind": "button",
-   "x": 190,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "d_b8",
-   "cap": "cap_b8",
-   "tsize": 32
-  },
-  {
-   "id": "D.b9",
-   "page": "D",
-   "kind": "button",
-   "x": 368,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "d_b9",
-   "cap": "cap_b9",
-   "tsize": 32
-  },
-  {
-   "id": "D.b10",
-   "page": "D",
-   "kind": "button",
-   "x": 546,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main"
-   ],
-   "key": "d_b10",
-   "cap": "cap_b10",
-   "tsize": 32
-  },
-  {
-   "id": "D.b11",
-   "page": "D",
-   "kind": "button",
-   "x": 724,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main"
-   ],
-   "key": "d_b11",
-   "cap": "cap_b11",
-   "tsize": 32
-  },
-  {
-   "id": "D.b12",
-   "page": "D",
-   "kind": "button",
-   "x": 902,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "d_b12",
-   "cap": "cap_b12",
-   "tsize": 30
-  },
-  {
-   "id": "D.b13",
-   "page": "D",
-   "kind": "button",
-   "x": 1080,
-   "y": 292,
-   "w": 168,
-   "h": 134,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "d_b13",
-   "cap": "cap_b13",
-   "tsize": 32
-  },
-  {
-   "id": "D.zoom_screen",
-   "page": "D",
-   "kind": "screen",
-   "x": 580,
-   "y": 148,
-   "w": 278,
-   "h": 278,
-   "views": [
-    "Zoom"
-   ]
-  },
-  {
-   "id": "D.play",
-   "page": "D",
-   "kind": "name_tile",
-   "x": 20,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "d_sel",
-   "name_key": "d_cap",
-   "sub_key": "d_play"
-  },
-  {
-   "id": "D.level",
-   "page": "D",
-   "kind": "value_tile",
-   "x": 270,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "d_lvl",
-   "cap": "cap_level"
-  },
-  {
-   "id": "D.keys",
-   "page": "D",
-   "kind": "button",
-   "x": 520,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "d_go_keys",
-   "cap": "cap_keys",
-   "tsize": 36
-  },
-  {
-   "id": "D.loadsave",
-   "page": "D",
-   "kind": "button",
-   "x": 770,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "d_go_ld",
-   "cap": "cap_loadsave",
-   "tsize": 34
-  },
-  {
-   "id": "D.screen",
-   "page": "D",
-   "kind": "button",
-   "x": 1020,
-   "y": 452,
-   "w": 240,
-   "h": 166,
-   "views": [
-    "Main",
-    "Zoom"
-   ],
-   "key": "d_go_zoom",
-   "cap": "cap_screen",
-   "tsize": 36
-  },
-  {
-   "id": "D.ktray1",
-   "page": "D",
-   "kind": "tray",
-   "x": 14,
-   "y": 138,
-   "w": 1252,
-   "h": 192,
-   "views": [
-    "Keys"
-   ]
-  },
-  {
-   "id": "D.k1",
-   "page": "D",
-   "kind": "button",
-   "x": 24,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k1",
-   "cap": "cap_k1",
-   "tsize": 26
-  },
-  {
-   "id": "D.k3",
-   "page": "D",
-   "kind": "button",
-   "x": 121,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k3",
-   "cap": "cap_k3",
-   "tsize": 26
-  },
-  {
-   "id": "D.k5",
-   "page": "D",
-   "kind": "button",
-   "x": 218,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k5",
-   "cap": "cap_k5",
-   "tsize": 26
-  },
-  {
-   "id": "D.k8",
-   "page": "D",
-   "kind": "button",
-   "x": 325,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k8",
-   "cap": "cap_k8",
-   "tsize": 26
-  },
-  {
-   "id": "D.k10",
-   "page": "D",
-   "kind": "button",
-   "x": 422,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k10",
-   "cap": "cap_k10",
-   "tsize": 26
-  },
-  {
-   "id": "D.k13",
-   "page": "D",
-   "kind": "button",
-   "x": 529,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k13",
-   "cap": "cap_k13",
-   "tsize": 26
-  },
-  {
-   "id": "D.k15",
-   "page": "D",
-   "kind": "button",
-   "x": 626,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k15",
-   "cap": "cap_k15",
-   "tsize": 26
-  },
-  {
-   "id": "D.k17",
-   "page": "D",
-   "kind": "button",
-   "x": 723,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k17",
-   "cap": "cap_k17",
-   "tsize": 26
-  },
-  {
-   "id": "D.k20",
-   "page": "D",
-   "kind": "button",
-   "x": 830,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k20",
-   "cap": "cap_k20",
-   "tsize": 26
-  },
-  {
-   "id": "D.k22",
-   "page": "D",
-   "kind": "button",
-   "x": 927,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k22",
-   "cap": "cap_k22",
-   "tsize": 26
-  },
-  {
-   "id": "D.k25",
-   "page": "D",
-   "kind": "button",
-   "x": 1034,
-   "y": 150,
-   "w": 91,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k25",
-   "cap": "cap_k25",
-   "tsize": 26
-  },
-  {
-   "id": "D.kback",
-   "page": "D",
-   "kind": "button",
-   "x": 1136,
-   "y": 150,
-   "w": 120,
-   "h": 168,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_go_keys",
-   "cap": "cap_back",
-   "tsize": 34
-  },
-  {
-   "id": "D.ktray2",
-   "page": "D",
-   "kind": "tray",
-   "x": 14,
-   "y": 342,
-   "w": 1252,
-   "h": 282,
-   "views": [
-    "Keys"
-   ]
-  },
-  {
-   "id": "D.k0",
-   "page": "D",
-   "kind": "button",
-   "x": 24,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k0",
-   "cap": "cap_k0",
-   "tsize": 28
-  },
-  {
-   "id": "D.k2",
-   "page": "D",
-   "kind": "button",
-   "x": 101,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k2",
-   "cap": "cap_k2",
-   "tsize": 28
-  },
-  {
-   "id": "D.k4",
-   "page": "D",
-   "kind": "button",
-   "x": 178,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k4",
-   "cap": "cap_k4",
-   "tsize": 28
-  },
-  {
-   "id": "D.k6",
-   "page": "D",
-   "kind": "button",
-   "x": 255,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k6",
-   "cap": "cap_k6",
-   "tsize": 28
-  },
-  {
-   "id": "D.k7",
-   "page": "D",
-   "kind": "button",
-   "x": 332,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k7",
-   "cap": "cap_k7",
-   "tsize": 28
-  },
-  {
-   "id": "D.k9",
-   "page": "D",
-   "kind": "button",
-   "x": 409,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k9",
-   "cap": "cap_k9",
-   "tsize": 28
-  },
-  {
-   "id": "D.k11",
-   "page": "D",
-   "kind": "button",
-   "x": 486,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k11",
-   "cap": "cap_k11",
-   "tsize": 28
-  },
-  {
-   "id": "D.k12",
-   "page": "D",
-   "kind": "button",
-   "x": 563,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k12",
-   "cap": "cap_k12",
-   "tsize": 28
-  },
-  {
-   "id": "D.k14",
-   "page": "D",
-   "kind": "button",
-   "x": 640,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k14",
-   "cap": "cap_k14",
-   "tsize": 28
-  },
-  {
-   "id": "D.k16",
-   "page": "D",
-   "kind": "button",
-   "x": 717,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k16",
-   "cap": "cap_k16",
-   "tsize": 28
-  },
-  {
-   "id": "D.k18",
-   "page": "D",
-   "kind": "button",
-   "x": 794,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k18",
-   "cap": "cap_k18",
-   "tsize": 28
-  },
-  {
-   "id": "D.k19",
-   "page": "D",
-   "kind": "button",
-   "x": 871,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k19",
-   "cap": "cap_k19",
-   "tsize": 28
-  },
-  {
-   "id": "D.k21",
-   "page": "D",
-   "kind": "button",
-   "x": 948,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k21",
-   "cap": "cap_k21",
-   "tsize": 28
-  },
-  {
-   "id": "D.k23",
-   "page": "D",
-   "kind": "button",
-   "x": 1025,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k23",
-   "cap": "cap_k23",
-   "tsize": 28
-  },
-  {
-   "id": "D.k24",
-   "page": "D",
-   "kind": "button",
-   "x": 1102,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k24",
-   "cap": "cap_k24",
-   "tsize": 28
-  },
-  {
-   "id": "D.k26",
-   "page": "D",
-   "kind": "button",
-   "x": 1179,
-   "y": 352,
-   "w": 70,
-   "h": 262,
-   "views": [
-    "Keys"
-   ],
-   "key": "d_k26",
-   "cap": "cap_k26",
-   "tsize": 28
   },
   {
    "id": "MIX.tray",
@@ -4632,1058 +992,6 @@
    "tsize": 30
   },
   {
-   "id": "A.ld_tray",
-   "page": "A",
-   "kind": "tray",
-   "x": 14,
-   "y": 4,
-   "w": 690,
-   "h": 620,
-   "views": [
-    "Loader"
-   ]
-  },
-  {
-   "id": "A.ld_path",
-   "page": "A",
-   "kind": "text_tile",
-   "x": 24,
-   "y": 12,
-   "w": 670,
-   "h": 60,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_path",
-   "tsize": 30
-  },
-  {
-   "id": "A.ld_rows",
-   "page": "A",
-   "kind": "list",
-   "x": 24,
-   "y": 84,
-   "w": 640,
-   "h": 532,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_row",
-   "rows": 7,
-   "th": 68,
-   "gap": 8,
-   "tsize": 34
-  },
-  {
-   "id": "A.ld_scroll",
-   "page": "A",
-   "kind": "scroll",
-   "x": 670,
-   "y": 84,
-   "w": 30,
-   "h": 532,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_sel"
-  },
-  {
-   "id": "A.ld_tray2",
-   "page": "A",
-   "kind": "tray",
-   "x": 722,
-   "y": 4,
-   "w": 544,
-   "h": 620,
-   "views": [
-    "Loader"
-   ]
-  },
-  {
-   "id": "A.ld_t_a",
-   "page": "A",
-   "kind": "button",
-   "x": 732,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_a",
-   "cap": "cap_a",
-   "tsize": 34
-  },
-  {
-   "id": "A.ld_t_b",
-   "page": "A",
-   "kind": "button",
-   "x": 838,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_b",
-   "cap": "cap_b",
-   "tsize": 34
-  },
-  {
-   "id": "A.ld_t_c",
-   "page": "A",
-   "kind": "button",
-   "x": 944,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_c",
-   "cap": "cap_c",
-   "tsize": 34
-  },
-  {
-   "id": "A.ld_t_d",
-   "page": "A",
-   "kind": "button",
-   "x": 1050,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_d",
-   "cap": "cap_d",
-   "tsize": 34
-  },
-  {
-   "id": "A.ld_t_all",
-   "page": "A",
-   "kind": "button",
-   "x": 1156,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_all",
-   "cap": "cap_all",
-   "tsize": 28
-  },
-  {
-   "id": "A.ld_fw",
-   "page": "A",
-   "kind": "button",
-   "x": 732,
-   "y": 96,
-   "w": 260,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_m_fw",
-   "cap": "cap_fw",
-   "tsize": 30
-  },
-  {
-   "id": "A.ld_set",
-   "page": "A",
-   "kind": "button",
-   "x": 1002,
-   "y": 96,
-   "w": 254,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_m_set",
-   "cap": "cap_setups",
-   "tsize": 30
-  },
-  {
-   "id": "A.ld_places",
-   "page": "A",
-   "kind": "button",
-   "x": 732,
-   "y": 180,
-   "w": 260,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_places",
-   "cap": "cap_places",
-   "tsize": 30
-  },
-  {
-   "id": "A.ld_up",
-   "page": "A",
-   "kind": "button",
-   "x": 1002,
-   "y": 180,
-   "w": 254,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_up",
-   "cap": "cap_up",
-   "tsize": 30
-  },
-  {
-   "id": "A.ld_load",
-   "page": "A",
-   "kind": "button",
-   "x": 732,
-   "y": 264,
-   "w": 260,
-   "h": 176,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_load",
-   "cap": "cap_load",
-   "tsize": 44
-  },
-  {
-   "id": "A.ld_save",
-   "page": "A",
-   "kind": "button",
-   "x": 1002,
-   "y": 264,
-   "w": 254,
-   "h": 176,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_save",
-   "cap": "cap_save",
-   "tsize": 44
-  },
-  {
-   "id": "A.ld_back",
-   "page": "A",
-   "kind": "button",
-   "x": 732,
-   "y": 452,
-   "w": 260,
-   "h": 164,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_back",
-   "cap": "cap_back",
-   "tsize": 34
-  },
-  {
-   "id": "A.ld_newdir",
-   "page": "A",
-   "kind": "button",
-   "x": 1002,
-   "y": 452,
-   "w": 254,
-   "h": 164,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_newdir",
-   "cap": "cap_newdir",
-   "tsize": 30
-  },
-  {
-   "id": "B.ld_tray",
-   "page": "B",
-   "kind": "tray",
-   "x": 14,
-   "y": 4,
-   "w": 690,
-   "h": 620,
-   "views": [
-    "Loader"
-   ]
-  },
-  {
-   "id": "B.ld_path",
-   "page": "B",
-   "kind": "text_tile",
-   "x": 24,
-   "y": 12,
-   "w": 670,
-   "h": 60,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_path",
-   "tsize": 30
-  },
-  {
-   "id": "B.ld_rows",
-   "page": "B",
-   "kind": "list",
-   "x": 24,
-   "y": 84,
-   "w": 640,
-   "h": 532,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_row",
-   "rows": 7,
-   "th": 68,
-   "gap": 8,
-   "tsize": 34
-  },
-  {
-   "id": "B.ld_scroll",
-   "page": "B",
-   "kind": "scroll",
-   "x": 670,
-   "y": 84,
-   "w": 30,
-   "h": 532,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_sel"
-  },
-  {
-   "id": "B.ld_tray2",
-   "page": "B",
-   "kind": "tray",
-   "x": 722,
-   "y": 4,
-   "w": 544,
-   "h": 620,
-   "views": [
-    "Loader"
-   ]
-  },
-  {
-   "id": "B.ld_t_a",
-   "page": "B",
-   "kind": "button",
-   "x": 732,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_a",
-   "cap": "cap_a",
-   "tsize": 34
-  },
-  {
-   "id": "B.ld_t_b",
-   "page": "B",
-   "kind": "button",
-   "x": 838,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_b",
-   "cap": "cap_b",
-   "tsize": 34
-  },
-  {
-   "id": "B.ld_t_c",
-   "page": "B",
-   "kind": "button",
-   "x": 944,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_c",
-   "cap": "cap_c",
-   "tsize": 34
-  },
-  {
-   "id": "B.ld_t_d",
-   "page": "B",
-   "kind": "button",
-   "x": 1050,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_d",
-   "cap": "cap_d",
-   "tsize": 34
-  },
-  {
-   "id": "B.ld_t_all",
-   "page": "B",
-   "kind": "button",
-   "x": 1156,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_all",
-   "cap": "cap_all",
-   "tsize": 28
-  },
-  {
-   "id": "B.ld_fw",
-   "page": "B",
-   "kind": "button",
-   "x": 732,
-   "y": 96,
-   "w": 260,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_m_fw",
-   "cap": "cap_fw",
-   "tsize": 30
-  },
-  {
-   "id": "B.ld_set",
-   "page": "B",
-   "kind": "button",
-   "x": 1002,
-   "y": 96,
-   "w": 254,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_m_set",
-   "cap": "cap_setups",
-   "tsize": 30
-  },
-  {
-   "id": "B.ld_places",
-   "page": "B",
-   "kind": "button",
-   "x": 732,
-   "y": 180,
-   "w": 260,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_places",
-   "cap": "cap_places",
-   "tsize": 30
-  },
-  {
-   "id": "B.ld_up",
-   "page": "B",
-   "kind": "button",
-   "x": 1002,
-   "y": 180,
-   "w": 254,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_up",
-   "cap": "cap_up",
-   "tsize": 30
-  },
-  {
-   "id": "B.ld_load",
-   "page": "B",
-   "kind": "button",
-   "x": 732,
-   "y": 264,
-   "w": 260,
-   "h": 176,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_load",
-   "cap": "cap_load",
-   "tsize": 44
-  },
-  {
-   "id": "B.ld_save",
-   "page": "B",
-   "kind": "button",
-   "x": 1002,
-   "y": 264,
-   "w": 254,
-   "h": 176,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_save",
-   "cap": "cap_save",
-   "tsize": 44
-  },
-  {
-   "id": "B.ld_back",
-   "page": "B",
-   "kind": "button",
-   "x": 732,
-   "y": 452,
-   "w": 260,
-   "h": 164,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_back",
-   "cap": "cap_back",
-   "tsize": 34
-  },
-  {
-   "id": "B.ld_newdir",
-   "page": "B",
-   "kind": "button",
-   "x": 1002,
-   "y": 452,
-   "w": 254,
-   "h": 164,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_newdir",
-   "cap": "cap_newdir",
-   "tsize": 30
-  },
-  {
-   "id": "C.ld_tray",
-   "page": "C",
-   "kind": "tray",
-   "x": 14,
-   "y": 4,
-   "w": 690,
-   "h": 620,
-   "views": [
-    "Loader"
-   ]
-  },
-  {
-   "id": "C.ld_path",
-   "page": "C",
-   "kind": "text_tile",
-   "x": 24,
-   "y": 12,
-   "w": 670,
-   "h": 60,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_path",
-   "tsize": 30
-  },
-  {
-   "id": "C.ld_rows",
-   "page": "C",
-   "kind": "list",
-   "x": 24,
-   "y": 84,
-   "w": 640,
-   "h": 532,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_row",
-   "rows": 7,
-   "th": 68,
-   "gap": 8,
-   "tsize": 34
-  },
-  {
-   "id": "C.ld_scroll",
-   "page": "C",
-   "kind": "scroll",
-   "x": 670,
-   "y": 84,
-   "w": 30,
-   "h": 532,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_sel"
-  },
-  {
-   "id": "C.ld_tray2",
-   "page": "C",
-   "kind": "tray",
-   "x": 722,
-   "y": 4,
-   "w": 544,
-   "h": 620,
-   "views": [
-    "Loader"
-   ]
-  },
-  {
-   "id": "C.ld_t_a",
-   "page": "C",
-   "kind": "button",
-   "x": 732,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_a",
-   "cap": "cap_a",
-   "tsize": 34
-  },
-  {
-   "id": "C.ld_t_b",
-   "page": "C",
-   "kind": "button",
-   "x": 838,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_b",
-   "cap": "cap_b",
-   "tsize": 34
-  },
-  {
-   "id": "C.ld_t_c",
-   "page": "C",
-   "kind": "button",
-   "x": 944,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_c",
-   "cap": "cap_c",
-   "tsize": 34
-  },
-  {
-   "id": "C.ld_t_d",
-   "page": "C",
-   "kind": "button",
-   "x": 1050,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_d",
-   "cap": "cap_d",
-   "tsize": 34
-  },
-  {
-   "id": "C.ld_t_all",
-   "page": "C",
-   "kind": "button",
-   "x": 1156,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_all",
-   "cap": "cap_all",
-   "tsize": 28
-  },
-  {
-   "id": "C.ld_fw",
-   "page": "C",
-   "kind": "button",
-   "x": 732,
-   "y": 96,
-   "w": 260,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_m_fw",
-   "cap": "cap_fw",
-   "tsize": 30
-  },
-  {
-   "id": "C.ld_set",
-   "page": "C",
-   "kind": "button",
-   "x": 1002,
-   "y": 96,
-   "w": 254,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_m_set",
-   "cap": "cap_setups",
-   "tsize": 30
-  },
-  {
-   "id": "C.ld_places",
-   "page": "C",
-   "kind": "button",
-   "x": 732,
-   "y": 180,
-   "w": 260,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_places",
-   "cap": "cap_places",
-   "tsize": 30
-  },
-  {
-   "id": "C.ld_up",
-   "page": "C",
-   "kind": "button",
-   "x": 1002,
-   "y": 180,
-   "w": 254,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_up",
-   "cap": "cap_up",
-   "tsize": 30
-  },
-  {
-   "id": "C.ld_load",
-   "page": "C",
-   "kind": "button",
-   "x": 732,
-   "y": 264,
-   "w": 260,
-   "h": 176,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_load",
-   "cap": "cap_load",
-   "tsize": 44
-  },
-  {
-   "id": "C.ld_save",
-   "page": "C",
-   "kind": "button",
-   "x": 1002,
-   "y": 264,
-   "w": 254,
-   "h": 176,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_save",
-   "cap": "cap_save",
-   "tsize": 44
-  },
-  {
-   "id": "C.ld_back",
-   "page": "C",
-   "kind": "button",
-   "x": 732,
-   "y": 452,
-   "w": 260,
-   "h": 164,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_back",
-   "cap": "cap_back",
-   "tsize": 34
-  },
-  {
-   "id": "C.ld_newdir",
-   "page": "C",
-   "kind": "button",
-   "x": 1002,
-   "y": 452,
-   "w": 254,
-   "h": 164,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_newdir",
-   "cap": "cap_newdir",
-   "tsize": 30
-  },
-  {
-   "id": "D.ld_tray",
-   "page": "D",
-   "kind": "tray",
-   "x": 14,
-   "y": 4,
-   "w": 690,
-   "h": 620,
-   "views": [
-    "Loader"
-   ]
-  },
-  {
-   "id": "D.ld_path",
-   "page": "D",
-   "kind": "text_tile",
-   "x": 24,
-   "y": 12,
-   "w": 670,
-   "h": 60,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_path",
-   "tsize": 30
-  },
-  {
-   "id": "D.ld_rows",
-   "page": "D",
-   "kind": "list",
-   "x": 24,
-   "y": 84,
-   "w": 640,
-   "h": 532,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_row",
-   "rows": 7,
-   "th": 68,
-   "gap": 8,
-   "tsize": 34
-  },
-  {
-   "id": "D.ld_scroll",
-   "page": "D",
-   "kind": "scroll",
-   "x": 670,
-   "y": 84,
-   "w": 30,
-   "h": 532,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_sel"
-  },
-  {
-   "id": "D.ld_tray2",
-   "page": "D",
-   "kind": "tray",
-   "x": 722,
-   "y": 4,
-   "w": 544,
-   "h": 620,
-   "views": [
-    "Loader"
-   ]
-  },
-  {
-   "id": "D.ld_t_a",
-   "page": "D",
-   "kind": "button",
-   "x": 732,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_a",
-   "cap": "cap_a",
-   "tsize": 34
-  },
-  {
-   "id": "D.ld_t_b",
-   "page": "D",
-   "kind": "button",
-   "x": 838,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_b",
-   "cap": "cap_b",
-   "tsize": 34
-  },
-  {
-   "id": "D.ld_t_c",
-   "page": "D",
-   "kind": "button",
-   "x": 944,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_c",
-   "cap": "cap_c",
-   "tsize": 34
-  },
-  {
-   "id": "D.ld_t_d",
-   "page": "D",
-   "kind": "button",
-   "x": 1050,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_d",
-   "cap": "cap_d",
-   "tsize": 34
-  },
-  {
-   "id": "D.ld_t_all",
-   "page": "D",
-   "kind": "button",
-   "x": 1156,
-   "y": 12,
-   "w": 98,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_t_all",
-   "cap": "cap_all",
-   "tsize": 28
-  },
-  {
-   "id": "D.ld_fw",
-   "page": "D",
-   "kind": "button",
-   "x": 732,
-   "y": 96,
-   "w": 260,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_m_fw",
-   "cap": "cap_fw",
-   "tsize": 30
-  },
-  {
-   "id": "D.ld_set",
-   "page": "D",
-   "kind": "button",
-   "x": 1002,
-   "y": 96,
-   "w": 254,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_m_set",
-   "cap": "cap_setups",
-   "tsize": 30
-  },
-  {
-   "id": "D.ld_places",
-   "page": "D",
-   "kind": "button",
-   "x": 732,
-   "y": 180,
-   "w": 260,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_places",
-   "cap": "cap_places",
-   "tsize": 30
-  },
-  {
-   "id": "D.ld_up",
-   "page": "D",
-   "kind": "button",
-   "x": 1002,
-   "y": 180,
-   "w": 254,
-   "h": 72,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_up",
-   "cap": "cap_up",
-   "tsize": 30
-  },
-  {
-   "id": "D.ld_load",
-   "page": "D",
-   "kind": "button",
-   "x": 732,
-   "y": 264,
-   "w": 260,
-   "h": 176,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_load",
-   "cap": "cap_load",
-   "tsize": 44
-  },
-  {
-   "id": "D.ld_save",
-   "page": "D",
-   "kind": "button",
-   "x": 1002,
-   "y": 264,
-   "w": 254,
-   "h": 176,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_save",
-   "cap": "cap_save",
-   "tsize": 44
-  },
-  {
-   "id": "D.ld_back",
-   "page": "D",
-   "kind": "button",
-   "x": 732,
-   "y": 452,
-   "w": 260,
-   "h": 164,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_back",
-   "cap": "cap_back",
-   "tsize": 34
-  },
-  {
-   "id": "D.ld_newdir",
-   "page": "D",
-   "kind": "button",
-   "x": 1002,
-   "y": 452,
-   "w": 254,
-   "h": 164,
-   "views": [
-    "Loader"
-   ],
-   "key": "ld_newdir",
-   "cap": "cap_newdir",
-   "tsize": 30
-  },
-  {
    "id": "LOA.ld_tray",
    "page": "LOADER",
    "kind": "tray",
@@ -5941,6 +1249,1185 @@
    "h": 164,
    "views": [
     "Main"
+   ],
+   "key": "ld_newdir",
+   "cap": "cap_newdir",
+   "tsize": 30
+  },
+  {
+   "id": "A.strip",
+   "page": "A",
+   "kind": "tray",
+   "x": 14,
+   "y": 6,
+   "w": 1256,
+   "h": 96,
+   "views": [
+    "Main",
+    "Keys"
+   ]
+  },
+  {
+   "id": "A.q1",
+   "page": "A",
+   "kind": "strip",
+   "x": 22,
+   "y": 14,
+   "w": 145,
+   "h": 76,
+   "views": [
+    "Main",
+    "Keys"
+   ],
+   "key": "a_ql1",
+   "name_key": "a_qn1"
+  },
+  {
+   "id": "A.q2",
+   "page": "A",
+   "kind": "strip",
+   "x": 177,
+   "y": 14,
+   "w": 145,
+   "h": 76,
+   "views": [
+    "Main",
+    "Keys"
+   ],
+   "key": "a_ql2",
+   "name_key": "a_qn2"
+  },
+  {
+   "id": "A.q3",
+   "page": "A",
+   "kind": "strip",
+   "x": 332,
+   "y": 14,
+   "w": 145,
+   "h": 76,
+   "views": [
+    "Main",
+    "Keys"
+   ],
+   "key": "a_ql3",
+   "name_key": "a_qn3"
+  },
+  {
+   "id": "A.q4",
+   "page": "A",
+   "kind": "strip",
+   "x": 487,
+   "y": 14,
+   "w": 145,
+   "h": 76,
+   "views": [
+    "Main",
+    "Keys"
+   ],
+   "key": "a_ql4",
+   "name_key": "a_qn4"
+  },
+  {
+   "id": "A.q5",
+   "page": "A",
+   "kind": "strip",
+   "x": 642,
+   "y": 14,
+   "w": 145,
+   "h": 76,
+   "views": [
+    "Main",
+    "Keys"
+   ],
+   "key": "a_ql5",
+   "name_key": "a_qn5"
+  },
+  {
+   "id": "A.q6",
+   "page": "A",
+   "kind": "strip",
+   "x": 797,
+   "y": 14,
+   "w": 145,
+   "h": 76,
+   "views": [
+    "Main",
+    "Keys"
+   ],
+   "key": "a_lvl",
+   "name_key": "a_qn6"
+  },
+  {
+   "id": "A.q7",
+   "page": "A",
+   "kind": "strip",
+   "x": 952,
+   "y": 14,
+   "w": 145,
+   "h": 76,
+   "views": [
+    "Main",
+    "Keys"
+   ],
+   "key": "a_ql7",
+   "name_key": "a_qn7"
+  },
+  {
+   "id": "A.q8",
+   "page": "A",
+   "kind": "strip",
+   "x": 1107,
+   "y": 14,
+   "w": 145,
+   "h": 76,
+   "views": [
+    "Main",
+    "Keys"
+   ],
+   "key": "a_ql8",
+   "name_key": "a_qn8"
+  },
+  {
+   "id": "A.tray",
+   "page": "A",
+   "kind": "tray",
+   "x": 16,
+   "y": 114,
+   "w": 1248,
+   "h": 502,
+   "views": [
+    "Main"
+   ]
+  },
+  {
+   "id": "A.b0",
+   "page": "A",
+   "kind": "button",
+   "x": 554,
+   "y": 276,
+   "w": 168,
+   "h": 72,
+   "views": [
+    "Main"
+   ],
+   "key": "a_b0",
+   "cap": "cap_b0",
+   "tsize": 32
+  },
+  {
+   "id": "A.b1",
+   "page": "A",
+   "kind": "button",
+   "x": 554,
+   "y": 201,
+   "w": 168,
+   "h": 72,
+   "views": [
+    "Main"
+   ],
+   "key": "a_b1",
+   "cap": "cap_b1",
+   "tsize": 32
+  },
+  {
+   "id": "A.b2",
+   "page": "A",
+   "kind": "button",
+   "x": 731,
+   "y": 126,
+   "w": 168,
+   "h": 72,
+   "views": [
+    "Main"
+   ],
+   "key": "a_b2",
+   "cap": "cap_b2",
+   "tsize": 32
+  },
+  {
+   "id": "A.b3",
+   "page": "A",
+   "kind": "button",
+   "x": 909,
+   "y": 275,
+   "w": 168,
+   "h": 72,
+   "views": [
+    "Main"
+   ],
+   "key": "a_b3",
+   "cap": "cap_b3",
+   "tsize": 32
+  },
+  {
+   "id": "A.b4",
+   "page": "A",
+   "kind": "button",
+   "x": 909,
+   "y": 126,
+   "w": 168,
+   "h": 72,
+   "views": [
+    "Main"
+   ],
+   "key": "a_b4",
+   "cap": "cap_b4",
+   "tsize": 32
+  },
+  {
+   "id": "A.b5",
+   "page": "A",
+   "kind": "button",
+   "x": 909,
+   "y": 201,
+   "w": 168,
+   "h": 72,
+   "views": [
+    "Main"
+   ],
+   "key": "a_b5",
+   "cap": "cap_b5",
+   "tsize": 32
+  },
+  {
+   "id": "A.b6",
+   "page": "A",
+   "kind": "button",
+   "x": 1086,
+   "y": 201,
+   "w": 168,
+   "h": 72,
+   "views": [
+    "Main"
+   ],
+   "key": "a_b6",
+   "cap": "cap_b6",
+   "tsize": 32
+  },
+  {
+   "id": "A.b7",
+   "page": "A",
+   "kind": "button",
+   "x": 1086,
+   "y": 275,
+   "w": 168,
+   "h": 72,
+   "views": [
+    "Main"
+   ],
+   "key": "a_b7",
+   "cap": "cap_b7",
+   "tsize": 32
+  },
+  {
+   "id": "A.b8",
+   "page": "A",
+   "kind": "button",
+   "x": 731,
+   "y": 350,
+   "w": 168,
+   "h": 72,
+   "views": [
+    "Main"
+   ],
+   "key": "a_b8",
+   "cap": "cap_b8",
+   "tsize": 32
+  },
+  {
+   "id": "A.b9",
+   "page": "A",
+   "kind": "button",
+   "x": 1086,
+   "y": 126,
+   "w": 168,
+   "h": 72,
+   "views": [
+    "Main"
+   ],
+   "key": "a_b9",
+   "cap": "cap_b9",
+   "tsize": 32
+  },
+  {
+   "id": "A.b10",
+   "page": "A",
+   "kind": "button",
+   "x": 731,
+   "y": 201,
+   "w": 168,
+   "h": 72,
+   "views": [
+    "Main"
+   ],
+   "key": "a_b10",
+   "cap": "cap_b10",
+   "tsize": 32
+  },
+  {
+   "id": "A.b11",
+   "page": "A",
+   "kind": "button",
+   "x": 731,
+   "y": 275,
+   "w": 168,
+   "h": 72,
+   "views": [
+    "Main"
+   ],
+   "key": "a_b11",
+   "cap": "cap_b11",
+   "tsize": 32
+  },
+  {
+   "id": "A.b12",
+   "page": "A",
+   "kind": "button",
+   "x": 1086,
+   "y": 350,
+   "w": 168,
+   "h": 72,
+   "views": [
+    "Main"
+   ],
+   "key": "a_b12",
+   "cap": "cap_b12",
+   "tsize": 30
+  },
+  {
+   "id": "A.b13",
+   "page": "A",
+   "kind": "button",
+   "x": 909,
+   "y": 350,
+   "w": 168,
+   "h": 72,
+   "views": [
+    "Main"
+   ],
+   "key": "a_b13",
+   "cap": "cap_b13",
+   "tsize": 32
+  },
+  {
+   "id": "A.fwscreen",
+   "page": "A",
+   "kind": "screen",
+   "x": 24,
+   "y": 120,
+   "w": 518,
+   "h": 488,
+   "views": [
+    "Main"
+   ]
+  },
+  {
+   "id": "A.play",
+   "page": "A",
+   "kind": "name_tile",
+   "x": 546,
+   "y": 450,
+   "w": 172,
+   "h": 142,
+   "views": [
+    "Main"
+   ],
+   "key": "a_sel",
+   "name_key": "a_name",
+   "sub_key": "a_play"
+  },
+  {
+   "id": "A.level",
+   "page": "A",
+   "kind": "value_tile",
+   "x": 727,
+   "y": 450,
+   "w": 172,
+   "h": 142,
+   "views": [
+    "Main"
+   ],
+   "key": "a_lvl",
+   "cap": "cap_level"
+  },
+  {
+   "id": "A.hold",
+   "page": "A",
+   "kind": "button",
+   "x": 554,
+   "y": 350,
+   "w": 168,
+   "h": 72,
+   "views": [
+    "Main"
+   ],
+   "key": "a_hold",
+   "cap": "a_holdcap",
+   "tsize": 32
+  },
+  {
+   "id": "A.keys",
+   "page": "A",
+   "kind": "button",
+   "x": 1088,
+   "y": 450,
+   "w": 172,
+   "h": 142,
+   "views": [
+    "Main"
+   ],
+   "key": "a_go_keys",
+   "cap": "cap_keys",
+   "tsize": 36
+  },
+  {
+   "id": "A.loadsave",
+   "page": "A",
+   "kind": "button",
+   "x": 907,
+   "y": 450,
+   "w": 172,
+   "h": 142,
+   "views": [
+    "Main"
+   ],
+   "key": "a_go_ld",
+   "cap": "cap_loadsave",
+   "tsize": 30
+  },
+  {
+   "id": "A.screen",
+   "page": "A",
+   "kind": "button",
+   "x": 1096,
+   "y": 430,
+   "w": 158,
+   "h": 142,
+   "views": [
+    "Main"
+   ],
+   "key": "a_go_zoom",
+   "cap": "cap_screen",
+   "tsize": 36,
+   "deleted": true
+  },
+  {
+   "id": "A.ktray1",
+   "page": "A",
+   "kind": "tray",
+   "x": 14,
+   "y": 138,
+   "w": 1252,
+   "h": 192,
+   "views": [
+    "Keys"
+   ]
+  },
+  {
+   "id": "A.k1",
+   "page": "A",
+   "kind": "button",
+   "x": 24,
+   "y": 150,
+   "w": 91,
+   "h": 168,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k1",
+   "cap": "cap_k1",
+   "tsize": 26
+  },
+  {
+   "id": "A.k3",
+   "page": "A",
+   "kind": "button",
+   "x": 121,
+   "y": 150,
+   "w": 91,
+   "h": 168,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k3",
+   "cap": "cap_k3",
+   "tsize": 26
+  },
+  {
+   "id": "A.k5",
+   "page": "A",
+   "kind": "button",
+   "x": 218,
+   "y": 150,
+   "w": 91,
+   "h": 168,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k5",
+   "cap": "cap_k5",
+   "tsize": 26
+  },
+  {
+   "id": "A.k8",
+   "page": "A",
+   "kind": "button",
+   "x": 325,
+   "y": 150,
+   "w": 91,
+   "h": 168,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k8",
+   "cap": "cap_k8",
+   "tsize": 26
+  },
+  {
+   "id": "A.k10",
+   "page": "A",
+   "kind": "button",
+   "x": 422,
+   "y": 150,
+   "w": 91,
+   "h": 168,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k10",
+   "cap": "cap_k10",
+   "tsize": 26
+  },
+  {
+   "id": "A.k13",
+   "page": "A",
+   "kind": "button",
+   "x": 529,
+   "y": 150,
+   "w": 91,
+   "h": 168,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k13",
+   "cap": "cap_k13",
+   "tsize": 26
+  },
+  {
+   "id": "A.k15",
+   "page": "A",
+   "kind": "button",
+   "x": 626,
+   "y": 150,
+   "w": 91,
+   "h": 168,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k15",
+   "cap": "cap_k15",
+   "tsize": 26
+  },
+  {
+   "id": "A.k17",
+   "page": "A",
+   "kind": "button",
+   "x": 723,
+   "y": 150,
+   "w": 91,
+   "h": 168,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k17",
+   "cap": "cap_k17",
+   "tsize": 26
+  },
+  {
+   "id": "A.k20",
+   "page": "A",
+   "kind": "button",
+   "x": 830,
+   "y": 150,
+   "w": 91,
+   "h": 168,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k20",
+   "cap": "cap_k20",
+   "tsize": 26
+  },
+  {
+   "id": "A.k22",
+   "page": "A",
+   "kind": "button",
+   "x": 927,
+   "y": 150,
+   "w": 91,
+   "h": 168,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k22",
+   "cap": "cap_k22",
+   "tsize": 26
+  },
+  {
+   "id": "A.k25",
+   "page": "A",
+   "kind": "button",
+   "x": 1034,
+   "y": 150,
+   "w": 91,
+   "h": 168,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k25",
+   "cap": "cap_k25",
+   "tsize": 26
+  },
+  {
+   "id": "A.khold",
+   "page": "A",
+   "kind": "button",
+   "x": 1136,
+   "y": 150,
+   "w": 120,
+   "h": 80,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_hold",
+   "cap": "a_holdcap",
+   "tsize": 26
+  },
+  {
+   "id": "A.kback",
+   "page": "A",
+   "kind": "button",
+   "x": 1136,
+   "y": 238,
+   "w": 120,
+   "h": 80,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_go_keys",
+   "cap": "cap_back",
+   "tsize": 32
+  },
+  {
+   "id": "A.ktray2",
+   "page": "A",
+   "kind": "tray",
+   "x": 14,
+   "y": 342,
+   "w": 1252,
+   "h": 282,
+   "views": [
+    "Keys"
+   ]
+  },
+  {
+   "id": "A.k0",
+   "page": "A",
+   "kind": "button",
+   "x": 24,
+   "y": 352,
+   "w": 70,
+   "h": 262,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k0",
+   "cap": "cap_k0",
+   "tsize": 28
+  },
+  {
+   "id": "A.k2",
+   "page": "A",
+   "kind": "button",
+   "x": 101,
+   "y": 352,
+   "w": 70,
+   "h": 262,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k2",
+   "cap": "cap_k2",
+   "tsize": 28
+  },
+  {
+   "id": "A.k4",
+   "page": "A",
+   "kind": "button",
+   "x": 178,
+   "y": 352,
+   "w": 70,
+   "h": 262,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k4",
+   "cap": "cap_k4",
+   "tsize": 28
+  },
+  {
+   "id": "A.k6",
+   "page": "A",
+   "kind": "button",
+   "x": 255,
+   "y": 352,
+   "w": 70,
+   "h": 262,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k6",
+   "cap": "cap_k6",
+   "tsize": 28
+  },
+  {
+   "id": "A.k7",
+   "page": "A",
+   "kind": "button",
+   "x": 332,
+   "y": 352,
+   "w": 70,
+   "h": 262,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k7",
+   "cap": "cap_k7",
+   "tsize": 28
+  },
+  {
+   "id": "A.k9",
+   "page": "A",
+   "kind": "button",
+   "x": 409,
+   "y": 352,
+   "w": 70,
+   "h": 262,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k9",
+   "cap": "cap_k9",
+   "tsize": 28
+  },
+  {
+   "id": "A.k11",
+   "page": "A",
+   "kind": "button",
+   "x": 486,
+   "y": 352,
+   "w": 70,
+   "h": 262,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k11",
+   "cap": "cap_k11",
+   "tsize": 28
+  },
+  {
+   "id": "A.k12",
+   "page": "A",
+   "kind": "button",
+   "x": 563,
+   "y": 352,
+   "w": 70,
+   "h": 262,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k12",
+   "cap": "cap_k12",
+   "tsize": 28
+  },
+  {
+   "id": "A.k14",
+   "page": "A",
+   "kind": "button",
+   "x": 640,
+   "y": 352,
+   "w": 70,
+   "h": 262,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k14",
+   "cap": "cap_k14",
+   "tsize": 28
+  },
+  {
+   "id": "A.k16",
+   "page": "A",
+   "kind": "button",
+   "x": 717,
+   "y": 352,
+   "w": 70,
+   "h": 262,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k16",
+   "cap": "cap_k16",
+   "tsize": 28
+  },
+  {
+   "id": "A.k18",
+   "page": "A",
+   "kind": "button",
+   "x": 794,
+   "y": 352,
+   "w": 70,
+   "h": 262,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k18",
+   "cap": "cap_k18",
+   "tsize": 28
+  },
+  {
+   "id": "A.k19",
+   "page": "A",
+   "kind": "button",
+   "x": 871,
+   "y": 352,
+   "w": 70,
+   "h": 262,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k19",
+   "cap": "cap_k19",
+   "tsize": 28
+  },
+  {
+   "id": "A.k21",
+   "page": "A",
+   "kind": "button",
+   "x": 948,
+   "y": 352,
+   "w": 70,
+   "h": 262,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k21",
+   "cap": "cap_k21",
+   "tsize": 28
+  },
+  {
+   "id": "A.k23",
+   "page": "A",
+   "kind": "button",
+   "x": 1025,
+   "y": 352,
+   "w": 70,
+   "h": 262,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k23",
+   "cap": "cap_k23",
+   "tsize": 28
+  },
+  {
+   "id": "A.k24",
+   "page": "A",
+   "kind": "button",
+   "x": 1102,
+   "y": 352,
+   "w": 70,
+   "h": 262,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k24",
+   "cap": "cap_k24",
+   "tsize": 28
+  },
+  {
+   "id": "A.k26",
+   "page": "A",
+   "kind": "button",
+   "x": 1179,
+   "y": 352,
+   "w": 70,
+   "h": 262,
+   "views": [
+    "Keys"
+   ],
+   "key": "a_k26",
+   "cap": "cap_k26",
+   "tsize": 28
+  },
+  {
+   "id": "A.ld_tray",
+   "page": "A",
+   "kind": "tray",
+   "x": 14,
+   "y": 4,
+   "w": 690,
+   "h": 620,
+   "views": [
+    "Loader"
+   ]
+  },
+  {
+   "id": "A.ld_path",
+   "page": "A",
+   "kind": "text_tile",
+   "x": 24,
+   "y": 12,
+   "w": 670,
+   "h": 60,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_path",
+   "tsize": 30
+  },
+  {
+   "id": "A.ld_rows",
+   "page": "A",
+   "kind": "list",
+   "x": 24,
+   "y": 84,
+   "w": 640,
+   "h": 532,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_row",
+   "rows": 7,
+   "th": 68,
+   "gap": 8,
+   "tsize": 34
+  },
+  {
+   "id": "A.ld_scroll",
+   "page": "A",
+   "kind": "scroll",
+   "x": 670,
+   "y": 84,
+   "w": 30,
+   "h": 532,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_sel"
+  },
+  {
+   "id": "A.ld_tray2",
+   "page": "A",
+   "kind": "tray",
+   "x": 722,
+   "y": 4,
+   "w": 544,
+   "h": 620,
+   "views": [
+    "Loader"
+   ]
+  },
+  {
+   "id": "A.ld_t_a",
+   "page": "A",
+   "kind": "button",
+   "x": 732,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_t_a",
+   "cap": "cap_a",
+   "tsize": 34
+  },
+  {
+   "id": "A.ld_t_b",
+   "page": "A",
+   "kind": "button",
+   "x": 838,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_t_b",
+   "cap": "cap_b",
+   "tsize": 34
+  },
+  {
+   "id": "A.ld_t_c",
+   "page": "A",
+   "kind": "button",
+   "x": 944,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_t_c",
+   "cap": "cap_c",
+   "tsize": 34
+  },
+  {
+   "id": "A.ld_t_d",
+   "page": "A",
+   "kind": "button",
+   "x": 1050,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_t_d",
+   "cap": "cap_d",
+   "tsize": 34
+  },
+  {
+   "id": "A.ld_t_all",
+   "page": "A",
+   "kind": "button",
+   "x": 1156,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_t_all",
+   "cap": "cap_all",
+   "tsize": 28
+  },
+  {
+   "id": "A.ld_fw",
+   "page": "A",
+   "kind": "button",
+   "x": 732,
+   "y": 96,
+   "w": 260,
+   "h": 72,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_m_fw",
+   "cap": "cap_fw",
+   "tsize": 30
+  },
+  {
+   "id": "A.ld_set",
+   "page": "A",
+   "kind": "button",
+   "x": 1002,
+   "y": 96,
+   "w": 254,
+   "h": 72,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_m_set",
+   "cap": "cap_setups",
+   "tsize": 30
+  },
+  {
+   "id": "A.ld_places",
+   "page": "A",
+   "kind": "button",
+   "x": 732,
+   "y": 180,
+   "w": 260,
+   "h": 72,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_places",
+   "cap": "cap_places",
+   "tsize": 30
+  },
+  {
+   "id": "A.ld_up",
+   "page": "A",
+   "kind": "button",
+   "x": 1002,
+   "y": 180,
+   "w": 254,
+   "h": 72,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_up",
+   "cap": "cap_up",
+   "tsize": 30
+  },
+  {
+   "id": "A.ld_load",
+   "page": "A",
+   "kind": "button",
+   "x": 732,
+   "y": 264,
+   "w": 260,
+   "h": 176,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_load",
+   "cap": "cap_load",
+   "tsize": 44
+  },
+  {
+   "id": "A.ld_save",
+   "page": "A",
+   "kind": "button",
+   "x": 1002,
+   "y": 264,
+   "w": 254,
+   "h": 176,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_save",
+   "cap": "cap_save",
+   "tsize": 44
+  },
+  {
+   "id": "A.ld_back",
+   "page": "A",
+   "kind": "button",
+   "x": 732,
+   "y": 452,
+   "w": 260,
+   "h": 164,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_back",
+   "cap": "cap_back",
+   "tsize": 34
+  },
+  {
+   "id": "A.ld_newdir",
+   "page": "A",
+   "kind": "button",
+   "x": 1002,
+   "y": 452,
+   "w": 254,
+   "h": 164,
+   "views": [
+    "Loader"
    ],
    "key": "ld_newdir",
    "cap": "cap_newdir",

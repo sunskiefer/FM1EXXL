@@ -67,6 +67,9 @@ a_go_ld
 a_go_zoom
 a_go_keys
 a_v
+a_hold
+a_holdcap
+a_name
 b_lvl
 b_pan
 b_mute
@@ -135,6 +138,9 @@ b_go_ld
 b_go_zoom
 b_go_keys
 b_v
+b_hold
+b_holdcap
+b_name
 c_lvl
 c_pan
 c_mute
@@ -203,6 +209,9 @@ c_go_ld
 c_go_zoom
 c_go_keys
 c_v
+c_hold
+c_holdcap
+c_name
 d_lvl
 d_pan
 d_mute
@@ -271,6 +280,9 @@ d_go_ld
 d_go_zoom
 d_go_keys
 d_v
+d_hold
+d_holdcap
+d_name
 v1
 go_ld
 ld_m_fw

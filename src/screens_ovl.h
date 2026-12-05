@@ -11,7 +11,7 @@
 #define OVL_TILES_W 1280
 #define OVL_TILES_H 628
 #define OVL_LCD 240                 /* an FM-1 screen is 240 x 240 */
-#define OVL_PAGES 6                 /* 0: SCREENS (4 screens), 1-4: machine A-D's page with SCREEN on, 5: MIXER meters */
+#define OVL_PAGES 6                 /* 0: SCREENS (4 screens), 1-4: machine A-D's own page, 5: MIXER meters */
 
 typedef struct { uint32_t handle, pitch, fb_id; uint64_t size; uint8_t *map; } ovl_buf_t;
 

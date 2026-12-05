@@ -619,6 +619,31 @@
    "refresh_display": true
   },
   {
+   "key": "a_hold",
+   "name": "A HOLD",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "a_holdcap",
+   "name": "A HOLD text",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "a_name",
+   "name": "A short name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
    "key": "b_lvl",
    "name": "B LEVEL",
    "min": 0.0,
@@ -1222,6 +1247,31 @@
    ],
    "default": 0,
    "refresh_display": true
+  },
+  {
+   "key": "b_hold",
+   "name": "B HOLD",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "b_holdcap",
+   "name": "B HOLD text",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "b_name",
+   "name": "B short name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
   },
   {
    "key": "c_lvl",
@@ -1829,6 +1879,31 @@
    "refresh_display": true
   },
   {
+   "key": "c_hold",
+   "name": "C HOLD",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "c_holdcap",
+   "name": "C HOLD text",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "c_name",
+   "name": "C short name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
    "key": "d_lvl",
    "name": "D LEVEL",
    "min": 0.0,
@@ -2432,6 +2507,31 @@
    ],
    "default": 0,
    "refresh_display": true
+  },
+  {
+   "key": "d_hold",
+   "name": "D HOLD",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "d_holdcap",
+   "name": "D HOLD text",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "d_name",
+   "name": "D short name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
   },
   {
    "key": "v1",

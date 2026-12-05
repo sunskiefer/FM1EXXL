@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.3 (2026-12-05), not yet tested on a Force
+
+- **New machine page (A, B, C, D), your layout** (from the machine page editor): the machine's own firmware screen, big
+  (518 x 488) and always shown on its page; the 14 FM-1 buttons, HOLD, the machine tile, LEVEL, LOAD / SAVE and KEYS to
+  its right; the eight Q-Links in a slimmer strip on top. The SCREEN tile is gone (the screen has its own place now).
+- The screen disappears completely as soon as you leave the page (or open KEYS or LOAD / SAVE): the overlay checks 30 times
+  a second while it is shown.
+- **HOLD**: tap HOLD, then a button or key: it stays pressed (a held press, or held while you tap another: SEL + REC,
+  HOME + a key ...). Tap it or HOLD again to let go. On the machine page and on KEYS.
+- Button taps last 100 ms and key taps 120 ms, so every firmware sees them.
+- Long firmware names are cut to fit the machine tile; LOAD / SAVE is written on two lines in its tile.
+- Machine page editor (`panel_editor/FM1EXXL-machine-page-editor.html`): size several at once to the same size, Same size,
+  Space across / Space down (even gaps or an exact gap), Delete.
+
 ## 0.1.2 (2026-12-05), from the 0.1.1 test on the Force
 
 - **MUTE and SOLO stay on.** A tap on a tile reaches the plugin as two quick writes (on, then straight back off), so in 0.1.1

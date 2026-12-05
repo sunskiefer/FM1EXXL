@@ -368,7 +368,7 @@ static inline int near_(const uint8_t *a, const uint8_t *b) {
 
 /* ================================================================================================ new in FM1EXXL */
 /* page 1 (PARAMETERS with SCREEN on) has its own top-left marker colours; both pages share the bottom-right block */
-/* the machine pages A-D with SCREEN on: one marker set each (pages 1-4) */
+/* the machine pages A-D: one marker set each (pages 1-4); each draws its own machine's screen */
 static const uint8_t MARK_ZOOM[4][4][3] = {
     {{91, 61, 7}, {7, 61, 91}, {61, 91, 7}, {91, 7, 61}},
     {{91, 61, 23}, {23, 61, 91}, {61, 91, 23}, {91, 23, 91}},
@@ -517,17 +517,18 @@ static int locate(overlay_t *o, int full) {
 static uint16_t g_lcd[4][OVL_LCD * OVL_LCD];
 static unsigned g_seen[4];
 
-static void draw_screen(uint32_t *out, int stride, int x0, int y0, int s, const uint16_t *lcd) {
-    for (int y = 0; y < s; y++) {
-        const uint16_t *row = lcd + (size_t)(y * OVL_LCD / s) * OVL_LCD;
+static void draw_screen_wh(uint32_t *out, int stride, int x0, int y0, int sw, int sh, const uint16_t *lcd) {
+    for (int y = 0; y < sh; y++) {
+        const uint16_t *row = lcd + (size_t)(y * OVL_LCD / sh) * OVL_LCD;
         uint32_t *d = out + (size_t)(y0 + y) * stride + x0;
-        for (int x = 0; x < s; x++) {
-            uint16_t v = row[x * OVL_LCD / s];
+        for (int x = 0; x < sw; x++) {
+            uint16_t v = row[x * OVL_LCD / sw];
             uint32_t r = (v >> 11) & 31, g = (v >> 5) & 63, b = v & 31;
             d[x] = 0xff000000u | ((r << 3 | r >> 2) << 16) | ((g << 2 | g >> 4) << 8) | (b << 3 | b >> 2);
         }
     }
 }
+static void draw_screen(uint32_t *out, int stride, int x0, int y0, int s, const uint16_t *lcd) { draw_screen_wh(out, stride, x0, y0, s, s, lcd); }
 
 /* the page's picture (bw x bh): page 0 the four screens side by side (or 2 x 2 when the box is near square), page 1 the
  * selected machine's screen. Returns 1 when something changed since the last call. */
@@ -590,9 +591,8 @@ static int render_page(overlay_t *o, uint32_t *land, int force) {
     last_sel = sel;
     if (!changed) return 0;
     memset(land, 0, (size_t)o->bw * o->bh * 4);
-    if (one) {
-        int s = o->bw < o->bh ? o->bw : o->bh;
-        draw_screen(land, o->bw, (o->bw - s) / 2, (o->bh - s) / 2, s, g_lcd[sel & 3]);
+    if (one) {   /* a machine page: the screen fills its whole box, the size placed in the editor */
+        draw_screen_wh(land, o->bw, 0, 0, o->bw, o->bh, g_lcd[sel & 3]);
         return 1;
     }
     int row = o->bw >= 2 * o->bh;   /* wide box: 4 in a row; otherwise 2 x 2 */
@@ -672,9 +672,11 @@ static void *screens_thread(void *p) {
     while (!o->stop) {
         usleep(10000);
         double now = now_ms();
-        if (now - last_look >= 100) {   /* 10 looks a second; a whole-picture search twice a second while no page is found */
-            int on = locate(o, (looks++ % 5) == 0);
-            if (on != o->on_screen) logf_(o, "%s", on ? (o->page == 5 ? "MIXER page on screen" : o->page ? "a machine page with SCREEN on: on screen" : "SCREENS page on screen") : "our page is not on screen");
+        /* while a screen is up, look 30 times a second (8 pixels at the known place), so it is gone within about 33 ms of a
+         * page change; while nothing is shown, 10 looks a second, a whole-picture search twice a second */
+        if (now - last_look >= (o->on_screen ? 33 : 100)) {
+            int on = locate(o, !o->on_screen && (looks++ % 5) == 0);
+            if (on != o->on_screen) logf_(o, "%s", on ? (o->page == 5 ? "MIXER page on screen" : o->page ? "a machine page (A-D) on screen" : "SCREENS page on screen") : "our page is not on screen");
             o->on_screen = on;
             last_look = now;
         }
