@@ -70,6 +70,7 @@ a_v
 a_hold
 a_holdcap
 a_name
+a_unload
 b_lvl
 b_pan
 b_mute
@@ -141,6 +142,7 @@ b_v
 b_hold
 b_holdcap
 b_name
+b_unload
 c_lvl
 c_pan
 c_mute
@@ -212,6 +214,7 @@ c_v
 c_hold
 c_holdcap
 c_name
+c_unload
 d_lvl
 d_pan
 d_mute
@@ -283,6 +286,7 @@ d_v
 d_hold
 d_holdcap
 d_name
+d_unload
 v1
 go_ld
 ld_m_fw
@@ -323,6 +327,7 @@ cap_all
 cap_mute
 cap_solo
 cap_pan
+cap_unload
 cap_b0
 cap_b1
 cap_b2
@@ -376,3 +381,19 @@ cap_c_pan
 cap_d
 cap_d_lvl
 cap_d_pan
+e_ql1
+e_ql2
+e_ql3
+e_ql4
+e_ql5
+e_ql6
+e_ql7
+e_ql8
+e_qn1
+e_qn2
+e_qn3
+e_qn4
+e_qn5
+e_qn6
+e_qn7
+e_qn8

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.4 (2026-12-05), not yet tested on a Force
+
+- **SCREENS has a second Q-Link page, SEL ENGINE**: the eight Q-Links play the selected machine's own controls (KNOB 1-4,
+  SELECT, MASTER, PRESET, ALGO) and follow when you select another machine. The strip on top shows their names and values; the
+  Q-Link screens show the name with the machine's letter (A CUTOFF ...). The first page stays levels and pans. Turn one there and the machine page moves with it.
+- **UNLOAD** on each machine page (the gap above OCT +): unloads that machine's firmware (EMPTY).
+- The loader **remembers the folder** you were last in, also after the Force is switched off.
+- The loader list scrolls the right way round with the data wheel and with the bar (0.1.3 ran upside down).
+- Engines pack 0.2.0: 190 engines (41 of 0.1.0's 42, the FM-KICK rack copy dropped as a repeat, plus 149 more from the FM-1 community's open-source firmwares, only
+  ones that make their own sound, no repeats), all in one folder `FM1EXXL/engines/`, so one list scrolls with the wheel.
+- Parameter order changed from 0.1.3 (UNLOAD sits in each machine's block): automation recorded with 0.1.3 test builds may
+  land on other controls; record it again.
+
 ## 0.1.3 (2026-12-05), not yet tested on a Force
 
 - **New machine page (A, B, C, D), your layout** (from the machine page editor): the machine's own firmware screen, big

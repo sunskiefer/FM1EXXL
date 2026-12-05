@@ -166,6 +166,7 @@ A.ld_load,A,Loader,button,732,264,260,176,ld_load,LOAD
 A.ld_save,A,Loader,button,1002,264,254,176,ld_save,SAVE
 A.ld_back,A,Loader,button,732,452,260,164,ld_back,BACK
 A.ld_newdir,A,Loader,button,1002,452,254,164,ld_newdir,NEW FOLDER
+A.unload,A,Main,button,554,126,168,72,a_unload,UNLOAD
 B.strip,B,Main|Keys,tray,14,6,1256,96,,
 B.q1,B,Main|Keys,strip,22,14,145,76,b_ql1,
 B.q2,B,Main|Keys,strip,177,14,145,76,b_ql2,
@@ -245,6 +246,7 @@ B.ld_load,B,Loader,button,732,264,260,176,ld_load,LOAD
 B.ld_save,B,Loader,button,1002,264,254,176,ld_save,SAVE
 B.ld_back,B,Loader,button,732,452,260,164,ld_back,BACK
 B.ld_newdir,B,Loader,button,1002,452,254,164,ld_newdir,NEW FOLDER
+B.unload,B,Main,button,554,126,168,72,b_unload,UNLOAD
 C.strip,C,Main|Keys,tray,14,6,1256,96,,
 C.q1,C,Main|Keys,strip,22,14,145,76,c_ql1,
 C.q2,C,Main|Keys,strip,177,14,145,76,c_ql2,
@@ -324,6 +326,7 @@ C.ld_load,C,Loader,button,732,264,260,176,ld_load,LOAD
 C.ld_save,C,Loader,button,1002,264,254,176,ld_save,SAVE
 C.ld_back,C,Loader,button,732,452,260,164,ld_back,BACK
 C.ld_newdir,C,Loader,button,1002,452,254,164,ld_newdir,NEW FOLDER
+C.unload,C,Main,button,554,126,168,72,c_unload,UNLOAD
 D.strip,D,Main|Keys,tray,14,6,1256,96,,
 D.q1,D,Main|Keys,strip,22,14,145,76,d_ql1,
 D.q2,D,Main|Keys,strip,177,14,145,76,d_ql2,
@@ -403,3 +406,4 @@ D.ld_load,D,Loader,button,732,264,260,176,ld_load,LOAD
 D.ld_save,D,Loader,button,1002,264,254,176,ld_save,SAVE
 D.ld_back,D,Loader,button,732,452,260,164,ld_back,BACK
 D.ld_newdir,D,Loader,button,1002,452,254,164,ld_newdir,NEW FOLDER
+D.unload,D,Main,button,554,126,168,72,d_unload,UNLOAD

@@ -10,13 +10,13 @@ and running natively on the Force, not emulated. The Force's pads play the selec
 Built from [EFM Rack](https://github.com/slimtome-svg/efm-rack) (FM-1 firmware player for VCV Rack 2, GPL-3.0-or-later),
 which plays two firmwares at a time; FM1EXXL plays four.
 
-**Status: 0.1.3, built for the Force (ARMv7).** 0.1.0-0.1.2 were tested on a Force (sound, the four screens, the machine
-pages, LOAD / SAVE). 0.1.3 (the new machine page with the big screen, HOLD) is not yet tested on a Force: see
+**Status: 0.1.4, built for the Force (ARMv7).** 0.1.0-0.1.2 were tested on a Force (sound, the four screens, the machine
+pages, LOAD / SAVE). 0.1.3 / 0.1.4 (the new machine page with the big screen, HOLD, UNLOAD, the loader changes) are not yet tested on a Force: see
 `docs/CHECKLIST.md`.
 
 ## What it does
 
-- **4 machines, any firmware in each.** 42 firmwares come in the engines pack (`engines_src/ENGINES.md`), each with its
+- **4 machines, any firmware in each.** 190 firmwares come in the engines pack 0.2.0 (`docs/ENGINES.md`), each with its
   author, licence and source. Load one into a machine the way you load a preset.
 - **The Force's pads play the selected machine.** The plugin track's notes go to the machine you select (tap its screen or
   tile on SCREENS, its name on MIXER, or its tile on its own page). A held note ends on the machine it started on. The Force's
@@ -40,8 +40,9 @@ pages, LOAD / SAVE). 0.1.3 (the new machine page with the big screen, HOLD) is n
 
 The Force's own page change goes through them in this order:
 
-1. **SCREENS**: the four screens, the four machine tiles (tap one, or its screen, to select it), LOAD / SAVE. Q-Links: the four
-   levels and the four pans.
+1. **SCREENS**: the four screens, the four machine tiles (tap one, or its screen, to select it), LOAD / SAVE. Q-Links, page 1: the four
+   levels and the four pans; page 2, **SEL ENGINE**: the selected machine's eight controls (KNOB 1-4, SELECT, MASTER,
+   PRESET, ALGO), following the selection, for playing live.
 2. **A**, 3. **B**, 4. **C**, 5. **D**: each machine's own page (its screen, Q-Links, 14 buttons, HOLD, machine tile, LEVEL, LOAD / SAVE, KEYS).
 6. **MIXER**: the four channels. Q-Links: the four levels and the four pans.
 7. **LOADER** (also opened by LOAD / SAVE over SCREENS or a machine page; it closes once something is loaded): the folder list, A / B / C / D / ALL,
@@ -51,9 +52,9 @@ Full guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
 ## Install
 
-1. **The plugin**: `FM1EXXL-0.1.3-mpc-armv7.zip` from the release. Unzip, copy the folder to the Force and run its
+1. **The plugin**: `FM1EXXL-0.1.4-mpc-armv7.zip` from the release. Unzip, copy the folder to the Force and run its
    `install.sh` as root (the zip's `INSTALL.md` has the steps; it asks nothing about your network, use your Force's own address).
-2. **The firmwares**: `FM1EXXL-engines-0.1.0-mpc-armv7.zip` (unchanged since 0.1.0). Unzip it to the top of a USB drive or SD card that stays in the
+2. **The firmwares**: `FM1EXXL-engines-0.2.0-mpc-armv7.zip` (190 engines, all in one folder). Unzip it to the top of a USB drive or SD card that stays in the
    Force (you get `FM1EXXL/engines/...` on the drive). FM1EXXL finds it there. You can also copy the `engines` folder into the
    plugin's `fm1exxl/` folder instead.
 
@@ -66,7 +67,7 @@ Full guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
 ## Build
 
-ARMv7 only: `./build.sh` (plugin), `./build.sh engines` (also the 42 engine files), then `python3 tools/package.py 0.1.3`.
+ARMv7 only: `./build.sh` (plugin), `./build.sh engines` (also the engine files), then `python3 tools/package.py 0.1.4`.
 Placement lives in one file, `art/layout.json`; edit it with the panel editor (`panel_editor/FM1EXXL-panel-editor.html`, or
 `FM1EXXL-machine-page-editor.html` for the machine page: A is edited, B-D are copied from it), and
 see `docs/overlay/` for every control's id. How the engines are made: `engines_src/SOURCE.md`.
@@ -75,8 +76,8 @@ see `docs/overlay/` for every control's id. How the engines are made: `engines_s
 
 FM1EXXL is **GPL-3.0-or-later** (`LICENSE`). It includes or builds on:
 
-- **The FM-1 firmwares**: each keeps its own licence (34 GPL-3.0, 7 MPL-2.0, 1 MIT) and belongs to its author:
-  `engines_src/ENGINES.md`, full texts in the engines pack's `LICENSES/`.
+- **The FM-1 firmwares**: each keeps its own licence (pack 0.2.0: 144 GPL, 37 MPL-2.0, 8 MIT, 1 mixed) and belongs to its author:
+  `docs/ENGINES.md`, full texts in the engines pack's `LICENSES/`.
 - **EFM Rack** by slimtome-svg (GPL-3.0-or-later): the firmwares' host builds and patches, and how a host drives them.
 - **Pseudo X/Y pad for akai mpc community plugins, by L'Cronx (https://github.com/sunskiefer/Pseudo-X-Y-pad)**: the overlay
   code that draws the screens (MIT with credit, `third_party/Pseudo-X-Y-pad-LICENSE.txt`).

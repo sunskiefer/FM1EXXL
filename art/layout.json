@@ -2432,6 +2432,21 @@
    "key": "ld_newdir",
    "cap": "cap_newdir",
    "tsize": 30
+  },
+  {
+   "id": "A.unload",
+   "page": "A",
+   "kind": "button",
+   "x": 554,
+   "y": 126,
+   "w": 168,
+   "h": 72,
+   "views": [
+    "Main"
+   ],
+   "key": "a_unload",
+   "cap": "cap_unload",
+   "tsize": 32
   }
  ]
 }

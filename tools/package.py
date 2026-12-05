@@ -3,7 +3,7 @@
 
   dist/FM1EXXL-<version>-mpc-armv7.zip           the plugin (the wrapper's release.py: install.sh, uninstall.sh, INSTALL.md,
                                                  mpc-plugin.json), catalog-checked; install.sh / uninstall.sh must pass sh -n
-  dist/FM1EXXL-engines-<version>-mpc-armv7.zip   the engines pack: FM1EXXL/engines/<A-C..>/*.fm1x, credits and licences;
+  dist/FM1EXXL-engines-<version>-mpc-armv7.zip   the engines pack: FM1EXXL/engines/*.fm1x, credits and licences;
                                                  unzip it to the top of a USB drive or SD card (or into the plugin folder)
 """
 import hashlib
@@ -63,6 +63,8 @@ def main():
         print("sh -n %s: OK" % script)
     run([sys.executable, os.path.join(MPC, "catalog_check.py"), zip_core, "--catalog", "--expect-id", "fm1exxl",
          "--expect-repo", "sunskiefer/FM1EXXL"])
+    if "--no-engines" in sys.argv:   # the engines pack has its own version (pack 0.2.0: /home/claude/pack020)
+        return
     # the engines pack
     zip_eng = os.path.join(dist, "FM1EXXL-engines-%s-mpc-armv7.zip" % ver)
     rows = json.load(open(os.path.join(ROOT, "engines_src", "engines.json")))
@@ -71,7 +73,7 @@ def main():
             f = os.path.join(ROOT, "dist", "engines", r["slug"] + ".fm1x")
             if not os.path.exists(f):
                 sys.exit("engine missing: " + f)
-            z.write(f, "FM1EXXL/engines/%s/%s.fm1x" % (group_of(r["name"]), r["slug"]))
+            z.write(f, "FM1EXXL/engines/%s.fm1x" % r["slug"])   # one folder: the wheel scrolls one list
             lic = os.path.join(ROOT, "build", "lic", r["slug"] + ".txt")
             if os.path.exists(lic):
                 z.write(lic, "FM1EXXL/LICENSES/%s.txt" % r["slug"])

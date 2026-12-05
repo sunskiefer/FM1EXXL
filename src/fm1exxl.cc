@@ -46,7 +46,7 @@ static const char *const MNAME = "ABCD";
 #define S (P_B_LVL - P_A_LVL)
 static inline int mp(int m, int a_param) { return a_param + m * S; }
 static const int QL_P[8] = {P_A_QL1, P_A_QL2, P_A_QL3, P_A_QL4, P_A_QL5, P_A_LVL, P_A_QL7, P_A_QL8};   /* A's Q-Link 1-8 */
-enum { LD_ROWS = 7 };
+enum { LD_ROWS = 7, LD_SEL_TOP = 499 };
 
 static double now_s() { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec + t.tv_nsec * 1e-9; }
 
@@ -171,10 +171,27 @@ struct Plug {
     char project_id[24] = {0};
     double t_create = 0;
 
-    void changed(int p) {
+    void report(int p) {
         if (p < 0 || p >= P_COUNT || chg_flag[p]) return;
         chg_flag[p] = 1;
         chg.push_back(p);
+    }
+    /* SCREENS' second Q-Link page (e_ql1..8) mirrors the selected machine's Q-Links: what changes there is reported
+     * on the mirror too */
+    int proxy_of(int p) const {
+        if (p < P_A_LVL || p >= P_A_LVL + 4 * S) return -1;
+        const int m = (p - P_A_LVL) / S, f = p - m * S;
+        if (m != sel) return -1;
+        for (int q = 0; q < 8; q++) {
+            if (f == QL_P[q]) return P_E_QL1 + q;
+            if (f == P_A_QN1 + q) return P_E_QN1 + q;
+        }
+        return -1;
+    }
+    void changed(int p) {
+        report(p);
+        const int e = proxy_of(p);
+        if (e >= 0) report(e);
     }
     void bump() { rev++; }
     void msg(const std::string &s) { pthread_mutex_lock(&ld_mu); ld_msg = s; ld_msg_until = now_s() + 2.5; pthread_mutex_unlock(&ld_mu); bump(); }
@@ -194,6 +211,7 @@ struct Plug {
         for (int k = 0; k < 4; k++) set_opt(P_A_SEL + k * (P_B_SEL - P_A_SEL), k == sel);
         set_target(sel);
         for (int k = 0; k < 4; k++) changed(mp(k, P_A_PLAY));
+        for (int q = 0; q < 8; q++) { report(P_E_QL1 + q); report(P_E_QN1 + q); }   /* the engine page follows this machine */
         bump();
     }
     void set_target(int t) {   /* 0..3 = A..D, 4 = ALL */
@@ -386,8 +404,11 @@ struct Plug {
         ld_dir = d;
         if (!root.empty()) ld_place_root = root;
         ld_cur = 0; ld_top = 0;
+        std::string pr = ld_place_root;
         pthread_mutex_unlock(&ld_mu);
         list_now();
+        FILE *f = fopen((dir + "/user/last_folder.txt").c_str(), "w");   /* the loader opens here next time */
+        if (f) { fprintf(f, "%s\n%s\n", d.c_str(), pr.c_str()); fclose(f); }
     }
     void up() {
         pthread_mutex_lock(&ld_mu);
@@ -406,7 +427,7 @@ struct Plug {
         ld_cur = n ? std::max(0, std::min(n - 1, c)) : 0;
         if (ld_cur < ld_top) ld_top = ld_cur;
         if (ld_cur >= ld_top + LD_ROWS) ld_top = ld_cur - LD_ROWS + 1;
-        float v = (float)ld_cur;
+        float v = (float)(LD_SEL_TOP - ld_cur);   /* top row = the top of the bar */
         pthread_mutex_unlock(&ld_mu);
         pv[P_LD_SEL] = v;
         ld_sel_last = v;
@@ -842,6 +863,7 @@ static void *create(const char *data_dir) {
     memset(s->lcd_drawn, 0, sizeof s->lcd_drawn);
     for (int i = 0; i < P_COUNT; i++) { s->pv[i] = 0; s->trig_t[i] = 0; }
     s->pv[P_LD_M_FW] = 1;
+    s->pv[P_LD_SEL] = LD_SEL_TOP;
     s->pv[P_A_SEL] = 1;
     s->pv[P_LD_T_A] = 1;
     memset(s->note_owner, -1, sizeof s->note_owner);
@@ -857,8 +879,19 @@ static void *create(const char *data_dir) {
     pthread_create(&s->worker, nullptr, worker_main, s);
     /* where the loader opens: an engines folder if one is found, else PLACES */
     std::string start = "places:", root;
-    for (auto &p : place_roots(s)) if (is_dir(p + "/FM1EXXL")) { start = p + "/FM1EXXL"; root = p; break; }
+    for (auto &p : place_roots(s)) if (is_dir(p + "/FM1EXXL")) { start = is_dir(p + "/FM1EXXL/engines") ? p + "/FM1EXXL/engines" : p + "/FM1EXXL"; root = p; break; }
     if (start == "places:" && is_dir(s->dir + "/engines")) { start = s->dir + "/engines"; root = start; }
+    {   /* the folder the loader was last in, when it is still there */
+        FILE *f = fopen((s->dir + "/user/last_folder.txt").c_str(), "r");
+        char a[700] = {0}, b[700] = {0};
+        if (f) {
+            if (fgets(a, sizeof a, f)) a[strcspn(a, "\r\n")] = 0;
+            if (fgets(b, sizeof b, f)) b[strcspn(b, "\r\n")] = 0;
+            fclose(f);
+            std::string d = a;
+            if (!d.empty() && (d.compare(0, 7, "places:") == 0 || d.compare(0, 8, "factory:") == 0 || is_dir(d))) { start = d; root = b; }
+        }
+    }
     s->go(start, root);
     for (int m = 0; m < 4; m++) s->placeholder(m);
     ovl_source_t src = {s, ovl_fetch, ovl_selected, ovl_levels};
@@ -951,10 +984,24 @@ static void set_param(void *inst, const char *key, const char *val) {
     if (p < 0) return;
     float v = (float)atof(val);
     if (p == P_SEL) { s->select((int)lroundf(v)); return; }
+    if (p >= P_E_QL1 && p <= P_E_QL8) {   /* SCREENS' engine page: the selected machine's Q-Link */
+        if (now_s() - s->t_create < 2.0) return;   /* the host restoring the mirror's old value must not move the machine */
+        const int m = s->sel, q = p - P_E_QL1;
+        v = std::max(0.0f, std::min(1.0f, v));
+        s->ql_set(m, q, v);
+        s->pv[p] = v;
+        s->report(mp(m, QL_P[q]));   /* the machine page's knob follows */
+        s->bump();
+        return;
+    }
     if (p >= P_A_LVL && p < P_A_LVL + 4 * S) {   /* a machine's own parameters */
         const int m = (p - P_A_LVL) / S, f = p - m * S;
         Machine &mc = s->M[m];
-        if (f == P_A_LVL) { mc.lvl = std::max(0.0f, std::min(1.0f, v)); s->pv[p] = mc.lvl; return; }
+        if (f == P_A_LVL) {
+            mc.lvl = std::max(0.0f, std::min(1.0f, v)); s->pv[p] = mc.lvl;
+            if (m == s->sel) s->report(P_E_QL1 + Q_MASTER);
+            return;
+        }
         if (f == P_A_PAN) { mc.pan = std::max(0.0f, std::min(1.0f, v)); s->pv[p] = mc.pan; return; }
         if (f == P_A_MUTE) { latch(s, p, v, mc.mute); return; }
         if (f == P_A_SOLO) { latch(s, p, v, mc.solo); return; }
@@ -963,7 +1010,8 @@ static void set_param(void *inst, const char *key, const char *val) {
             if (m == s->sel) { s->pv[p] = 1; s->changed(p); }
             return;
         }
-        for (int q = 0; q < 8; q++) if (f == QL_P[q]) { s->ql_set(m, q, v); return; }
+        for (int q = 0; q < 8; q++)
+            if (f == QL_P[q]) { s->ql_set(m, q, v); if (m == s->sel) s->report(P_E_QL1 + q); return; }
         if (f >= P_A_B0 && f <= P_A_B13) {   /* a tap: pressed, let go 100 ms later (or held by HOLD) */
             const int b = f - P_A_B0;
             if (v >= 0.5f) {
@@ -995,7 +1043,19 @@ static void set_param(void *inst, const char *key, const char *val) {
             if (tap(s, p, v)) { mc.ld = !mc.ld; if (mc.ld) { s->set_target(m); s->list_now(); } s->views(); }
             return;
         }
-        if (f == P_A_GO_ZOOM) return;   /* 0.1.3: no SCREEN tile, the machine's screen has its own place on its page */
+        if (f == P_A_GO_ZOOM) return;
+        if (f == P_A_UNLOAD) {   /* the machine goes back to EMPTY: its firmware stops and is freed */
+            if (tap(s, p, v)) {
+                if (mc.hold_state) s->hold_release(m);
+                Fw *g = new Fw();
+                snprintf(g->err, sizeof g->err, "EMPTY");
+                mc.ticket++;
+                Fw *old = mc.ready.exchange(g);
+                delete old;
+                s->msg(std::string(1, MNAME[m]) + ": UNLOADED");
+            }
+            return;
+        }   /* 0.1.3: no SCREEN tile, the machine's screen has its own place on its page */
         if (f == P_A_GO_KEYS) { if (tap(s, p, v)) { mc.keys = !mc.keys; mc.zoom = false; s->views(); } return; }
         if (f == P_A_V) { s->views(); return; }   /* the plugin decides the views */
         return;
@@ -1021,7 +1081,7 @@ static void set_param(void *inst, const char *key, const char *val) {
     if (p == P_LD_SEL) {
         /* the list's row: the data wheel and the Q-Link step it one row a click (an int list), the scroll bar jumps */
         if (s->count() < 1) return;
-        s->cursor((int)lroundf(v), true);
+        s->cursor(LD_SEL_TOP - (int)lroundf(v), true);
         return;
     }
 }
@@ -1062,6 +1122,22 @@ static int get_param(void *inst, const char *key, char *buf, int n) {
         int on = s->ld_top + (p - P_LD_ROW_1) == s->ld_cur && s->ld_cur < (int)s->ld_list.size();
         pthread_mutex_unlock(&s->ld_mu);
         return snprintf(buf, n, "%d", on);
+    }
+    if (p >= P_E_QN1 && p <= P_E_QN8) {   /* its name on the SCREENS strip (the Q-Link's own screen adds the letter) */
+        char t[32];
+        s->ql_name(s->sel, p - P_E_QN1, t, sizeof t);
+        return snprintf(buf, n, "%s", clip(t, 8).c_str());   /* as on the machine page (the lit tile says which machine) */
+    }
+    if (p >= P_E_QL1 && p <= P_E_QL8) {   /* the selected machine's Q-Link, named with its letter */
+        const int m = s->sel, q = p - P_E_QL1;
+        if (suffix == 2) {
+            char t[32];
+            s->ql_name(m, q, t, sizeof t);
+            return snprintf(buf, n, "%c %s", MNAME[m], clip(t, 8).c_str());
+        }
+        if (suffix == 1) return q == Q_MASTER ? snprintf(buf, n, "%d%%", (int)lroundf(s->M[m].lvl * 100))
+                                              : snprintf(buf, n, "%d", (int)lroundf(s->ql_value(m, q) * 127));
+        return snprintf(buf, n, "%g", s->ql_value(m, q));
     }
     if (p >= P_A_LVL && p < P_A_LVL + 4 * S) {
         const int m = (p - P_A_LVL) / S, f = p - m * S;
@@ -1104,7 +1180,7 @@ static int get_param(void *inst, const char *key, char *buf, int n) {
         if (f == P_A_NAME) return snprintf(buf, n, "%s", clip(b.empty() ? std::string("EMPTY") : b, 9).c_str());
         if (f == P_A_VER) return snprintf(buf, n, "%s", mc.status[0] ? mc.status : v.empty() ? " " : v.c_str());
         if (suffix) return 0;
-        if ((f >= P_A_B0 && f <= P_A_B13) || (f >= P_A_K0 && f <= P_A_K26) || f == P_A_GO_LD || f == P_A_GO_ZOOM || f == P_A_GO_KEYS)
+        if ((f >= P_A_B0 && f <= P_A_B13) || (f >= P_A_K0 && f <= P_A_K26) || f == P_A_GO_LD || f == P_A_GO_ZOOM || f == P_A_GO_KEYS || f == P_A_UNLOAD)
             return snprintf(buf, n, "0");
         return snprintf(buf, n, "%g", s->pv[p]);
     }

@@ -79,6 +79,7 @@ def params():
         add(key=m + "_hold", name=M + " HOLD", options=["Off", "On"], default=0)
         add(key=m + "_holdcap", name=M + " HOLD text", min=0.0, max=0.0, default=0.0, display="string")
         add(key=m + "_name", name=M + " short name", min=0.0, max=0.0, default=0.0, display="string")
+        add(key=m + "_unload", name=M + " Unload", min=0.0, max=1.0, default=0.0, momentary=True, type="trigger", refresh_display=True)
     add(key="v1", name="v1", options=["Main", "Loader"], default=0, refresh_display=True)
     add(key="go_ld", name="Load Save", min=0.0, max=1.0, default=0.0, momentary=True, type="trigger", refresh_display=True)
     add(key="ld_m_fw", name="Firmwares", options=["Off", "On"], default=1)
@@ -92,12 +93,13 @@ def params():
     for r in range(1, 8):
         add(key="ld_row_%d" % r, name="Row %d" % r, min=0.0, max=1.0, default=0.0, display="string")
     # the list cursor: one data-wheel click or Q-Link step = one row
-    add(key="ld_sel", name="List", min=0.0, max=499.0, default=0.0, display="int", dynamic_display=True, nudge_pct=10,
+    # 499 = the top row: the wheel and the bar move the list the way they turn / are dragged
+    add(key="ld_sel", name="List", min=0.0, max=499.0, default=499.0, display="int", dynamic_display=True, nudge_pct=10,
         refresh_display=True)
     caps = {"cap_loadsave": "LOAD / SAVE", "cap_screen": "SCREEN", "cap_keys": "KEYS", "cap_level": "LEVEL",
             "cap_fw": "FIRMWARES", "cap_setups": "SETUPS", "cap_places": "PLACES", "cap_up": "UP", "cap_load": "LOAD",
             "cap_save": "SAVE", "cap_back": "BACK", "cap_newdir": "NEW FOLDER", "cap_all": "ALL", "cap_mute": "MUTE",
-            "cap_solo": "SOLO", "cap_pan": "PAN"}
+            "cap_solo": "SOLO", "cap_pan": "PAN", "cap_unload": "UNLOAD"}
     for b in range(14):
         caps["cap_b%d" % b] = FW_BUTTONS[b]
     for i, k in enumerate(BLACK):
@@ -110,6 +112,13 @@ def params():
         caps["cap_%s_pan" % m] = m.upper() + " PAN"
     for k, v in caps.items():
         add(key=k, name=v, min=0.0, max=0.0, default=0.0, display="string", poll=False)
+    # SCREENS' second Q-Link page: the selected machine's 8 controls (KNOB 1-4, SELECT, MASTER, PRESET, ALGO). They follow
+    # the selection; names and values are the machine's own. Appended at the end (params.lock: never insert mid-list).
+    for i in range(1, 9):
+        add(key="e_ql%d" % i, name="SEL " + QL_DEFAULT[i - 1], min=0.0, max=1.0, default=0.8 if i == 6 else 0.5,
+            dynamic_name=True, dynamic_display=True)
+    for i in range(1, 9):
+        add(key="e_qn%d" % i, name="SEL Q-Link %d name" % i, min=0.0, max=0.0, default=0.0, display="string")
     return P, caps
 
 
@@ -226,6 +235,9 @@ PAGES = ["SCREENS"] + [page_of(m) for m in MACHINES] + ["MIXER", "LOADER"]
 VIEW_PARAM = dict({"SCREENS": "v1", "MIXER": None, "LOADER": None}, **{page_of(m): m + "_v" for m in MACHINES})
 VIEWS = dict({"SCREENS": ["Main", "Loader"], "MIXER": ["Main"], "LOADER": ["Main"]},
              **{page_of(m): ["Main", "Keys", "Loader"] for m in MACHINES})   # the machine's screen is always on Main
+# SCREENS has two Q-Link pages: levels and pans, then the selected machine's engine controls
+SCREENS_QL2 = ("SEL ENGINE", ["e_ql%d" % i for i in range(1, 9)])
+QLINK_TITLE = {"SCREENS": "SCREENS"}
 QLINKS = dict({"SCREENS": [m + "_lvl" for m in MACHINES] + [m + "_pan" for m in MACHINES],
                "MIXER": [m + "_lvl" for m in MACHINES] + [m + "_pan" for m in MACHINES], "LOADER": ["ld_sel"]},
               **{page_of(m): [ql_key(m, i) for i in range(1, 9)] for m in MACHINES})
@@ -462,6 +474,18 @@ def build_conf(L, caps, tiles):
             for c in [c for c in L if in_view(c, page, view) and not c.get("hidden")]:
                 cx, cy = c["x"] + c["w"] // 2, c["y"] + Y_OFF + c["h"] // 2
                 k = c["kind"]
+                if k == "strip" and page == "SCREENS" and c["id"].startswith("SCR.q"):
+                    # the same strip slot on both Q-Link pages: levels / pans, then the selected engine's Q-Link
+                    i = int(c["id"][5:])
+                    for bank, key, nk in ((QLINK_TITLE["SCREENS"], c["key"], c["name_key"]),
+                                          (SCREENS_QL2[0], "e_ql%d" % i, "e_qn%d" % i)):
+                        out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + int(c["h"] * 0.31), w=c["w"] - 8, h=40, label="",
+                                             key=nk, box=0, tsize=34 if c["h"] >= 96 else 30, tweight=700, talign="center",
+                                             tcolor=INK, banks=bank, when=when))
+                        out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + int(c["h"] * 0.73), w=c["w"] - 8, h=36, label="",
+                                             key=key, box=0, tsize=30 if c["h"] >= 96 else 28, tweight=700, talign="center",
+                                             tcolor=ACC, banks=bank, when=when))
+                    continue
                 if k == "strip":   # name over value, placed by the tile's own height
                     big = c["h"] >= 96
                     out.append(conf_line("readout", cx=cx, cy=c["y"] + Y_OFF + int(c["h"] * 0.31), w=c["w"] - 8, h=40, label="",
@@ -527,6 +551,8 @@ def build_conf(L, caps, tiles):
                     out.append(conf_line("slider_h", cx=cx, cy=cy, w=c["w"], h=c["h"], label="", key=c["key"], ns=0, vs=1,
                                          bw=c["w"], img=capi, base=base, when=when))
         out.append('qlinks "%s" = %s' % (page, ",".join(QLINKS[page])))
+        if page == "SCREENS":
+            out.append('qlinks "%s" = %s' % (SCREENS_QL2[0], ",".join(SCREENS_QL2[1])))
         out.append("")
     return "\n".join(out), problems
 

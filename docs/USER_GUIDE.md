@@ -10,8 +10,8 @@ controls, the MIXER puts the four side by side, and SCREENS shows all four firmw
 
 1. Install the plugin and put the engines pack on a USB drive, SD card or SSD (README, "Install").
 2. Load FM1EXXL on a track. The four machines start empty: their screens show their letter and EMPTY.
-3. Tap **LOAD / SAVE**. The list opens in the drive's `FM1EXXL` folder (or PLACES when no drive has one). Open
-   `engines`, then a letter group (A-C, D-G ...).
+3. Tap **LOAD / SAVE**. The list opens where you last were (the first time: the drive's `FM1EXXL/engines` folder, or
+   PLACES when no drive has one). All the engines are in that one folder: scroll it with the data wheel.
 4. Pick the target (**A**, **B**, **C**, **D** or **ALL**), tap a firmware once to highlight it and again (or **LOAD**) to load
    it. The machine's screen shows LOADING, then the firmware's own screen.
 5. **BACK** closes the list. Select a machine (tap its screen) and play the Force's pads.
@@ -24,6 +24,9 @@ The Force's own page change goes SCREENS > A > B > C > D > MIXER > LOADER.
 
 ### SCREENS
 - **Q-Link strip** (top): the four levels (Q-Links 1-4) and the four pans (5-8).
+- **Second Q-Link page, SEL ENGINE** (the Force's next sub-page of SCREENS): the Q-Links play the **selected machine's**
+  eight controls (KNOB 1-4, SELECT, MASTER, PRESET, ALGO), the same as on its own page. Select another machine (tap its
+  screen) and the Q-Links follow it. The strip shows each one's name and value (the lit machine tile says which machine); the Q-Link screens show the name with the machine's letter (A CUTOFF).
 - **The four screens**, live. Tap a screen, or the tile under it, to select that machine: the Force's pads play it.
 - **Machine tiles**: letter and firmware name, its version underneath (or LOADING / MISSING). The lit one is the machine the pads play.
 - **LOAD / SAVE** opens the loader over this page (the target is the selected machine).
@@ -42,6 +45,7 @@ machine is selected.
 - **Machine tile**: its firmware name and version; tap it so the Force's pads play this machine (it lights up).
 - **LEVEL**: the machine's level (Q-Link 6, MASTER, turns it too).
 - **LOAD / SAVE**: opens the loader over this page with this machine as the target.
+- **UNLOAD**: unloads this machine's firmware (it stops and its screen shows EMPTY).
 - **KEYS**: the FM-1's keyboard. Top: the touch row (OP1 OP2 OP3, OP4 OP5, OP6 PIT GLO, MONO POLY, the long bar), HOLD and
   BACK. Bottom: the 16 keys as big pads. Firmwares that read the FM-1's keys respond (X0X does); some play from MIDI only
   (FMini, Golana, S1Vave). The Q-Link strip stays on top.
@@ -64,7 +68,8 @@ Q-Links: the four levels (1-4) and the four pans (5-8).
   setup. Files are named `SETUP 001`, `GHOULBOX 001` and so on, in the folder you are in (from PLACES or FACTORY: in the
   plugin's own folder). There is no limit.
 - **NEW FOLDER**: makes `FOLDER 01` ... in the folder you are in.
-- **BACK**: closes LOAD / SAVE. It also closes by itself once a firmware, machine file or setup is loaded.
+- **BACK**: closes LOAD / SAVE.
+- The loader remembers the folder you were last in, also after the Force is switched off. It also closes by itself once a firmware, machine file or setup is loaded.
 - LOAD / SAVE opens over the page you pressed it on only; the other pages keep showing their own controls.
 
 The top line shows the folder, or for a moment what just happened (LOADING ..., SAVED: SETUP 003, MISSING ...).
