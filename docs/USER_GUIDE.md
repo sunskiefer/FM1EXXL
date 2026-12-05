@@ -47,7 +47,7 @@ machine is selected.
 ### MIXER
 One channel per machine: its name (tap to select it), **PAN** with its value and a slider, the **level fader** with the
 machine's live meter beside it, **MUTE** and **SOLO** (when any machine is soloed only the soloed ones are heard), and the
-**LEVEL** readout. A muted machine keeps running (its sequencer and screen go on); only its sound is left out.
+**LEVEL** readout. MUTE and SOLO stay on until tapped again. A muted machine keeps running (its sequencer and screen go on); only its sound is left out.
 Q-Links: the four levels (1-4) and the four pans (5-8).
 
 ### LOADER (and LOAD / SAVE on SCREENS and the machine pages)
@@ -62,7 +62,8 @@ Q-Links: the four levels (1-4) and the four pans (5-8).
   setup. Files are named `SETUP 001`, `GHOULBOX 001` and so on, in the folder you are in (from PLACES or FACTORY: in the
   plugin's own folder). There is no limit.
 - **NEW FOLDER**: makes `FOLDER 01` ... in the folder you are in.
-- **BACK**: closes LOAD / SAVE.
+- **BACK**: closes LOAD / SAVE. It also closes by itself once a firmware, machine file or setup is loaded.
+- LOAD / SAVE opens over the page you pressed it on only; the other pages keep showing their own controls.
 
 The top line shows the folder, or for a moment what just happened (LOADING ..., SAVED: SETUP 003, MISSING ...).
 

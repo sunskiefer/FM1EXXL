@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.1.1 (2026-12-05), not yet tested on a Force
+## 0.1.2 (2026-12-05), from the 0.1.1 test on the Force
+
+- **MUTE and SOLO stay on.** A tap on a tile reaches the plugin as two quick writes (on, then straight back off), so in 0.1.1
+  they only flashed. The plugin now keeps their state itself: a tap turns them on, the next tap off; automation still works.
+- **The loader no longer stays on every page.** LOAD / SAVE opens the loader only over the page it was pressed on (SCREENS,
+  A, B, C or D), and it closes by itself once something is loaded (or with BACK).
+
+## 0.1.1 (2026-12-05), tested on a Force: LOAD / SAVE, the pages and the pads work; MUTE / SOLO didn't stay on, the loader stayed open
 
 From the 0.1.0 test on the Force (sound and all four screens worked):
 - **LOAD / SAVE now opens the loader** (0.1.0: nothing happened). LOAD / SAVE, KEYS, SCREEN are taps that switch the view.

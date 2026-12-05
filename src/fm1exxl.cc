@@ -91,6 +91,7 @@ struct Machine {
     int khold[27] = {0};                      /* the keyboard (KEYS view), the same way */
     bool kup[27] = {false};
     bool zoom = false, keys = false;          /* its page: SCREEN on, KEYS on */
+    bool ld = false;                          /* its page: LOAD / SAVE open */
     char lab[7][24] = {{0}};
     int epoch = -1;
 };
@@ -152,8 +153,11 @@ struct Plug {
     /* MIDI clock from the host's song position */
     bool was_playing = false;
     double next_pulse = -1;
-    /* the loader over SCREENS and the machine pages (v1 and a_v.. follow it) */
-    bool ld_open = false;
+    /* LOAD / SAVE open over SCREENS (each machine page has its own, Machine::ld) */
+    bool ld_scr = false;
+    /* MUTE / SOLO latches: one tap reaches the plugin as two quick writes (the tile's two button layers), so the
+     * engine keeps the state: see latch() */
+    double latch_on_t[P_COUNT], latch_off_t[P_COUNT];
     /* which machine got each held note (channel, note), so a note ends where it began after the selection changed */
     int8_t note_owner[16][128];
     int label_turn = 0;
@@ -199,9 +203,14 @@ struct Plug {
     }
     bool setups_mode() const { return pv[P_LD_M_SET] > 0.5f; }
     void views() {
-        set_opt(P_V1, ld_open ? 1 : 0);
-        for (int m = 0; m < 4; m++) set_opt(mp(m, P_A_V), ld_open ? 3 : M[m].keys ? 2 : M[m].zoom ? 1 : 0);
+        set_opt(P_V1, ld_scr ? 1 : 0);
+        for (int m = 0; m < 4; m++) set_opt(mp(m, P_A_V), M[m].ld ? 3 : M[m].keys ? 2 : M[m].zoom ? 1 : 0);
         bump();
+    }
+    void close_loader() {   /* after a load, and BACK: every page goes back to its own view */
+        ld_scr = false;
+        for (int m = 0; m < 4; m++) M[m].ld = false;
+        views();
     }
 
     /* ---------------------------------------------------------------------------------------- machines */
@@ -408,6 +417,7 @@ struct Plug {
             slug = slug.substr(0, slug.size() - 5);
             for (int m = 0; m < 4; m++) if (mask & 1 << m) load(m, e.path, slug);
             msg("LOADING " + engine_display(slug) + (t == 4 ? " INTO ALL" : std::string(" INTO ") + MNAME[t]));
+            close_loader();
         } else if (e.kind == 2 || e.kind == 3 || e.kind == 4) {
             Job *j = new Job();
             j->type = e.kind == 2 ? Job::LOAD_MACHINE_FILE : e.kind == 3 ? Job::LOAD_SETUP_FILE : Job::LOAD_FACTORY;
@@ -417,6 +427,7 @@ struct Plug {
             for (int m = 0; m < 4; m++) if ((e.kind != 2 || (mask & 1 << m))) { M[m].ticket++; snprintf(M[m].status, sizeof M[m].status, "LOADING"); }
             post(j);
             msg("LOADING " + upper(e.name));
+            close_loader();
         }
     }
     SetupData snapshot(int mask, bool with_flash) {
@@ -802,6 +813,7 @@ static void *create(const char *data_dir) {
     s->pv[P_A_SEL] = 1;
     s->pv[P_LD_T_A] = 1;
     memset(s->note_owner, -1, sizeof s->note_owner);
+    for (int i = 0; i < P_COUNT; i++) s->latch_on_t[i] = s->latch_off_t[i] = 0;
     for (int m = 0; m < 4; m++) {
         s->M[m].ch = m + 1;
         for (int q = 0; q < 8; q++) s->pv[mp(m, QL_P[q])] = 0.5f;
@@ -869,6 +881,36 @@ static bool tap(Plug *s, int p, float v) {   /* a trigger fires once per tap (a 
 
 static void restore_state(Plug *s, const char *val);
 
+/* MUTE / SOLO: a tap arrives as two quick writes (0 -> 1 -> 0, or 1 -> 0 -> 1 when it was on); automation arrives as single
+ * writes. Turning on: a 1 while off. Turning off: a 0 while on, applied by render() 150 ms later unless a 1 follows at once
+ * (then it was a tap: off now). The 0 that echoes a tap that just turned it on is ignored. The state is reported back so the
+ * tile stays lit while on. */
+static void latch(Plug *s, int p, float v, bool &state) {
+    const double t = now_s();
+    if (v >= 0.5f) {
+        if (!state) { state = true; s->latch_on_t[p] = t; s->latch_off_t[p] = 0; }
+        else if (s->latch_off_t[p] > 0 && t - s->latch_off_t[p] < 0.4) { state = false; s->latch_off_t[p] = 0; s->latch_on_t[p] = 0; }
+    } else if (state) {
+        if (t - s->latch_on_t[p] >= 0.4) s->latch_off_t[p] = t;   /* a real 0 (or the first half of a tap off) */
+    }
+    s->pv[p] = state;
+    s->changed(p);
+}
+static void latch_expire(Plug *s) {
+    const double t = now_s();
+    for (int m = 0; m < 4; m++) {
+        const int ps[2] = {mp(m, P_A_MUTE), mp(m, P_A_SOLO)};
+        bool *st[2] = {&s->M[m].mute, &s->M[m].solo};
+        for (int k = 0; k < 2; k++)
+            if (s->latch_off_t[ps[k]] > 0 && t - s->latch_off_t[ps[k]] >= 0.15) {
+                s->latch_off_t[ps[k]] = 0;
+                *st[k] = false;
+                s->pv[ps[k]] = 0;
+                s->changed(ps[k]);
+            }
+    }
+}
+
 static void set_param(void *inst, const char *key, const char *val) {
     Plug *s = (Plug *)inst;
     if (!strcmp(key, "state")) { restore_state(s, val); return; }
@@ -882,8 +924,8 @@ static void set_param(void *inst, const char *key, const char *val) {
         Machine &mc = s->M[m];
         if (f == P_A_LVL) { mc.lvl = std::max(0.0f, std::min(1.0f, v)); s->pv[p] = mc.lvl; return; }
         if (f == P_A_PAN) { mc.pan = std::max(0.0f, std::min(1.0f, v)); s->pv[p] = mc.pan; return; }
-        if (f == P_A_MUTE) { mc.mute = v >= 0.5f; s->pv[p] = mc.mute; return; }
-        if (f == P_A_SOLO) { mc.solo = v >= 0.5f; s->pv[p] = mc.solo; return; }
+        if (f == P_A_MUTE) { latch(s, p, v, mc.mute); return; }
+        if (f == P_A_SOLO) { latch(s, p, v, mc.solo); return; }
         if (f == P_A_SEL) {
             if (v >= 0.5f || m == s->sel) s->select(v >= 0.5f ? m : s->sel);
             if (m == s->sel) { s->pv[p] = 1; s->changed(p); }
@@ -904,7 +946,7 @@ static void set_param(void *inst, const char *key, const char *val) {
         }
         /* the page buttons: each tap flips its view (the host sends 1 on the tap and 0 when the button lets go) */
         if (f == P_A_GO_LD) {
-            if (tap(s, p, v)) { s->ld_open = !s->ld_open; if (s->ld_open) { s->set_target(m); s->list_now(); } s->views(); }
+            if (tap(s, p, v)) { mc.ld = !mc.ld; if (mc.ld) { s->set_target(m); s->list_now(); } s->views(); }
             return;
         }
         if (f == P_A_GO_ZOOM) { if (tap(s, p, v)) { mc.zoom = !mc.zoom; mc.keys = false; s->views(); } return; }
@@ -912,7 +954,7 @@ static void set_param(void *inst, const char *key, const char *val) {
         if (f == P_A_V) { s->views(); return; }   /* the plugin decides the views */
         return;
     }
-    if (p == P_GO_LD) { if (tap(s, p, v)) { s->ld_open = !s->ld_open; if (s->ld_open) { s->set_target(s->sel); s->list_now(); } s->views(); } return; }
+    if (p == P_GO_LD) { if (tap(s, p, v)) { s->ld_scr = !s->ld_scr; if (s->ld_scr) { s->set_target(s->sel); s->list_now(); } s->views(); } return; }
     if (p == P_V1) { s->views(); return; }   /* the plugin decides the views */
     if (p == P_LD_M_FW || p == P_LD_M_SET) {
         bool set = (p == P_LD_M_SET) == (v >= 0.5f);
@@ -928,7 +970,7 @@ static void set_param(void *inst, const char *key, const char *val) {
     if (p == P_LD_LOAD) { if (tap(s, p, v)) s->load_selected(); return; }
     if (p == P_LD_SAVE) { if (tap(s, p, v)) s->save(); return; }
     if (p == P_LD_NEWDIR) { if (tap(s, p, v)) s->new_folder(); return; }
-    if (p == P_LD_BACK) { if (tap(s, p, v)) { s->ld_open = false; s->views(); } return; }
+    if (p == P_LD_BACK) { if (tap(s, p, v)) s->close_loader(); return; }
     if (p >= P_LD_ROW_1 && p <= P_LD_ROW_7) { if (tap(s, p, v)) s->row_tap(p - P_LD_ROW_1); return; }
     if (p == P_LD_SEL) {
         /* the list's row: the data wheel and the Q-Link step it one row a click (an int list), the scroll bar jumps */
@@ -1035,7 +1077,8 @@ static void restore_state(Plug *s, const char *val) {
     q = strstr(val, "\nzoom ");
     const int zm = q ? atoi(q + 6) : 0;
     for (int m = 0; m < 4; m++) { s->M[m].zoom = zm >> m & 1; s->M[m].keys = false; }
-    s->ld_open = false;
+    s->ld_scr = false;
+    for (int m = 0; m < 4; m++) s->M[m].ld = false;
     SetupData d;
     setup_parse_text(d, val);
     std::string proj = s->dir + "/user/projects/" + std::string(s->project_id) + ".fm1p";   /* read by the worker */
@@ -1096,6 +1139,7 @@ static void render(void *inst, int16_t *out, int frames) {
     float L[128], R[128];
     memset(L, 0, sizeof L);
     memset(R, 0, sizeof R);
+    latch_expire(s);
     bool any_solo = false;
     for (int m = 0; m < 4; m++) any_solo |= s->M[m].solo;
     for (int m = 0; m < 4; m++) {

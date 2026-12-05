@@ -1,6 +1,7 @@
-# FM1EXXL 0.1.1 checklist
+# FM1EXXL 0.1.2 checklist
 
-Built 2026-12-05 for the Force (ARMv7), from 0.1.0 (tested on your Force: sound and all four screens work). Nothing here
+Built 2026-12-05 for the Force (ARMv7), from 0.1.1 (tested on your Force: LOAD / SAVE, the pages and the pads work;
+MUTE / SOLO didn't stay on and the loader stayed open over every page: both fixed here). Nothing here
 could run on a Force: the build machine has no ARM emulator, and no desktop build was made. **PASS** = checked here, with
 the check named. **NOT VERIFIED** = only your Force can show it.
 
@@ -24,7 +25,8 @@ the check named. **NOT VERIFIED** = only your Force can show it.
 
 | # | What |
 |---|---|
-| 1 | **LOAD / SAVE** on SCREENS and on A-D opens the loader; BACK closes it |
+| 1 | **MUTE / SOLO** stay lit and silent after a tap; the next tap turns them off |
+| 1b | **LOAD / SAVE** opens the loader only over the page it was pressed on; loading something closes it; BACK closes it |
 | 2 | **Data wheel** scrolls the loader list (touch the list's bar once if it doesn't at first) |
 | 3 | Pads play the selected machine; selecting another while a note is held: the note still ends |
 | 4 | Machine pages: Q-Links turn the firmware's knobs, Q-Link 6 the level, names follow the firmware; the 14 buttons reach it |
