@@ -1,0 +1,25 @@
+--- a/firmware/src/hera_app.c
++++ b/firmware/src/hera_app.c
+@@ -1,3 +1,6 @@
++static volatile unsigned rack_factory_request;
++static unsigned rack_kind;
++static volatile unsigned rack_factory_active;
+ /* SPDX-License-Identifier: GPL-3.0-only */
+ /* HERA: a J-6-style chord groovebox for the M-VAVE FM-1 (chord sets, phrase styles, a 64-pattern step
+  * sequencer, a Juno-style synth). Juno's Greek counterpart is Hera.
+@@ -451,6 +454,15 @@
+ /* one pass of the main loop (the browser build calls it from requestAnimationFrame) */
+ static void hera_step(void)
+ {
++    { unsigned request=rack_factory_request;
++      if(request!=0x5241434bu){ rack_factory_request=0x5241434bu;
++        if(request && request<=228){int slot=(int)request-1; if (slot<64) {j6_engine_set(J6_P_SOUND,slot); rack_kind=0;}
++        else if(slot<164){j6_engine_set(J6_P_CHORD_SET,slot-64);rack_kind=1;}
++        else {j6_engine_cmd(J6_CMD_PATTERN,slot-164);rack_kind=2;}ui.force=1;}
++      }
++    }
++if(j6e_s.cmd_r==j6e_s.cmd_w)     rack_factory_active = (unsigned)((rack_kind==0?j6_engine_get(J6_P_SOUND):rack_kind==1?64+j6_engine_get(J6_P_CHORD_SET):164+(j6_seq_queued(&j6e_seq)!=J6_NONE?j6_seq_queued(&j6e_seq):j6_seq_cur(&j6e_seq))))+1;
++
+     j6_status_t s;
+     uint8_t a, b, c;
+     j6_engine_status(&s);

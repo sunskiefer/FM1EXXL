@@ -1,0 +1,48 @@
+--- a/firmware/src/ui.c
++++ b/firmware/src/ui.c
+@@ -1389,7 +1389,7 @@
+ 
+ /* the engine's defaults and its first preset. With the audio IRQ off: the ISR sees the old engine with
+  * its values or the new one with its own (voice.c engine_block), never one with the other's */
+-static void set_engine_of(track_t *t, uint32_t ei)
++static void rack_engine_sound(track_t *t, uint32_t ei, uint32_t patch)
+ {
+     const engine_t *e = ENGINES[ei % NENGINES];
+     uint32_t i;
+@@ -1404,9 +1404,13 @@
+     t->eng_req = (uint8_t)(ei % NENGINES);
+     for (i = 0; i < 8u; i++)
+         t->p[P_E0 + i] = e->edit[i].def;
+-    apply_preset_to(t, 0);
++    apply_preset_to(t, patch);
+     fm1_irq_on();
+     load_end(t);
++}
++static void set_engine_of(track_t *t, uint32_t ei)
++{
++    rack_engine_sound(t, ei, 0);
+ }
+ 
+ static void apply_preset(uint32_t pi) { apply_preset_to(TSEL, pi); }
+--- a/firmware/src/ui_input.c
++++ b/firmware/src/ui_input.c
+@@ -1,3 +1,5 @@
++static volatile unsigned rack_factory_request;
++static volatile unsigned rack_factory_active;
+ /* SPDX-License-Identifier: GPL-3.0-only
+  * Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments */
+ /* Felucca UI input: LEDs, knobs and buttons, SEQ step entry, panel setup. */
+@@ -1547,6 +1549,13 @@
+ 
+ static void ui_input(void)
+ {
++    { unsigned request=rack_factory_request;
++      if(request!=0x5241434bu){ rack_factory_request=0x5241434bu;
++        if(request && request<=71){int slot=(int)request-1; static const unsigned char route[][2]={{0,4},{0,5},{0,6},{0,7},{0,8},{0,9},{0,10},{0,11},{12,0},{12,1},{12,2},{12,3},{12,4},{12,5},{12,6},{12,7},{2,0},{2,1},{2,2},{2,3},{2,4},{2,5},{3,0},{3,1},{3,2},{3,3},{3,4},{4,0},{4,2},{4,3},{5,0},{5,1},{5,2},{5,3},{6,0},{6,1},{6,2},{6,3},{6,4},{7,0},{7,1},{7,2},{7,3},{7,4},{8,0},{8,1},{8,2},{8,3},{9,0},{9,1},{9,2},{9,3},{9,4},{9,5},{9,6},{9,7},{9,8},{11,0},{11,1},{11,2},{11,3},{13,0},{13,1},{10,0},{10,1},{10,2},{10,3},{0,0},{0,1},{0,2},{0,3}};uint32_t engine=route[slot][0],patch=route[slot][1];if(engine<NENGINES){ if(engine!=TSEL->eng_req)rack_engine_sound(TSEL,engine,patch);else apply_preset_to(TSEL,patch);ui.force=1; }}
++      }
++    }
++    rack_factory_active = (unsigned)((TSEL->eng_req*256u+TSEL->preset))+1;
++
+     uint32_t pressed = fm1_input_edges(0), notes = fm1_input_note_edges(), now = fm1_ticks(), id, b, k;
+     uint32_t home, rec, save;
+     uint32_t oct;

@@ -1,0 +1,24 @@
+--- a/app/app.c
++++ b/app/app.c
+@@ -1,3 +1,6 @@
++static volatile unsigned rack_factory_request;
++static volatile unsigned rack_factory_active;
++static volatile unsigned rack_slot_context;
+ /* SPDX-License-Identifier: GPL-3.0-only AND MPL-2.0
+  * Copyright (C) 2026 Presethead. text_cat, int_text and app_say are from fm1-base's template (template/app.c),
+  * Copyright (C) 2026 Charles Vestal, MPL-2.0 (base/LICENSE); the rest is GPL-3.0-only (LICENSE). */
+@@ -1729,6 +1732,14 @@
+ 
+ void app_frame(void)
+ {
++    { unsigned request=rack_factory_request;
++      if(request!=0x5241434bu){ rack_factory_request=0x5241434bu;
++        if(request && request<=16){int slot=(int)request-1; preset_load(slot);}
++      }
++    }
++rack_slot_context=(unsigned)(presets.used);
++    rack_factory_active = (unsigned)(preset_cur)+1;
++
+     uint32_t now = plat_ms();
+     input();
+     speak();

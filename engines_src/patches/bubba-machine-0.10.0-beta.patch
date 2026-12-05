@@ -1,0 +1,95 @@
+--- a/core/bm_app.c
++++ b/core/bm_app.c
+@@ -933,8 +933,32 @@
+ }
+ 
+ /* ------------------------------------------------------------ tick */
++
++static volatile unsigned rack_factory_request;
++static volatile unsigned rack_factory_active;
+ void bm_app_tick(bm_app *a, uint32_t now)
+ {
++    static unsigned target;
++    static const unsigned short routes[] = {0,1,2,512,513,514,515,516,517,518,519,520,521,522,523,768,769,770,771,772,773,774,775,776,777,778,779,780,781,782,783,784,785,1024,1025,1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,1037,1038,1039,1040,1041,1042,1043,1044,1045,1046,1047,1048,1049,1050,1051,1052,1053,1054,1280,1281,1282,1283,1284,1285,1286,1287,1288,1289,1290,1291,1292,1293,1294,1295,1296,1297,1298,1299,1300,1301,1302,1303,1304,1305,1536,1537,1538,1539,1540,1541,1542,1543,1544,1545,1546,1547,1548,1549,1550,1551};
++    unsigned rq=rack_factory_request;
++    if(rq!=0x5241434bu){
++        rack_factory_request=0x5241434bu;
++        if(rq && rq<=sizeof(routes)/sizeof(routes[0])){
++            unsigned route=routes[rq-1],eng=route>>8,patch=route&255;
++            int t=eng==ENG_DRUM?0:app_machine_track(a,eng);
++            if(t<0){
++                t=a->track>=BM_TR_TRACKS?a->track:BM_TR_TRACKS;
++                if(bm_engine_heavy(eng) && bm_heavy_count(&a->pat,t)>=BM_HEAVY_MAX)
++                    for(int k=BM_TR_TRACKS;k<BM_TRACKS;k++)if(bm_engine_heavy(a->pat.trk[k].engine)){t=k;break;}
++            }
++            int change=a->pat.trk[t].engine!=eng;
++            if(change)app_push(a,CMD_ENGINE,t,eng,patch);
++            else app_push(a,CMD_PRESET,t,patch,0);
++            app_edited(a); a->track=t;target=t;
++        }
++    }
++    if(a->cmdq.r==a->cmdq.w) rack_factory_active=256u*a->pat.trk[target].engine+a->pat.trk[target].source+1;
++
+     a->now = now;
+     bm_status *st = &a->ctx.st;
+     if (a->view == V_BOOT && now - a->boot_t >= UI_BOOT_MS) { a->view = V_HOME; a->scr.force = 1; }
+--- a/core/bm_audio.c
++++ b/core/bm_audio.c
+@@ -302,7 +302,7 @@
+         if (k->a < BM_TRACKS && bm_engine_ok(k->a, k->b) && c->pat->trk[k->a].engine != k->b
+             && bm_machine_conflict(c->pat, k->a, k->b) < 0) {
+             for (int i = 0; i < BM_VOICES; i++) if (c->voice[i].track == k->a) { c->voice[i].active = 0; c->voice[i].pend = 0; }
+-            bm_track_set_engine(c->pat, k->a, k->b);
++            bm_track_set_sound(c->pat,k->a,k->b,k->c);
+             bm_engines_sync(c);
+             if (k->a >= BM_TR_TRACKS) c->lp[k->a - BM_TR_TRACKS].mode = LOOP_OFF;
+             c->st.edits++;
+--- a/core/bm_pattern.c
++++ b/core/bm_pattern.c
+@@ -123,13 +123,13 @@
+ }
+ 
+ /* la máquina y su primer preset, sin P-Locks en las notas (los de otra máquina no significan nada) */
+-static void machine_put(bm_pattern *p, int track, int engine)
++static void machine_sound(bm_pattern *p, int track, int engine, int preset)
+ {
+     bm_track *t = &p->trk[track];
+     t->engine = (uint8_t)engine;
+-    t->source = 0;
++    t->source = preset;
+     memset(p->prm[track], 0, BM_PRM);                 /* nada de la máquina anterior (los efectos de la BX-7 vuelven a fábrica) */
+-    bm_preset_apply(p, track, 0);
++    bm_preset_apply(p, track, preset);
+     for (int s = 0; s < BM_STEPS; s++)
+         for (int k = 0; k < BM_EVENTS; k++) {
+             bm_event *e = bm_ev(p, track, s, k);
+@@ -137,12 +137,13 @@
+         }
+ }
+ 
+-void bm_track_set_engine(bm_pattern *p, int track, int engine)
++static void machine_put(bm_pattern *p,int t,int e){ machine_sound(p,t,e,0); }
++void bm_track_set_sound(bm_pattern *p, int track, int engine,int preset)
+ {
+     if (track < BM_TR_TRACKS || !bm_engine_ok(track, engine)) return;
+     if (p->trk[track].engine == engine || bm_machine_conflict(p, track, engine) >= 0) return;
+     if (bm_engine_heavy(engine) && bm_heavy_count(p, track) >= BM_HEAVY_MAX) return;
+-    machine_put(p, track, engine);
++    machine_sound(p, track, engine,preset);
+ }
+ 
+ /* Una máquina pesada dos veces (un patrón de afuera, o copiado): se queda en el canal donde es de
+@@ -566,3 +567,5 @@
+     const char *x = ext == 1 ? "7" : ext == 2 ? "9" : ext == 3 ? "S2" : ext == 4 ? "S4" : "";
+     snprintf(buf, (size_t)cap, "%s%s%s", q == 0 || q == 3 ? UP[d] : LO[d], q == 2 ? "~" : "", x);
+ }
++
++void bm_track_set_engine(bm_pattern *p,int t,int e){bm_track_set_sound(p,t,e,0);}
+--- a/core/bm_pattern.h
++++ b/core/bm_pattern.h
+@@ -244,3 +244,5 @@
+ void bm_roman(int root, int scale, int degree, int ext, char *buf, int cap);
+ 
+ #endif
++
++void bm_track_set_sound(bm_pattern *p,int t,int e,int preset);

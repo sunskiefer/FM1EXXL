@@ -1,0 +1,22 @@
+--- a/firmware/src/ui_input.c
++++ b/firmware/src/ui_input.c
+@@ -1,3 +1,5 @@
++static volatile unsigned rack_factory_request;
++static volatile unsigned rack_factory_active;
+ /* SPDX-License-Identifier: GPL-3.0-only
+  * Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments
+  * Drum machine fork: 2026 DEADACTIVE */
+@@ -1206,6 +1208,13 @@
+ }
+ static void ui_input(void)
+ {
++    { unsigned request=rack_factory_request;
++      if(request!=0x5241434bu){ rack_factory_request=0x5241434bu;
++        if(request && request<=151){int slot=(int)request-1; if(preset_load(TSEL,slot)>=0){ ui.pr.pv=0;ui.force=1; }}
++      }
++    }
++    rack_factory_active = (unsigned)(preset_of(TSEL))+1;
++
+     uint32_t pressed, notes, now, id, b, k, fam;
+     smp_slots_sync();                                   /* dm_sample.c: a user slot changed (an upload): its lists,
+                                                          * START states (the main loop's) */

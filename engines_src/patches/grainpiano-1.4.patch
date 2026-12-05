@@ -1,0 +1,22 @@
+--- a/app.c
++++ b/app.c
+@@ -1,3 +1,5 @@
++static volatile unsigned rack_factory_request;
++static volatile unsigned rack_factory_active;
+ /* SPDX-License-Identifier: GPL-3.0-only
+  * Copyright (C) 2026 swtdr34mz */
+ /* GRAIN PIANO: one instrument, a sampled grand piano read in grains (dsp/grain.c).
+@@ -840,6 +842,13 @@
+             knob_turn(PAGE_K[ui.page][k], e);
+             ui.turned_at[k] = now ? now : 1u;
+         }
++
++    { unsigned request=rack_factory_request;
++      if(request!=0x5241434bu){ rack_factory_request=0x5241434bu;
++        if(request && request<=8){int slot=(int)request-1; preset_step(slot-(int)set.preset);}
++      }
++    }
++    rack_factory_active = (unsigned)(set.preset)+1;
+     if ((e = plat_enc(EN_PRESET)) != 0) preset_step(e > 0 ? 1 : -1);
+     if ((e = plat_enc(EN_SELECT)) != 0) macro_turn(0, e);   /* the preset's two macros */
+     if ((e = plat_enc(EN_ALGO)) != 0) macro_turn(1, e);

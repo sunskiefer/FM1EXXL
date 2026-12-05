@@ -1,0 +1,20 @@
+--- a/firmware/src/app/ui_amy.c
++++ b/firmware/src/app/ui_amy.c
+@@ -1,3 +1,4 @@
++static volatile unsigned rack_factory_request;
+ /* SPDX-License-Identifier: GPL-3.0-only */
+ /* X0X_AMY's UI (included by ui.c, which hands it ui_init / ui_frame): the 128 Juno-60 presets on the
+  * keys, and the AMYboard editor's patch knobs (amyboard.com/editor) on the FM-1's knobs.
+@@ -348,6 +349,12 @@
+     int32_t d;
+     int k;
+     am.btn_was = btn;
++
++    { unsigned request=rack_factory_request;
++      if(request!=0x5241434bu){ rack_factory_request=0x5241434bu;
++        if(request && request<=128){int slot=(int)request-1; amy_patch(slot);}
++      }
++    }
+     if ((d = plat_enc(EN_PRESET)) != 0)
+         amy_patch(am.patch + (int)d);
+     if (am.load && plat_ms() - am.load_t >= PRESET_REST_MS) {

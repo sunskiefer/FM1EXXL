@@ -1,0 +1,53 @@
+/* FM1EXXL's firmware screens: the four FM-1 screens (240 x 240 colour) drawn by the plugin on a spare hardware overlay
+ * plane of the Force's display, over the SCREENS page (and the selected machine's screen over the PARAMETERS page while
+ * SCREEN is on). The DRM plane, the buffers and the rotation-aware marker search are XYZ's (Pseudo X/Y pad for akai mpc
+ * community plugins, by L'Cronx, https://github.com/sunskiefer/Pseudo-X-Y-pad), which reuses VADER 0.5.0's overlay
+ * code. No touch is read here: MPC owns the touchscreen and the skin's own buttons sit under the screens. */
+#pragma once
+#include <pthread.h>
+#include <stdint.h>
+#include <stddef.h>
+
+#define OVL_TILES_W 1280
+#define OVL_TILES_H 628
+#define OVL_LCD 240                 /* an FM-1 screen is 240 x 240 */
+#define OVL_PAGES 2                 /* 0: SCREENS (4 screens), 1: PARAMETERS with SCREEN on (the selected machine's) */
+
+typedef struct { uint32_t handle, pitch, fb_id; uint64_t size; uint8_t *map; } ovl_buf_t;
+
+/* what the plugin gives the overlay: the latest picture of a machine's screen (RGB565, 240 x 240) and which machine is
+ * selected. fetch() copies screen m into dst and returns its frame counter (changes when the picture changed). */
+typedef struct {
+    void *ctx;
+    unsigned (*fetch)(void *ctx, int m, uint16_t *dst);
+    int (*selected)(void *ctx);
+} ovl_source_t;
+
+typedef struct {
+    char log_path[700], dir[600];
+    int started, stop, live, waited_logged;
+    pthread_t thread;
+    ovl_source_t src;
+    /* DRM */
+    int fd, crtc_index;
+    uint32_t crtc_id, plane_id, format, disp_w, disp_h;
+    uint64_t zpos_max;
+    int has_zpos;
+    ovl_buf_t buf[2];
+    int back, fb_slot;
+    int box_found, box_logged, box_x, box_y, on_screen, fmt_unknown, fb_logged, fb_err_logged, no_vblank;
+    double ms_avg;
+    /* the overlay's box on the page that is shown (page pixels) */
+    int pad_x, pad_y, bw, bh;
+    /* the boxes per page (screens.txt): page 0 the 4-screen strip, page 1 the single screen */
+    int box[OVL_PAGES][4];
+    int gap;                        /* pixels between the 4 screens */
+    int page;                       /* which page's markers were found */
+    int have_page, rot, lw, lh, pw, ph, bufd, pl_x, pl_y;
+    unsigned fb_w, fb_h, geom;
+} overlay_t;
+
+void screens_start(overlay_t *o, const char *data_dir, ovl_source_t src);
+void screens_stop(overlay_t *o);
+/* offline check: the picture the overlay would draw for page p (bw x bh x 4 bytes, B G R A), 0 on success */
+int screens_render_test(overlay_t *o, int page, uint8_t *out);

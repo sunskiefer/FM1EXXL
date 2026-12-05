@@ -1,0 +1,22 @@
+--- a/firmware/src/tribe/ui.c
++++ b/firmware/src/tribe/ui.c
+@@ -1,3 +1,5 @@
++static volatile unsigned rack_factory_request;
++static volatile unsigned rack_factory_active;
+ /* SPDX-License-Identifier: GPL-3.0-only */
+ /* TRIBE user interface: ten tracks on the black keys, steps and clips on the white ones.
+  *
+@@ -877,6 +879,13 @@
+ 
+ static void input(void)
+ {
++    { unsigned request=rack_factory_request;
++      if(request!=0x5241434bu){ rack_factory_request=0x5241434bu;
++        if(request && request<=64){int slot=(int)request-1; ui.bank=slot/BANK_N;home_launch(slot%BANK_N);}
++      }
++    }
++    rack_factory_active = (unsigned)((dk_queued[ui.trk]!=0xff?dk_queued[ui.trk]:dk_clip[ui.trk]))+1;
++
+     uint32_t b = plat_buttons(), k = plat_keys(), bd = b & ~ui.bprev, kd = k & ~ui.kprev, ku = ui.kprev & ~k, m;
+     int i;
+     if ((ui.view != V_ARP && ui.view != V_REC) || 1) {          /* releases first, so a note ends before the next begins */

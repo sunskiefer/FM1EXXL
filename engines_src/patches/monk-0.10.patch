@@ -1,0 +1,20 @@
+--- a/firmware/src/app/ui.c
++++ b/firmware/src/app/ui.c
+@@ -1,3 +1,4 @@
++static volatile unsigned rack_factory_request;
+ /* SPDX-License-Identifier: GPL-3.0-only */
+ /* MONK-1 UI. Part of the unity build (after gfx.c, sense.c, project.c, inflate.c and face.c).
+  *
+@@ -572,6 +573,12 @@
+             menu_show(2000u);
+             sp_page_req = 1;
+         }
++    }
++
++    { unsigned request=rack_factory_request;
++      if(request!=0x5241434bu){ rack_factory_request=0x5241434bu;
++        if(request && request<=12){int slot=(int)request-1; set_character(slot);}
++      }
+     }
+     if ((e = plat_enc(EN_PRESET)) != 0)
+         set_character((int32_t)proj.character + (e > 0 ? 1 : -1));

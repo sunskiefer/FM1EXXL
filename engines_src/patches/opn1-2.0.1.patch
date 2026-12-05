@@ -1,0 +1,24 @@
+--- a/firmware/src/opn1.c
++++ b/firmware/src/opn1.c
+@@ -1,3 +1,6 @@
++static volatile unsigned rack_factory_request;
++static volatile unsigned rack_factory_active;
++static volatile unsigned rack_slot_context;
+ /* SPDX-License-Identifier: GPL-3.0-only */
+ /* OPN-1: the Mega Drive's sound chips (YM2612 + PSG) as an instrument on the FM-1.
+  *
+@@ -2266,6 +2269,14 @@
+         if (knobs_turn(sel)) dirty = BANDS_ALL;
+         turn = fm1_enc_take(ENC_SELECT);
+         for (; turn; turn += turn > 0 ? -1 : 1) sel = sel_step(sel, turn > 0 ? 1 : -1);
++
++    { unsigned request=rack_factory_request;
++      if(request!=0x5241434bu){ rack_factory_request=0x5241434bu;
++        if(request && request<=128){int slot=(int)request-1; if(slot_used(slot) && sel<PANEL_PSG){part_load(sel,slot);dirty=BANDS_ALL;}}
++      }
++    }
++rack_slot_context=(unsigned)(sel<PANEL_PSG);
++    rack_factory_active = (unsigned)((sel<PANEL_PSG?pt[sel].slot:255))+1;
+         turn = fm1_enc_take(ENC_PRESETS);
+         if (turn && sel < PANEL_PSG) {
+             int32_t i = slot_step(pt[sel].slot, turn);

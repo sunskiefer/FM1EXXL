@@ -1,0 +1,32 @@
+--- a/firmware/src/ui_input.c
++++ b/firmware/src/ui_input.c
+@@ -1,3 +1,7 @@
++static volatile unsigned rack_factory_request;
++static volatile unsigned rack_factory_active;
++static volatile unsigned rack_catalog_request;static volatile char rack_catalog_name[64];
++static volatile unsigned rack_slot_context;
+ /* SPDX-License-Identifier: GPL-3.0-only
+  * Copyright (C) 2026 Kerem Kilic (Ellic Studio)
+  * Portions Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments */
+@@ -2173,6 +2177,21 @@
+ #include "ui_designer_input.c"
+ static void ui_input(void)
+ {
++    { unsigned request=rack_factory_request;
++      if(request!=0x5241434bu){ rack_factory_request=0x5241434bu;
++        if(request && request<=329){int slot=(int)request-1; unsigned n=(unsigned)slot;
++        for(unsigned e=0;e<NENGINES;e++)if(eng_ok(e) && e!=ENGI_MIDI){
++        const engine_t *eng=ENGINES[e];if(n>=eng->npresets){n-=eng->npresets;continue;}
++        if(TSEL<&trk[NPART]){engine_load_of(TSEL,e,n);ui.force=1;}break;}}
++      }
++    }
++{ unsigned rq=rack_catalog_request;if(rq){unsigned n=rq-1,e; rack_catalog_name[0]=0;
++    for(e=0;e<NENGINES;e++)if(eng_ok(e)&&e!=ENGI_MIDI){const engine_t *eng=ENGINES[e];if(n>=eng->npresets){n-=eng->npresets;continue;}
++    str_cpy((char*)rack_catalog_name,eng->name,20);str_cpy((char*)rack_catalog_name+20,eng_preset(eng,n)->name,40);
++    rack_catalog_name[60]=e;rack_catalog_name[61]=n;break;}rack_catalog_request=0;}}
++rack_slot_context=(unsigned)(TSEL<&trk[NPART]);
++    rack_factory_active = (unsigned)((TSEL->eng_req*256u+TSEL->preset))+1;
++
+     midi_knobs_poll();
+     mlearn_poll();
+     pattern_poll();

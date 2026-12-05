@@ -1,0 +1,1281 @@
+{
+ "name": "FM1EXXL",
+ "params": [
+  {
+   "key": "sel",
+   "name": "Machine",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "default": 0,
+   "refresh_display": true
+  },
+  {
+   "key": "ql1",
+   "name": "Q-Link 1",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "ql2",
+   "name": "Q-Link 2",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "ql3",
+   "name": "Q-Link 3",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "ql4",
+   "name": "Q-Link 4",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "ql5",
+   "name": "Q-Link 5",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "ql6",
+   "name": "Q-Link 6",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "ql7",
+   "name": "Q-Link 7",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "ql8",
+   "name": "Q-Link 8",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "dynamic_name": true,
+   "dynamic_display": true
+  },
+  {
+   "key": "a_ch",
+   "name": "A MIDI CH",
+   "min": 1.0,
+   "max": 16.0,
+   "default": 1.0,
+   "display": "int",
+   "refresh_display": true
+  },
+  {
+   "key": "a_lvl",
+   "name": "A LEVEL",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.8,
+   "dynamic_display": true
+  },
+  {
+   "key": "a_sel",
+   "name": "A SELECT",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 1
+  },
+  {
+   "key": "a_cap",
+   "name": "A NAME",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "a_ver",
+   "name": "A VERSION",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "a_chcap",
+   "name": "A CHANNEL",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "b_ch",
+   "name": "B MIDI CH",
+   "min": 1.0,
+   "max": 16.0,
+   "default": 2.0,
+   "display": "int",
+   "refresh_display": true
+  },
+  {
+   "key": "b_lvl",
+   "name": "B LEVEL",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.8,
+   "dynamic_display": true
+  },
+  {
+   "key": "b_sel",
+   "name": "B SELECT",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "b_cap",
+   "name": "B NAME",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "b_ver",
+   "name": "B VERSION",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "b_chcap",
+   "name": "B CHANNEL",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "c_ch",
+   "name": "C MIDI CH",
+   "min": 1.0,
+   "max": 16.0,
+   "default": 3.0,
+   "display": "int",
+   "refresh_display": true
+  },
+  {
+   "key": "c_lvl",
+   "name": "C LEVEL",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.8,
+   "dynamic_display": true
+  },
+  {
+   "key": "c_sel",
+   "name": "C SELECT",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "c_cap",
+   "name": "C NAME",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "c_ver",
+   "name": "C VERSION",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "c_chcap",
+   "name": "C CHANNEL",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "d_ch",
+   "name": "D MIDI CH",
+   "min": 1.0,
+   "max": 16.0,
+   "default": 4.0,
+   "display": "int",
+   "refresh_display": true
+  },
+  {
+   "key": "d_lvl",
+   "name": "D LEVEL",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.8,
+   "dynamic_display": true
+  },
+  {
+   "key": "d_sel",
+   "name": "D SELECT",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "d_cap",
+   "name": "D NAME",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "d_ver",
+   "name": "D VERSION",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "d_chcap",
+   "name": "D CHANNEL",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "qn1",
+   "name": "Q-Link 1 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "qn2",
+   "name": "Q-Link 2 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "qn3",
+   "name": "Q-Link 3 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "qn4",
+   "name": "Q-Link 4 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "qn5",
+   "name": "Q-Link 5 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "qn6",
+   "name": "Q-Link 6 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "qn7",
+   "name": "Q-Link 7 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "qn8",
+   "name": "Q-Link 8 name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "btn0",
+   "name": "OCT -",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "btn1",
+   "name": "OCT +",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "btn2",
+   "name": "FX",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "btn3",
+   "name": "SELECT",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "btn4",
+   "name": "ENV",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "btn5",
+   "name": "LFO",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "btn6",
+   "name": "EDIT",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "btn7",
+   "name": "GLOBAL",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "btn8",
+   "name": "HOME",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "btn9",
+   "name": "SAVE",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "btn10",
+   "name": "ARP",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "btn11",
+   "name": "SEQ",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "btn12",
+   "name": "PLAY",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "btn13",
+   "name": "REC",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger"
+  },
+  {
+   "key": "zoom",
+   "name": "Screen",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0,
+   "refresh_display": true
+  },
+  {
+   "key": "ld_open",
+   "name": "Load Save",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0,
+   "refresh_display": true
+  },
+  {
+   "key": "v1",
+   "name": "v1",
+   "options": [
+    "Main",
+    "Loader"
+   ],
+   "default": 0
+  },
+  {
+   "key": "v2",
+   "name": "v2",
+   "options": [
+    "Main",
+    "Zoom",
+    "Loader"
+   ],
+   "default": 0
+  },
+  {
+   "key": "v3",
+   "name": "v3",
+   "options": [
+    "Main",
+    "Loader"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ld_m_fw",
+   "name": "Firmwares",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 1
+  },
+  {
+   "key": "ld_m_set",
+   "name": "Setups",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ld_t_a",
+   "name": "Target A",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 1
+  },
+  {
+   "key": "ld_t_b",
+   "name": "Target B",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ld_t_c",
+   "name": "Target C",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ld_t_d",
+   "name": "Target D",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ld_t_all",
+   "name": "Target ALL",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ld_places",
+   "name": "Places",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "ld_up",
+   "name": "Up",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "ld_load",
+   "name": "Load",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "ld_save",
+   "name": "Save",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "ld_newdir",
+   "name": "New Folder",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "ld_back",
+   "name": "Back",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "ld_path",
+   "name": "Folder",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "ld_row_1",
+   "name": "Row 1",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "ld_row_2",
+   "name": "Row 2",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "ld_row_3",
+   "name": "Row 3",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "ld_row_4",
+   "name": "Row 4",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "ld_row_5",
+   "name": "Row 5",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "ld_row_6",
+   "name": "Row 6",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "ld_row_7",
+   "name": "Row 7",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "ld_sel",
+   "name": "List",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "dynamic_display": true,
+   "refresh_display": true
+  },
+  {
+   "key": "ch_1",
+   "name": "Channel 1",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 1
+  },
+  {
+   "key": "ch_2",
+   "name": "Channel 2",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ch_3",
+   "name": "Channel 3",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ch_4",
+   "name": "Channel 4",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ch_5",
+   "name": "Channel 5",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ch_6",
+   "name": "Channel 6",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ch_7",
+   "name": "Channel 7",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ch_8",
+   "name": "Channel 8",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ch_9",
+   "name": "Channel 9",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ch_10",
+   "name": "Channel 10",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ch_11",
+   "name": "Channel 11",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ch_12",
+   "name": "Channel 12",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ch_13",
+   "name": "Channel 13",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ch_14",
+   "name": "Channel 14",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ch_15",
+   "name": "Channel 15",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "ch_16",
+   "name": "Channel 16",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "default": 0
+  },
+  {
+   "key": "cap_loadsave",
+   "name": "LOAD / SAVE",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_screen",
+   "name": "SCREEN",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_level",
+   "name": "LEVEL",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_fw",
+   "name": "FIRMWARES",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_setups",
+   "name": "SETUPS",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_places",
+   "name": "PLACES",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_up",
+   "name": "UP",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_load",
+   "name": "LOAD",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_save",
+   "name": "SAVE",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_back",
+   "name": "BACK",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_newdir",
+   "name": "NEW FOLDER",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_all",
+   "name": "ALL",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_b0",
+   "name": "OCT -",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_b1",
+   "name": "OCT +",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_b2",
+   "name": "FX",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_b3",
+   "name": "SELECT",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_b4",
+   "name": "ENV",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_b5",
+   "name": "LFO",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_b6",
+   "name": "EDIT",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_b7",
+   "name": "GLOBAL",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_b8",
+   "name": "HOME",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_b9",
+   "name": "SAVE",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_b10",
+   "name": "ARP",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_b11",
+   "name": "SEQ",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_b12",
+   "name": "PLAY",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_b13",
+   "name": "REC",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_a",
+   "name": "A",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_b",
+   "name": "B",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_c",
+   "name": "C",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_d",
+   "name": "D",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_n1",
+   "name": "1",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_n2",
+   "name": "2",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_n3",
+   "name": "3",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_n4",
+   "name": "4",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_n5",
+   "name": "5",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_n6",
+   "name": "6",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_n7",
+   "name": "7",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_n8",
+   "name": "8",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_n9",
+   "name": "9",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_n10",
+   "name": "10",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_n11",
+   "name": "11",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_n12",
+   "name": "12",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_n13",
+   "name": "13",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_n14",
+   "name": "14",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_n15",
+   "name": "15",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_n16",
+   "name": "16",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  }
+ ]
+}

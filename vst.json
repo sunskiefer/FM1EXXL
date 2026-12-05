@@ -1,0 +1,26 @@
+{
+  "name": "FM1EXXL",
+  "vendor": "L'Cronx",
+  "uid": "FM1X",
+  "version": 100,
+  "so": "fm1exxl.so",
+  "params": "params.json",
+  "layout": "layout.conf",
+  "title_font": "art/fonts/TitilliumWeb-SemiBold.ttf",
+  "art": "html",
+  "tile": "art/tile.png",
+  "cc": false,
+  "nrpn": false,
+  "defines": {
+    "HAS_SONG_POS": 1,
+    "HAS_DISPLAY_REV": 1,
+    "PARAM_TEXT_MAX": 64,
+    "MODULE_SUBDIR": "\"fm1exxl\""
+  },
+  "build": {
+    "root": ".",
+    "sources": ["src/fm1exxl.cc", "src/screens_ovl.c"],
+    "cflags": ["-Isrc", "-O2"],
+    "libs": ["-lm", "-ldl", "-lpthread"]
+  }
+}

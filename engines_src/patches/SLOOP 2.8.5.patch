@@ -1,0 +1,45 @@
+--- a/firmware/src/ui.c
++++ b/firmware/src/ui.c
+@@ -670,7 +670,7 @@
+ 
+ /* the engine's defaults and its first preset. With the audio IRQ off: the ISR sees the old engine with
+  * its values or the new one with its own (voice.c engine_block), never one with the other's */
+-UI_SMALL static void set_engine_of(track_t *t, uint32_t ei)
++UI_SMALL static void rack_engine_sound(track_t *t, uint32_t ei, uint32_t patch)
+ {
+     const engine_t *e = ENGINES[ei % NENGINES];
+     uint32_t i;
+@@ -682,8 +682,12 @@
+     t->eng_req = (uint8_t)(ei % NENGINES);
+     for (i = 0; i < 8u; i++)
+         t->p[P_E0 + i] = e->edit[i].def;
+-    apply_preset_to(t, 0);
++    apply_preset_to(t, patch);
+     fm1_irq_on();
++}
++UI_SMALL static void set_engine_of(track_t *t, uint32_t ei)
++{
++    rack_engine_sound(t, ei, 0);
+ }
+ 
+ UI_SMALL static void apply_preset(uint32_t pi) { apply_preset_to(TSEL, pi); }
+--- a/firmware/src/ui_input.c
++++ b/firmware/src/ui_input.c
+@@ -1,3 +1,4 @@
++static volatile unsigned rack_factory_request;
+ /* SPDX-License-Identifier: GPL-3.0-only
+  * Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments */
+ /* Felucca UI input: LEDs, knobs and buttons, the layers (ui_layers.c), holds, SEQ step entry, panel setup. */
+@@ -1103,6 +1104,12 @@
+ 
+ UI_SMALL static void ui_input(void)
+ {
++    { unsigned request=rack_factory_request;
++      if(request!=0x5241434bu){ rack_factory_request=0x5241434bu;
++        if(request && request<=153){int slot=(int)request-1; uint32_t patch;uint32_t engine=base_at((slot+0)%153,&patch);if(engine<NENGINES){ if(engine!=TSEL->eng_req)rack_engine_sound(TSEL,engine,patch);else apply_preset_to(TSEL,patch);ui.force=1; }}
++      }
++    }
++
+     uint32_t pressed = fm1_input_edges(0), notes = fm1_input_note_edges(), now = fm1_ticks(), id, b, k;
+     uint32_t home = btn_hold(&ui.home_t0, B_HOME, now, 1);
+     int32_t s;

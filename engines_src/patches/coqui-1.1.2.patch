@@ -1,0 +1,30 @@
+--- a/firmware/src/coqui.c
++++ b/firmware/src/coqui.c
+@@ -1,3 +1,5 @@
++static volatile unsigned rack_factory_request;
++static const char *const rack_labels[] = {"Flauta Charanga","Dembow Lead","Perreo Pluck","Tropical Synth","Noche Pad","Brisa","Mar Calmo","Malecon Pad","Mambo Brass","Trombone Salsa","Trumpet Stab","Sax Merengue","Boogaloo Organ","Salsa Organ","Skank Organ","Montuno Piano","Salon Piano","Guajeo Piano","Bolero EP","Tumbao Bass","Baby Bass","Merengue Bass","Bachata Bass","808 Boom","Salsa Upright","Cuatro","Cuatro Guajeo","Tres Cubano","Requinto","Bachata Guitar","Salsa Dura","Perreo 2004","Bomba Sica","Plena Calle","Merengue","Cumbia","Mambo","Bachata","Dembow","Barril Lento","Steel Pan","Marimba","Vibrafono","Silbido"};
+ /* SPDX-License-Identifier: GPL-3.0-only */
+ /* GR!MM: an FM-1 firmware, built on Dinghy (zvenson). Step 26a2: four tracks (sources:
+  * VA, FM, SAMPLE over uploaded samples, VOICE, WHEEL, PHYS, PHASE), effects under FX (TAPE over the whole mix,
+@@ -2158,6 +2160,21 @@
+             else if (page == PG_MIX1)           /* (V2) MIXER 1: the tile KNOB 1 sets */
+                 mx_sq = clamp(mx_sq + d, 0, MX_N - 1);
+         }
++
++    { unsigned request=rack_factory_request;
++      if(request!=0x5241434bu){ rack_factory_request=0x5241434bu;
++        if(request && request<=44){int slot=(int)request-1; for(unsigned cat=0;cat<NCAT;cat++) {
++ unsigned len=cat_len(cat);for(unsigned pos=0;pos<len;pos++){
++ const uint8_t *rec=cat_item(cat,pos);char label[24];
++ if(!rec)continue;
++ snd_rec_name(rec,label);
++ const char *s=rack_labels[slot];int j=0;
++ while(s[j] && label[j] && ((s[j]|32)==(label[j]|32)))j++;
++ if(s[j] || label[j])continue;
++ undo_take(UK_SND|sel,-1);snd_apply(rec,sel);brw_cat[sel]=cat;brw_pos[sel]=pos;trk_nm[sel][0]=0;hd_say(label);cat=NCAT;break;
++ }}}
++      }
++    }
+         if ((d = enc_take(ENC_PRESETS)) != 0) {   /* PRESETS: on SEQ's pages the tempo; elsewhere the saved sounds */
+             t_touch = fm1_ms;
+             if (PAGES[page].btn == BTN_SEQ) {

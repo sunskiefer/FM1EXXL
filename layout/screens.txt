@@ -1,0 +1,7 @@
+# FM1EXXL screens overlay boxes, page pixels (the plugin page is 1280 x 628). Move or size them here.
+# screens x y w h   = the four machine screens (a wide box: in a row; a squarer box: 2 x 2)
+# gap g             = pixels between screens
+# zoom x y w h      = the selected machine's screen on PARAMETERS while SCREEN is on
+screens 25 150 1239 300
+gap 13
+zoom 504 148 278 278

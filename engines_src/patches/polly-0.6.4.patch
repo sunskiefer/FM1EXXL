@@ -1,0 +1,20 @@
+--- a/app/ui.c
++++ b/app/ui.c
+@@ -1,3 +1,4 @@
++static volatile unsigned rack_factory_request;
+ /* SPDX-License-Identifier: GPL-3.0-only */
+ /* Polly's input: the controls (the spec's Buttons and Keys tables), the songs and patterns into the arranger, saving,
+  * the lights. Part of the unity build (after pages.c, which holds the shared state and the drawing); the host
+@@ -4430,6 +4431,12 @@
+             list_change(e);                      /* a list: the value */
+         else
+             set_track(sel_trk() + (e > 0 ? 1 : -1));   /* (C4, LD1, LD2, D1, ...) */
++    }
++
++    { unsigned request=rack_factory_request;
++      if(request!=0x5241434bu){ rack_factory_request=0x5241434bu;
++        if(request && request<=16){int slot=(int)request-1; loop_pick(slot);}
++      }
+     }
+     if ((e = ev[EN_PRESET]) != 0)
+         presets(e);

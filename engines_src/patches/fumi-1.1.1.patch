@@ -1,0 +1,20 @@
+--- a/firmware/src/app/ui.c
++++ b/firmware/src/app/ui.c
+@@ -1,3 +1,4 @@
++static volatile unsigned rack_factory_request;
+ /* SPDX-License-Identifier: GPL-3.0-only */
+ /* FuMi-1 UI: the panel and the screen. Part of the unity build (after gfx.c and project.c); the host
+  * simulator includes it too. The control map (docs/research/00-START-HERE.md):
+@@ -371,6 +372,12 @@
+     midi_in();
+     if ((e = sel_step(EN_SELECT)) != 0)            /* a detent is a step: no acceleration on these three */
+         knob_set(P_HON, proj.par[P_HON] + e);
++
++    { unsigned request=rack_factory_request;
++      if(request!=0x5241434bu){ rack_factory_request=0x5241434bu;
++        if(request && request<=21){int slot=(int)request-1; knob_set(P_VOICE, slot);}
++      }
++    }
+     if ((e = sel_step(EN_PRESET)) != 0)          /* PRESETS picks the instrument, as players expect */
+         knob_set(P_VOICE, proj.par[P_VOICE] + e);
+     if ((e = sel_step(EN_ALGO)) != 0)

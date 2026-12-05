@@ -1,0 +1,23 @@
+--- a/source/firmware/src/kawa_ui.c
++++ b/source/firmware/src/kawa_ui.c
+@@ -1,3 +1,5 @@
++static volatile unsigned rack_factory_request;
++static volatile unsigned rack_factory_active;
+ /* SPDX-License-Identifier: GPL-3.0-only */
+ /* KAWA: the pages, the panel, the main loop.
+  *
+@@ -3246,6 +3248,14 @@
+ 
+ static void ui_input(void)
+ {
++    { unsigned request=rack_factory_request;
++      if(request!=0x5241434bu){ rack_factory_request=0x5241434bu;
++        if(request && request<=62){int slot=(int)request-1; if(PRESETS[slot].engine==E_FM && !fm_free(trk())) cur_trk=(uint8_t)fm_track();
++        pre_cand=0xFF;preset_load(trk(),slot,1);}
++      }
++    }
++    rack_factory_active = (unsigned)(prj.snd[trk()].preset)+1;
++
+     uint32_t rel, b = fm1_input_edges(&rel), i;
+     int32_t d;
+     if (b | rel) last_input_ms = fm1_ms;
