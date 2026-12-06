@@ -80,6 +80,13 @@ Full guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
    on a One G2 / Key 37 G2). FM1EXXL finds it there. You can also copy the `engines` folder into the plugin's `fm1exxl/`
    folder instead. The engines are programs for one CPU: take the pack for your device's generation.
 
+## Adding your own firmwares
+
+Found an open-source FM-1 firmware that isn't in the pack? Convert its host build (`.rfm1`, the format EFM Rack runs) into an
+engine file with `tools/make_engines.py` (for the Force / Gen1, and with `ENGINE_ARCH=aarch64` for Gen2), then copy the
+`.fm1x` into the `FM1EXXL/engines/` folder next to the others. The loader lists it with the rest. Step by step, including
+what can't be converted (`.fwsc` FM-1 flash files, closed-source and MIDI-only firmwares): [docs/ADD_FIRMWARES.md](docs/ADD_FIRMWARES.md).
+
 ## Not included
 
 - **Closed source**: Baud Girl FM-1+VA (and any firmware whose source isn't public) can't be built to run natively, so it is
