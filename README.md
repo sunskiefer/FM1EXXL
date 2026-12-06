@@ -22,8 +22,8 @@ Built from [EFM Rack](https://github.com/slimtome-svg/efm-rack) (FM-1 firmware p
 which plays two firmwares at a time; FM1EXXL plays four.
 
 **Status: 0.1.5, for both generations of MPC:** a 32-bit ARMv7 build (the Force and the Gen1 MPCs), a 64-bit aarch64 build
-(MPC Live III, XL, One G2, Key 37 G2) and an SDK zip for MPC OS 3.10.1 and later. **Tested only on an Akai Force with MPC OS
-3.9.1** (0.1.0-0.1.4 by the author: sound, the four screens, the machine pages, LOAD / SAVE). The aarch64 build and the SDK
+(MPC Live III, XL, One G2, Key 37 G2) and an SDK zip for MPC OS 3.10.1 and later. **Tested on an Akai Force with MPC OS 3.9.1**
+(0.1.5, and 0.1.0-0.1.4 before it, by the author: sound, the four screens, the machine pages, LOAD / SAVE). The aarch64 build and the SDK
 zip are compiled and checked offline, not yet run on a device. See `docs/CHECKLIST.md`.
 
 ## What it does

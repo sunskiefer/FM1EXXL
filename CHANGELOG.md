@@ -11,7 +11,7 @@
   Key 37 G2) beside the 32-bit ARMv7 one (`FM1EXXL-0.1.5-mpc-armv7.zip`, `FM1EXXL-0.1.5-mpc-aarch64.zip`), and
   `FM1EXXL-0.1.5-mpc-sdk.zip` for MPC OS 3.10.1 and later: one plugin folder with both builds in it, copied by hand. The
   engines pack comes for both too: `FM1EXXL-engines-0.2.0-mpc-armv7.zip` (Force, Gen1) and `FM1EXXL-engines-0.2.0-mpc-aarch64.zip`
-  (Gen2), the same 190 firmwares. Run on a Force with MPC OS 3.9.1 only; the Gen2 builds are compiled, not yet run on a device.
+  (Gen2), the same 190 firmwares. Tested on an Akai Force with MPC OS 3.9.1; the Gen2 builds are compiled, not yet run on a device.
 - The loader also looks for the `FM1EXXL` engines folder on the Gen2 internal drives (`/nvme`, `/storage`).
 
 ## 0.1.4 (2026-12-05), not yet tested on a Force
