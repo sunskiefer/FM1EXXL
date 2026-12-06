@@ -173,7 +173,7 @@ def main():
     d.text((56, 300), "“", font=F(120), fill=ACC)
     d.text((112, 316), "Four FM-1 firmwares.", font=F(62), fill=(250, 248, 244))
     d.text((112, 384), "At once. On the Force.", font=F(62), fill=(250, 248, 244))
-    d.text((112, 470), "190 firmwares running natively, their screens and their knobs on your Q-Links", font=F(27), fill=(200, 196, 188))
+    d.text((112, 470), "190 firmwares. Four machines at once.", font=F(27), fill=(200, 196, 188))
     back = framed(scaled(pages["load"], 700))
     mid = framed(scaled(pages["par"], 760))
     front = framed(scaled(pages["scr"], 830))
