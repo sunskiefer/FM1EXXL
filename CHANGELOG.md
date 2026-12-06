@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.1.8 (2026-12-06): engines load from noexec drives (Gen2, newer MPC OS). Not yet tested on a device
+## 0.1.9 (2026-12-06): Gen2 / newer MPC OS fixes. Not yet tested on a device
+
+- **Firmware screens that only flashed up when A / B / C / D was touched** (reported on a Live III with MPC OS 3.11 beta):
+  newer MPC OS can take the overlay plane back or put it under its own picture; the plugin now checks every 10 ms and puts
+  its screens straight back on top.
+- Everything in 0.1.8 below (engines from `noexec` drives).
+
+## 0.1.8 (2026-12-06): engines load from noexec drives (Gen2, newer MPC OS). Not released
 
 - **Engines that showed in the list but would not load** (Gen2 MPCs and newer MPC OS: USB, SD and SSD drives are mounted
   `noexec`, so no program may run from them): the engine is now copied to a place that can run it, tried in order: the

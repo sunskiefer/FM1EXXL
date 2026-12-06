@@ -203,6 +203,26 @@ static int set_plane(overlay_t *o, uint32_t fb_id, int x, int y) {
     return xioctl(o->fd, DRM_IOCTL_MODE_SETPLANE, &sp);
 }
 
+/* MPC (atomic commits on newer MPC OS / Gen2) can take the plane back or push it under its own picture. 1: the plane still
+ * shows our buffer at the top; 0: it was taken (then it is set again by the caller) */
+static int plane_still_ours(overlay_t *o, uint32_t fb_id) {
+    struct drm_mode_get_plane gp;
+    memset(&gp, 0, sizeof gp);
+    gp.plane_id = o->plane_id;
+    if (xioctl(o->fd, DRM_IOCTL_MODE_GETPLANE, &gp)) return 1;   /* can't tell: leave it */
+    int ok = gp.fb_id == fb_id && gp.crtc_id == o->crtc_id;
+    if (o->has_zpos && o->zpos_max) {
+        uint64_t z = 0;
+        uint32_t pid = 0;
+        if (get_prop_u64(o->fd, o->plane_id, DRM_MODE_OBJECT_PLANE, "zpos", &z, &pid, NULL, NULL) == 1 && z != o->zpos_max) {
+            struct drm_mode_obj_set_property sp = {.value = o->zpos_max, .prop_id = pid, .obj_id = o->plane_id, .obj_type = DRM_MODE_OBJECT_PLANE};
+            xioctl(o->fd, DRM_IOCTL_MODE_OBJ_SETPROPERTY, &sp);
+            ok = 0;
+        }
+    }
+    return ok;
+}
+
 /* the display: MPC's CRTC and a spare plane on it that takes ARGB. 0: ready. */
 static int drm_setup_fd(overlay_t *o);
 static int drm_setup(overlay_t *o) {
@@ -851,7 +871,8 @@ static void *screens_thread(void *p) {
     logf_(o, "live");
     int shown = 0, first = 1, fails = 0, looks = 0;
     unsigned geom_seen = ~0u;
-    double last_look = 0, last_draw = 0, last_stat = now_ms();
+    double last_look = 0, last_draw = 0, last_stat = now_ms(), last_check = 0;
+    long retaken = 0;
     int tab_seen = 0;
     long frames = 0;
     while (!o->stop) {
@@ -903,6 +924,13 @@ static void *screens_thread(void *p) {
                             shown = 0;
                         } else { shown = 1; logf_(o, "shown: plane at %d,%d, %dx%d on the display", o->pl_x, o->pl_y, o->pw, o->ph); }
                     }
+                }
+            }
+            if (shown && now - last_check >= 10) {   /* still on screen? MPC may have taken the plane back: put it back at once */
+                last_check = now;
+                if (!plane_still_ours(o, o->buf[0].fb_id)) {
+                    if (++retaken <= 20 || retaken % 500 == 0) logf_(o, "MPC took the plane back (%ld times): set again", retaken);
+                    set_plane(o, o->buf[0].fb_id, o->pl_x, o->pl_y);
                 }
             }
         } else if (shown) {
