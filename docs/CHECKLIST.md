@@ -1,8 +1,10 @@
-# FM1EXXL 0.1.7 checklist
+# FM1EXXL 0.1.9 checklist
 
 Built 2026-12-06 for the Force / Gen1 (ARMv7) and the Gen2 MPCs (aarch64), from 0.1.6 (tested on the author's Force:
 the loader's COVERS view). **0.1.7 tested on an Akai Force with MPC OS 3.9.1 (2026-12-06, ARMv7 build)**: the LOADER page's
-Q-Link 1 scrolls the list. The aarch64 build and the SDK zip are compiled and checked offline, not yet run on a device.
+Q-Link 1 scrolls the list. 0.1.8 / 0.1.9 (built the same day from 0.1.7) add the Gen2 / newer MPC OS fixes: engines copied
+to a place that can run them when the drive is `noexec`, and the firmware screens put back on top when MPC takes the overlay
+plane. Those, the aarch64 build and the SDK zip are compiled and checked offline, not yet run on a device.
 
 ## Tested on the Force (MPC OS 3.9.1)
 
@@ -30,3 +32,5 @@ Q-Link 1 scrolls the list. The aarch64 build and the SDK zip are compiled and ch
 |---|---|
 | 1 | The aarch64 build and the SDK zip on a Gen2 MPC |
 | 2 | SEL ENGINE (SCREENS' second Q-Link page) after the Q-Link page order change |
+| 3 | 0.1.8: engines from a `noexec` drive (plugin folder, `/tmp`, in-memory copy) on a Gen2 MPC / newer MPC OS |
+| 4 | 0.1.9: firmware screens stay up on MPC OS 3.11 beta (Live III); they only flashed when A / B / C / D was touched |

@@ -21,11 +21,11 @@ and running natively on the Force, not emulated. The Force's pads play the selec
 Built from [EFM Rack](https://github.com/slimtome-svg/efm-rack) (FM-1 firmware player for VCV Rack 2, GPL-3.0-or-later),
 which plays two firmwares at a time; FM1EXXL plays four.
 
-**Status: 0.1.7, for both generations of MPC:** a 32-bit ARMv7 build (the Force and the Gen1 MPCs), a 64-bit aarch64 build
-(MPC Live III, XL, One G2, Key 37 G2) and an SDK zip for MPC OS 3.10.1 and later. **Tested on an Akai Force with MPC OS 3.9.1**
-(0.1.7, and 0.1.0-0.1.6 before it, by the author: sound, the four screens, the machine pages, LOAD / SAVE, the loader's
-COVERS view, favourites and its Q-Link). The aarch64 build and the SDK
-zip are compiled and checked offline, not yet run on a device. See `docs/CHECKLIST.md`.
+**Status: 0.1.9, for both generations of MPC:** a 32-bit ARMv7 build (the Force and the Gen1 MPCs), a 64-bit aarch64 build
+(MPC Live III, XL, One G2, Key 37 G2) and an SDK zip for MPC OS 3.10.1 and later. **0.1.7 is tested on an Akai Force with MPC
+OS 3.9.1** by the author (sound, the four screens, the machine pages, LOAD / SAVE, the loader's COVERS view, favourites and
+its Q-Link; 0.1.0-0.1.6 before it). 0.1.8 and 0.1.9 add fixes for the Gen2 MPCs and newer MPC OS (engines on `noexec`
+drives, the firmware screens staying on top); they and the aarch64 / SDK builds are not yet run on a device. See `docs/CHECKLIST.md`.
 
 ## What it does
 
@@ -72,9 +72,9 @@ Full guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
 | Device | Plugin | Firmwares |
 |---|---|---|
-| Force, Gen1 MPCs (32-bit) | `FM1EXXL-0.1.7-mpc-armv7.zip` | `FM1EXXL-engines-0.2.1-mpc-armv7.zip` |
-| Gen2 MPCs: Live III, XL, One G2, Key 37 G2 (64-bit) | `FM1EXXL-0.1.7-mpc-aarch64.zip` | `FM1EXXL-engines-0.2.1-mpc-aarch64.zip` |
-| Any MPC on MPC OS 3.10.1 and later, copied by hand | `FM1EXXL-0.1.7-mpc-sdk.zip` (both builds in one folder) | the pack for your MPC's generation |
+| Force, Gen1 MPCs (32-bit) | `FM1EXXL-0.1.9-mpc-armv7.zip` | `FM1EXXL-engines-0.2.1-mpc-armv7.zip` |
+| Gen2 MPCs: Live III, XL, One G2, Key 37 G2 (64-bit) | `FM1EXXL-0.1.9-mpc-aarch64.zip` | `FM1EXXL-engines-0.2.1-mpc-aarch64.zip` |
+| Any MPC on MPC OS 3.10.1 and later, copied by hand | `FM1EXXL-0.1.9-mpc-sdk.zip` (both builds in one folder) | the pack for your MPC's generation |
 
 1. **The plugin**: the armv7 or aarch64 zip from the release. Unzip, copy the folder to the device and run its `install.sh`
    as root (the zip's `INSTALL.md` has the steps; it asks nothing about your network, use your device's own address). On MPC
@@ -95,7 +95,7 @@ Full guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
    generation (armv7 for the Force and Gen1, aarch64 for Gen2).
 
    Drives that don't allow programs to run from them (`noexec`, the default for USB, SD and SSD drives on the Gen2 MPCs and
-   newer MPC OS) are fine from 0.1.8: FM1EXXL copies the engine to a place that can run it. If an engine still won't load,
+   newer MPC OS) are fine from 0.1.8 on: FM1EXXL copies the engine to a place that can run it. If an engine still won't load,
    `fm1exxl/load.log` in the plugin's folder says why.
 
 ## Adding your own firmwares
@@ -115,7 +115,7 @@ what can't be converted (`.fwsc` FM-1 flash files, closed-source and MIDI-only f
 ## Build
 
 `./build.sh` (the ARMv7 plugin), `ARCH=aarch64 ./build.sh` (the Gen2 plugin), `./build.sh engines` (also the engine files;
-`ENGINE_ARCH=aarch64 python3 tools/make_engines.py ...` for the Gen2 ones), then `python3 tools/package.py 0.1.7` (the armv7,
+`ENGINE_ARCH=aarch64 python3 tools/make_engines.py ...` for the Gen2 ones), then `python3 tools/package.py 0.1.9` (the armv7,
 aarch64 and sdk zips, made with the catalog's packaging tools in `third_party/mpc-release-tools`).
 Placement lives in one file, `art/layout.json`; edit it with the panel editor (`panel_editor/FM1EXXL-panel-editor.html`, or
 `FM1EXXL-machine-page-editor.html` for the machine page: A is edited, B-D are copied from it), and
