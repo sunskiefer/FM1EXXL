@@ -9,6 +9,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <sys/stat.h>
+#include <sys/syscall.h>
 #include "engine_api.h"
 
 #define FW_LCD_PX (240 * 240)
@@ -33,19 +35,60 @@ struct Fw {
     int geti(int off) { int r = 0; if (off >= 0 && (uint32_t)off + 4 <= mem_size()) memcpy(&r, mem() + off, 4); return r; }
     void seti(int off, int v) { if (off >= 0 && (uint32_t)off + 4 <= mem_size()) memcpy(mem() + off, &v, 4); }
 
-    /* open the engine file. A drive mounted without exec rights refuses dlopen: then a copy in /tmp is opened. */
-    bool open(const char *file) {
+    /* open the engine file. A drive mounted without exec rights (noexec: the default for USB, SD and SSD drives on newer MPC
+     * OS and the Gen2 MPCs) refuses dlopen: then a copy is opened from a place that runs code, tried in order: the plugin's
+     * own folder (cache_dir, where its .so runs from), /tmp, an anonymous in-memory file. A file built for the other kind of
+     * MPC (32-bit armv7 / 64-bit aarch64) is named as such. Each failure is written to <cache_dir>/../load.log. */
+    bool open(const char *file, const char *cache_dir = nullptr) {
         snprintf(path, sizeof path, "%s", file);
+        {   /* the right pack for this MPC? (ELF class: 1 = 32-bit, 2 = 64-bit) */
+            unsigned char h[5] = {0};
+            int fd = ::open(file, O_RDONLY);
+            if (fd >= 0) { if (read(fd, h, 5) != 5) h[0] = 0; ::close(fd); }
+            if (h[0] == 0x7f && h[1] == 'E' && h[4] != (sizeof(void *) == 8 ? 2 : 1)) {
+                snprintf(err, sizeof err, sizeof(void *) == 8 ? "32-bit engine: take the aarch64 pack" : "64-bit engine: take the armv7 pack");
+                log_fail(cache_dir, file, err);
+                return false;
+            }
+        }
         dl = dlopen(file, RTLD_NOW | RTLD_LOCAL);
+        char why[200];
+        snprintf(why, sizeof why, "%s", dl ? "" : (dlerror() ? dlerror() : "dlopen failed"));
+        if (!dl) log_fail(cache_dir, file, why);
+        if (!dl && cache_dir && cache_dir[0]) {
+            ::mkdir(cache_dir, 0755);
+            char tmp[800];
+            snprintf(tmp, sizeof tmp, "%s/fm1exxl-%d-%p.fm1x", cache_dir, (int)getpid(), (void *)this);
+            if (copy_file(file, tmp)) {
+                dl = dlopen(tmp, RTLD_NOW | RTLD_LOCAL);
+                if (!dl) { const char *e = dlerror(); log_fail(cache_dir, tmp, e ? e : "dlopen failed"); }
+            }
+            unlink(tmp);   /* the mapping stays while it is loaded */
+        }
         if (!dl) {
             char tmp[700];
             snprintf(tmp, sizeof tmp, "/tmp/fm1exxl-%d-%p.fm1x", (int)getpid(), (void *)this);
             if (copy_file(file, tmp)) {
                 dl = dlopen(tmp, RTLD_NOW | RTLD_LOCAL);
-                unlink(tmp);   /* the mapping stays while it is loaded */
+                if (!dl) { const char *e = dlerror(); log_fail(cache_dir, tmp, e ? e : "dlopen failed"); }
+            }
+            unlink(tmp);
+        }
+#ifdef __NR_memfd_create
+        if (!dl) {   /* an anonymous file in memory: not on any mount */
+            int mfd = (int)syscall(__NR_memfd_create, "fm1x", 0u);
+            if (mfd >= 0) {
+                char p2[64];
+                snprintf(p2, sizeof p2, "/proc/self/fd/%d", mfd);
+                if (copy_file(file, p2)) {
+                    dl = dlopen(p2, RTLD_NOW | RTLD_LOCAL);
+                    if (!dl) { const char *e = dlerror(); log_fail(cache_dir, "memfd", e ? e : "dlopen failed"); }
+                }
+                ::close(mfd);
             }
         }
-        if (!dl) { snprintf(err, sizeof err, "can't open the engine file"); return false; }
+#endif
+        if (!dl) { snprintf(err, sizeof err, "can't open the engine file (see fm1exxl/load.log)"); return false; }
         fm1x_entry_fn entry = (fm1x_entry_fn)dlsym(dl, "fm1x_engine");
         api = entry ? entry() : nullptr;
         if (!api || api->abi != FM1X_ABI) { snprintf(err, sizeof err, "not an FM1EXXL engine file"); api = nullptr; return false; }
@@ -57,6 +100,16 @@ struct Fw {
         in = api->create();
         if (!in) { snprintf(err, sizeof err, "the firmware would not start"); return false; }
         return true;
+    }
+
+    static void log_fail(const char *cache_dir, const char *file, const char *why) {
+        if (!cache_dir || !cache_dir[0]) return;
+        char p[800];
+        snprintf(p, sizeof p, "%s/../load.log", cache_dir);
+        FILE *f = fopen(p, "a");
+        if (!f) return;
+        fprintf(f, "%s: %s\n", file, why);
+        fclose(f);
     }
 
     static bool copy_file(const char *a, const char *b) {

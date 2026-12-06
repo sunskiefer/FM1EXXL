@@ -65,6 +65,9 @@ Copy the `.fm1x` files into the **`FM1EXXL/engines/`** folder, the same folder t
   Key 37 G2), or
 - in the plugin's own folder (`fm1exxl/engines/`).
 
+A cover is optional: put `<engine name>.png` and a `<engine name>.txt` (lines `name=`, `version=`, `author=`, `licence=`)
+in the **`covers`** folder next to `engines` (one `FM1EXXL` folder holding both `engines` and `covers`).
+
 Open LOAD / SAVE: the new engines are in the list with the others, in name order. Load one into a machine like any other.
 If a firmware fails while running, only that machine goes quiet. The MPC and the other machines carry on.
 

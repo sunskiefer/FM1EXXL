@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.8 (2026-12-06): engines load from noexec drives (Gen2, newer MPC OS). Not yet tested on a device
+
+- **Engines that showed in the list but would not load** (Gen2 MPCs and newer MPC OS: USB, SD and SSD drives are mounted
+  `noexec`, so no program may run from them): the engine is now copied to a place that can run it, tried in order: the
+  plugin's own folder (`fm1exxl/cache`), `/tmp`, then an in-memory file. 0.1.7 tried only `/tmp`.
+- An engine from the other generation's pack (armv7 on a Gen2 MPC, aarch64 on the Force) is named as such instead of failing
+  silently; every load failure is written to `fm1exxl/load.log` with the reason.
+- Docs: the engines and their covers go in one `FM1EXXL` folder holding two folders, `engines` and `covers` (README, user
+  guide, engines pack README).
+
 ## 0.1.7 (2026-12-06): LOADER Q-Link, FAV, covers. Tested on the Akai Force (MPC OS 3.9.1)
 
 - **LOADER page Q-Links:** the Q-Link pages are listed in tab order with SCREENS' second Q-Link page (SEL ENGINE) last, so

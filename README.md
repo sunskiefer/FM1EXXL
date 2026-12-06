@@ -79,10 +79,24 @@ Full guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 1. **The plugin**: the armv7 or aarch64 zip from the release. Unzip, copy the folder to the device and run its `install.sh`
    as root (the zip's `INSTALL.md` has the steps; it asks nothing about your network, use your device's own address). On MPC
    OS 3.10.1 and later the SDK zip's folder can instead be copied as it is into a `VST2 Plugins` (Synths) folder, no script.
-2. **The firmwares** (190 engines, all in one folder): unzip the pack to the top of a USB drive, SD card or SSD that stays in
-   the device (you get `FM1EXXL/engines/...` on the drive), or to the internal drive (`/nvme` on a Live III / XL, `/storage`
-   on a One G2 / Key 37 G2). FM1EXXL finds it there. You can also copy the `engines` folder into the plugin's `fm1exxl/`
-   folder instead. The engines are programs for one CPU: take the pack for your device's generation.
+2. **The firmwares and their covers:** they go in **one folder holding two folders, `engines` and `covers`**, side by side:
+
+   ```
+   FM1EXXL/
+     engines/   <- the .fm1x files (190 firmwares)
+     covers/    <- a .png and a .txt per firmware (picture, name, version, author, licence)
+   ```
+
+   The pack unzips exactly like that: unzip it to the top of a USB drive, SD card or SSD that stays in the device, or to the
+   internal drive (`/nvme` on a Live III / XL, `/storage` on a One G2 / Key 37 G2). FM1EXXL finds `FM1EXXL/engines` there by
+   itself, and the covers in the `covers` folder next to it. Keep the two folders together: `covers` inside `engines`, or
+   pictures without their `.txt`, still load but lose the name / version / author / licence. You can also copy both folders
+   into the plugin's own `fm1exxl/` folder instead. The engines are programs for one CPU: take the pack for your device's
+   generation (armv7 for the Force and Gen1, aarch64 for Gen2).
+
+   Drives that don't allow programs to run from them (`noexec`, the default for USB, SD and SSD drives on the Gen2 MPCs and
+   newer MPC OS) are fine from 0.1.8: FM1EXXL copies the engine to a place that can run it. If an engine still won't load,
+   `fm1exxl/load.log` in the plugin's folder says why.
 
 ## Adding your own firmwares
 

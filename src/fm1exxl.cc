@@ -794,7 +794,7 @@ static void do_load(Plug *s, int m, const std::string &path0, const std::string 
     Fw *f = new Fw();
     std::string path = resolve(s, slug, path0);
     if (path.empty()) snprintf(f->err, sizeof f->err, "MISSING %s", engine_display(slug).c_str());
-    else if (f->open(path.c_str()) && f->boot(flash.empty() ? nullptr : flash.data(), (uint32_t)flash.size())) { f->err[0] = 0; remember_folder(s, path); }
+    else if (f->open(path.c_str(), (s->dir + "/cache").c_str()) && f->boot(flash.empty() ? nullptr : flash.data(), (uint32_t)flash.size())) { f->err[0] = 0; remember_folder(s, path); }
     else if (!f->err[0]) snprintf(f->err, sizeof f->err, "could not start");
     if (f->err[0]) { Fw *g = new Fw(); snprintf(g->err, sizeof g->err, "%s", f->err); delete f; f = g; }
     if (s->M[m].ticket.load() != ticket) { delete f; return; }   /* something newer was asked for meanwhile */

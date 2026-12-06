@@ -8,12 +8,15 @@ controls, the MIXER puts the four side by side, and SCREENS shows all four firmw
 
 ## First steps
 
-1. Install the plugin and put the engines pack on a USB drive, SD card or SSD (README, "Install").
+1. Install the plugin and put the engines pack on a USB drive, SD card or SSD (README, "Install"). The pack is one folder,
+   `FM1EXXL`, holding two folders side by side: `engines` (the firmwares) and `covers` (their pictures and notes). Keep them
+   together like that.
 2. Load FM1EXXL on a track. The four machines start empty: their screens show their letter and EMPTY.
 3. Tap **LOAD / SAVE**. The list opens where you last were (the first time: the drive's `FM1EXXL/engines` folder, or
    PLACES when no drive has one). All the engines are in that one folder: scroll it with the data wheel.
 4. Pick the target (**A**, **B**, **C**, **D** or **ALL**), tap a firmware once to highlight it and again (or **LOAD**) to load
-   it. The machine's screen shows LOADING, then the firmware's own screen.
+   it. The machine's screen shows LOADING, then the firmware's own screen. If it goes back to EMPTY, the engine could not
+   be opened: `fm1exxl/load.log` in the plugin's folder says why (for example an engine from the other MPC generation's pack).
 5. **BACK** closes the list. Select a machine (tap its screen) and play the Force's pads.
 
 Or load a ready-made setup: **PLACES** > **FACTORY SETUPS** (switch to **SETUPS**), open a folder, tap a setup twice.
