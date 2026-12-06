@@ -737,7 +737,8 @@
    "w": 690,
    "h": 620,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ]
   },
   {
@@ -746,13 +747,14 @@
    "kind": "text_tile",
    "x": 24,
    "y": 12,
-   "w": 670,
+   "w": 408,
    "h": 60,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_path",
-   "tsize": 30
+   "tsize": 28
   },
   {
    "id": "SCR.ld_rows",
@@ -780,7 +782,8 @@
    "w": 30,
    "h": 532,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_sel"
   },
@@ -793,7 +796,8 @@
    "w": 544,
    "h": 620,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ]
   },
   {
@@ -805,7 +809,8 @@
    "w": 98,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_t_a",
    "cap": "cap_a",
@@ -820,7 +825,8 @@
    "w": 98,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_t_b",
    "cap": "cap_b",
@@ -835,7 +841,8 @@
    "w": 98,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_t_c",
    "cap": "cap_c",
@@ -850,7 +857,8 @@
    "w": 98,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_t_d",
    "cap": "cap_d",
@@ -865,7 +873,8 @@
    "w": 98,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_t_all",
    "cap": "cap_all",
@@ -880,7 +889,8 @@
    "w": 260,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_m_fw",
    "cap": "cap_fw",
@@ -895,7 +905,8 @@
    "w": 254,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_m_set",
    "cap": "cap_setups",
@@ -910,7 +921,8 @@
    "w": 260,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_places",
    "cap": "cap_places",
@@ -925,7 +937,8 @@
    "w": 254,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_up",
    "cap": "cap_up",
@@ -940,7 +953,8 @@
    "w": 260,
    "h": 176,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_load",
    "cap": "cap_load",
@@ -955,7 +969,8 @@
    "w": 254,
    "h": 176,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_save",
    "cap": "cap_save",
@@ -970,7 +985,8 @@
    "w": 260,
    "h": 164,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_back",
    "cap": "cap_back",
@@ -985,7 +1001,8 @@
    "w": 254,
    "h": 164,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_newdir",
    "cap": "cap_newdir",
@@ -1000,7 +1017,8 @@
    "w": 690,
    "h": 620,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ]
   },
   {
@@ -1009,13 +1027,14 @@
    "kind": "text_tile",
    "x": 24,
    "y": 12,
-   "w": 670,
+   "w": 408,
    "h": 60,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ],
    "key": "ld_path",
-   "tsize": 30
+   "tsize": 28
   },
   {
    "id": "LOA.ld_rows",
@@ -1043,7 +1062,8 @@
    "w": 30,
    "h": 532,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ],
    "key": "ld_sel"
   },
@@ -1056,7 +1076,8 @@
    "w": 544,
    "h": 620,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ]
   },
   {
@@ -1068,7 +1089,8 @@
    "w": 98,
    "h": 72,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ],
    "key": "ld_t_a",
    "cap": "cap_a",
@@ -1083,7 +1105,8 @@
    "w": 98,
    "h": 72,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ],
    "key": "ld_t_b",
    "cap": "cap_b",
@@ -1098,7 +1121,8 @@
    "w": 98,
    "h": 72,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ],
    "key": "ld_t_c",
    "cap": "cap_c",
@@ -1113,7 +1137,8 @@
    "w": 98,
    "h": 72,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ],
    "key": "ld_t_d",
    "cap": "cap_d",
@@ -1128,7 +1153,8 @@
    "w": 98,
    "h": 72,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ],
    "key": "ld_t_all",
    "cap": "cap_all",
@@ -1143,7 +1169,8 @@
    "w": 260,
    "h": 72,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ],
    "key": "ld_m_fw",
    "cap": "cap_fw",
@@ -1158,7 +1185,8 @@
    "w": 254,
    "h": 72,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ],
    "key": "ld_m_set",
    "cap": "cap_setups",
@@ -1173,7 +1201,8 @@
    "w": 260,
    "h": 72,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ],
    "key": "ld_places",
    "cap": "cap_places",
@@ -1188,7 +1217,8 @@
    "w": 254,
    "h": 72,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ],
    "key": "ld_up",
    "cap": "cap_up",
@@ -1203,7 +1233,8 @@
    "w": 260,
    "h": 176,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ],
    "key": "ld_load",
    "cap": "cap_load",
@@ -1218,7 +1249,8 @@
    "w": 254,
    "h": 176,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ],
    "key": "ld_save",
    "cap": "cap_save",
@@ -1233,7 +1265,8 @@
    "w": 260,
    "h": 164,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ],
    "key": "ld_back",
    "cap": "cap_back",
@@ -1248,7 +1281,8 @@
    "w": 254,
    "h": 164,
    "views": [
-    "Main"
+    "Main",
+    "Covers"
    ],
    "key": "ld_newdir",
    "cap": "cap_newdir",
@@ -2179,7 +2213,8 @@
    "w": 690,
    "h": 620,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ]
   },
   {
@@ -2188,13 +2223,14 @@
    "kind": "text_tile",
    "x": 24,
    "y": 12,
-   "w": 670,
+   "w": 408,
    "h": 60,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_path",
-   "tsize": 30
+   "tsize": 28
   },
   {
    "id": "A.ld_rows",
@@ -2222,7 +2258,8 @@
    "w": 30,
    "h": 532,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_sel"
   },
@@ -2235,7 +2272,8 @@
    "w": 544,
    "h": 620,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ]
   },
   {
@@ -2247,7 +2285,8 @@
    "w": 98,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_t_a",
    "cap": "cap_a",
@@ -2262,7 +2301,8 @@
    "w": 98,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_t_b",
    "cap": "cap_b",
@@ -2277,7 +2317,8 @@
    "w": 98,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_t_c",
    "cap": "cap_c",
@@ -2292,7 +2333,8 @@
    "w": 98,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_t_d",
    "cap": "cap_d",
@@ -2307,7 +2349,8 @@
    "w": 98,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_t_all",
    "cap": "cap_all",
@@ -2322,7 +2365,8 @@
    "w": 260,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_m_fw",
    "cap": "cap_fw",
@@ -2337,7 +2381,8 @@
    "w": 254,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_m_set",
    "cap": "cap_setups",
@@ -2352,7 +2397,8 @@
    "w": 260,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_places",
    "cap": "cap_places",
@@ -2367,7 +2413,8 @@
    "w": 254,
    "h": 72,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_up",
    "cap": "cap_up",
@@ -2382,7 +2429,8 @@
    "w": 260,
    "h": 176,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_load",
    "cap": "cap_load",
@@ -2397,7 +2445,8 @@
    "w": 254,
    "h": 176,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_save",
    "cap": "cap_save",
@@ -2412,7 +2461,8 @@
    "w": 260,
    "h": 164,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_back",
    "cap": "cap_back",
@@ -2427,7 +2477,8 @@
    "w": 254,
    "h": 164,
    "views": [
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "key": "ld_newdir",
    "cap": "cap_newdir",
@@ -2447,6 +2498,1644 @@
    "key": "a_unload",
    "cap": "cap_unload",
    "tsize": 32
+  },
+  {
+   "id": "SCR.ld_cov",
+   "page": "SCREENS",
+   "kind": "button",
+   "x": 440,
+   "y": 12,
+   "w": 124,
+   "h": 60,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_cov",
+   "cap": "cap_ldv",
+   "tsize": 28
+  },
+  {
+   "id": "SCR.ld_favf",
+   "page": "SCREENS",
+   "kind": "button",
+   "x": 572,
+   "y": 12,
+   "w": 122,
+   "h": 60,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_favf",
+   "cap": "cap_fav",
+   "tsize": 28
+  },
+  {
+   "id": "SCR.ld_covbox",
+   "page": "SCREENS",
+   "kind": "screen",
+   "x": 30,
+   "y": 84,
+   "w": 300,
+   "h": 532,
+   "views": [
+    "Covers"
+   ]
+  },
+  {
+   "id": "SCR.ld_i_name",
+   "page": "SCREENS",
+   "kind": "readout",
+   "x": 342,
+   "y": 108,
+   "w": 318,
+   "h": 64,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_name",
+   "tsize": 44,
+   "ink": true
+  },
+  {
+   "id": "SCR.ld_i_ver",
+   "page": "SCREENS",
+   "kind": "readout",
+   "x": 342,
+   "y": 176,
+   "w": 318,
+   "h": 48,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_ver",
+   "tsize": 34
+  },
+  {
+   "id": "SCR.ld_i_auth",
+   "page": "SCREENS",
+   "kind": "readout",
+   "x": 342,
+   "y": 232,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_auth",
+   "tsize": 30,
+   "dim": true
+  },
+  {
+   "id": "SCR.ld_i_lic",
+   "page": "SCREENS",
+   "kind": "readout",
+   "x": 342,
+   "y": 280,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_lic",
+   "tsize": 30,
+   "dim": true
+  },
+  {
+   "id": "SCR.ld_star",
+   "page": "SCREENS",
+   "kind": "button",
+   "x": 352,
+   "y": 352,
+   "w": 300,
+   "h": 72,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_star",
+   "cap": "cap_favourite",
+   "tsize": 30
+  },
+  {
+   "id": "SCR.ld_i_pos",
+   "page": "SCREENS",
+   "kind": "readout",
+   "x": 342,
+   "y": 452,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_pos",
+   "tsize": 28,
+   "dim": true
+  },
+  {
+   "id": "A.ld_cov",
+   "page": "A",
+   "kind": "button",
+   "x": 440,
+   "y": 12,
+   "w": 124,
+   "h": 60,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_cov",
+   "cap": "cap_ldv",
+   "tsize": 28
+  },
+  {
+   "id": "A.ld_favf",
+   "page": "A",
+   "kind": "button",
+   "x": 572,
+   "y": 12,
+   "w": 122,
+   "h": 60,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_favf",
+   "cap": "cap_fav",
+   "tsize": 28
+  },
+  {
+   "id": "A.ld_covbox",
+   "page": "A",
+   "kind": "screen",
+   "x": 30,
+   "y": 84,
+   "w": 300,
+   "h": 532,
+   "views": [
+    "Covers"
+   ]
+  },
+  {
+   "id": "A.ld_i_name",
+   "page": "A",
+   "kind": "readout",
+   "x": 342,
+   "y": 108,
+   "w": 318,
+   "h": 64,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_name",
+   "tsize": 44,
+   "ink": true
+  },
+  {
+   "id": "A.ld_i_ver",
+   "page": "A",
+   "kind": "readout",
+   "x": 342,
+   "y": 176,
+   "w": 318,
+   "h": 48,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_ver",
+   "tsize": 34
+  },
+  {
+   "id": "A.ld_i_auth",
+   "page": "A",
+   "kind": "readout",
+   "x": 342,
+   "y": 232,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_auth",
+   "tsize": 30,
+   "dim": true
+  },
+  {
+   "id": "A.ld_i_lic",
+   "page": "A",
+   "kind": "readout",
+   "x": 342,
+   "y": 280,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_lic",
+   "tsize": 30,
+   "dim": true
+  },
+  {
+   "id": "A.ld_star",
+   "page": "A",
+   "kind": "button",
+   "x": 352,
+   "y": 352,
+   "w": 300,
+   "h": 72,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_star",
+   "cap": "cap_favourite",
+   "tsize": 30
+  },
+  {
+   "id": "A.ld_i_pos",
+   "page": "A",
+   "kind": "readout",
+   "x": 342,
+   "y": 452,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_pos",
+   "tsize": 28,
+   "dim": true
+  },
+  {
+   "id": "B.ld_tray",
+   "page": "B",
+   "kind": "tray",
+   "x": 14,
+   "y": 4,
+   "w": 690,
+   "h": 620,
+   "views": [
+    "Loader",
+    "Covers"
+   ]
+  },
+  {
+   "id": "B.ld_path",
+   "page": "B",
+   "kind": "text_tile",
+   "x": 24,
+   "y": 12,
+   "w": 408,
+   "h": 60,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_path",
+   "tsize": 28
+  },
+  {
+   "id": "B.ld_cov",
+   "page": "B",
+   "kind": "button",
+   "x": 440,
+   "y": 12,
+   "w": 124,
+   "h": 60,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_cov",
+   "cap": "cap_ldv",
+   "tsize": 28
+  },
+  {
+   "id": "B.ld_favf",
+   "page": "B",
+   "kind": "button",
+   "x": 572,
+   "y": 12,
+   "w": 122,
+   "h": 60,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_favf",
+   "cap": "cap_fav",
+   "tsize": 28
+  },
+  {
+   "id": "B.ld_rows",
+   "page": "B",
+   "kind": "list",
+   "x": 24,
+   "y": 84,
+   "w": 640,
+   "h": 532,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_row",
+   "rows": 7,
+   "th": 68,
+   "gap": 8,
+   "tsize": 34
+  },
+  {
+   "id": "B.ld_scroll",
+   "page": "B",
+   "kind": "scroll",
+   "x": 670,
+   "y": 84,
+   "w": 30,
+   "h": 532,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_sel"
+  },
+  {
+   "id": "B.ld_covbox",
+   "page": "B",
+   "kind": "screen",
+   "x": 30,
+   "y": 84,
+   "w": 300,
+   "h": 532,
+   "views": [
+    "Covers"
+   ]
+  },
+  {
+   "id": "B.ld_i_name",
+   "page": "B",
+   "kind": "readout",
+   "x": 342,
+   "y": 108,
+   "w": 318,
+   "h": 64,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_name",
+   "tsize": 44,
+   "ink": true
+  },
+  {
+   "id": "B.ld_i_ver",
+   "page": "B",
+   "kind": "readout",
+   "x": 342,
+   "y": 176,
+   "w": 318,
+   "h": 48,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_ver",
+   "tsize": 34
+  },
+  {
+   "id": "B.ld_i_auth",
+   "page": "B",
+   "kind": "readout",
+   "x": 342,
+   "y": 232,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_auth",
+   "tsize": 30,
+   "dim": true
+  },
+  {
+   "id": "B.ld_i_lic",
+   "page": "B",
+   "kind": "readout",
+   "x": 342,
+   "y": 280,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_lic",
+   "tsize": 30,
+   "dim": true
+  },
+  {
+   "id": "B.ld_star",
+   "page": "B",
+   "kind": "button",
+   "x": 352,
+   "y": 352,
+   "w": 300,
+   "h": 72,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_star",
+   "cap": "cap_favourite",
+   "tsize": 30
+  },
+  {
+   "id": "B.ld_i_pos",
+   "page": "B",
+   "kind": "readout",
+   "x": 342,
+   "y": 452,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_pos",
+   "tsize": 28,
+   "dim": true
+  },
+  {
+   "id": "B.ld_tray2",
+   "page": "B",
+   "kind": "tray",
+   "x": 722,
+   "y": 4,
+   "w": 544,
+   "h": 620,
+   "views": [
+    "Loader",
+    "Covers"
+   ]
+  },
+  {
+   "id": "B.ld_t_a",
+   "page": "B",
+   "kind": "button",
+   "x": 732,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_t_a",
+   "cap": "cap_a",
+   "tsize": 34
+  },
+  {
+   "id": "B.ld_t_b",
+   "page": "B",
+   "kind": "button",
+   "x": 838,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_t_b",
+   "cap": "cap_b",
+   "tsize": 34
+  },
+  {
+   "id": "B.ld_t_c",
+   "page": "B",
+   "kind": "button",
+   "x": 944,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_t_c",
+   "cap": "cap_c",
+   "tsize": 34
+  },
+  {
+   "id": "B.ld_t_d",
+   "page": "B",
+   "kind": "button",
+   "x": 1050,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_t_d",
+   "cap": "cap_d",
+   "tsize": 34
+  },
+  {
+   "id": "B.ld_t_all",
+   "page": "B",
+   "kind": "button",
+   "x": 1156,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_t_all",
+   "cap": "cap_all",
+   "tsize": 28
+  },
+  {
+   "id": "B.ld_fw",
+   "page": "B",
+   "kind": "button",
+   "x": 732,
+   "y": 96,
+   "w": 260,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_m_fw",
+   "cap": "cap_fw",
+   "tsize": 30
+  },
+  {
+   "id": "B.ld_set",
+   "page": "B",
+   "kind": "button",
+   "x": 1002,
+   "y": 96,
+   "w": 254,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_m_set",
+   "cap": "cap_setups",
+   "tsize": 30
+  },
+  {
+   "id": "B.ld_places",
+   "page": "B",
+   "kind": "button",
+   "x": 732,
+   "y": 180,
+   "w": 260,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_places",
+   "cap": "cap_places",
+   "tsize": 30
+  },
+  {
+   "id": "B.ld_up",
+   "page": "B",
+   "kind": "button",
+   "x": 1002,
+   "y": 180,
+   "w": 254,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_up",
+   "cap": "cap_up",
+   "tsize": 30
+  },
+  {
+   "id": "B.ld_load",
+   "page": "B",
+   "kind": "button",
+   "x": 732,
+   "y": 264,
+   "w": 260,
+   "h": 176,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_load",
+   "cap": "cap_load",
+   "tsize": 44
+  },
+  {
+   "id": "B.ld_save",
+   "page": "B",
+   "kind": "button",
+   "x": 1002,
+   "y": 264,
+   "w": 254,
+   "h": 176,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_save",
+   "cap": "cap_save",
+   "tsize": 44
+  },
+  {
+   "id": "B.ld_back",
+   "page": "B",
+   "kind": "button",
+   "x": 732,
+   "y": 452,
+   "w": 260,
+   "h": 164,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_back",
+   "cap": "cap_back",
+   "tsize": 34
+  },
+  {
+   "id": "B.ld_newdir",
+   "page": "B",
+   "kind": "button",
+   "x": 1002,
+   "y": 452,
+   "w": 254,
+   "h": 164,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_newdir",
+   "cap": "cap_newdir",
+   "tsize": 30
+  },
+  {
+   "id": "C.ld_tray",
+   "page": "C",
+   "kind": "tray",
+   "x": 14,
+   "y": 4,
+   "w": 690,
+   "h": 620,
+   "views": [
+    "Loader",
+    "Covers"
+   ]
+  },
+  {
+   "id": "C.ld_path",
+   "page": "C",
+   "kind": "text_tile",
+   "x": 24,
+   "y": 12,
+   "w": 408,
+   "h": 60,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_path",
+   "tsize": 28
+  },
+  {
+   "id": "C.ld_cov",
+   "page": "C",
+   "kind": "button",
+   "x": 440,
+   "y": 12,
+   "w": 124,
+   "h": 60,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_cov",
+   "cap": "cap_ldv",
+   "tsize": 28
+  },
+  {
+   "id": "C.ld_favf",
+   "page": "C",
+   "kind": "button",
+   "x": 572,
+   "y": 12,
+   "w": 122,
+   "h": 60,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_favf",
+   "cap": "cap_fav",
+   "tsize": 28
+  },
+  {
+   "id": "C.ld_rows",
+   "page": "C",
+   "kind": "list",
+   "x": 24,
+   "y": 84,
+   "w": 640,
+   "h": 532,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_row",
+   "rows": 7,
+   "th": 68,
+   "gap": 8,
+   "tsize": 34
+  },
+  {
+   "id": "C.ld_scroll",
+   "page": "C",
+   "kind": "scroll",
+   "x": 670,
+   "y": 84,
+   "w": 30,
+   "h": 532,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_sel"
+  },
+  {
+   "id": "C.ld_covbox",
+   "page": "C",
+   "kind": "screen",
+   "x": 30,
+   "y": 84,
+   "w": 300,
+   "h": 532,
+   "views": [
+    "Covers"
+   ]
+  },
+  {
+   "id": "C.ld_i_name",
+   "page": "C",
+   "kind": "readout",
+   "x": 342,
+   "y": 108,
+   "w": 318,
+   "h": 64,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_name",
+   "tsize": 44,
+   "ink": true
+  },
+  {
+   "id": "C.ld_i_ver",
+   "page": "C",
+   "kind": "readout",
+   "x": 342,
+   "y": 176,
+   "w": 318,
+   "h": 48,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_ver",
+   "tsize": 34
+  },
+  {
+   "id": "C.ld_i_auth",
+   "page": "C",
+   "kind": "readout",
+   "x": 342,
+   "y": 232,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_auth",
+   "tsize": 30,
+   "dim": true
+  },
+  {
+   "id": "C.ld_i_lic",
+   "page": "C",
+   "kind": "readout",
+   "x": 342,
+   "y": 280,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_lic",
+   "tsize": 30,
+   "dim": true
+  },
+  {
+   "id": "C.ld_star",
+   "page": "C",
+   "kind": "button",
+   "x": 352,
+   "y": 352,
+   "w": 300,
+   "h": 72,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_star",
+   "cap": "cap_favourite",
+   "tsize": 30
+  },
+  {
+   "id": "C.ld_i_pos",
+   "page": "C",
+   "kind": "readout",
+   "x": 342,
+   "y": 452,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_pos",
+   "tsize": 28,
+   "dim": true
+  },
+  {
+   "id": "C.ld_tray2",
+   "page": "C",
+   "kind": "tray",
+   "x": 722,
+   "y": 4,
+   "w": 544,
+   "h": 620,
+   "views": [
+    "Loader",
+    "Covers"
+   ]
+  },
+  {
+   "id": "C.ld_t_a",
+   "page": "C",
+   "kind": "button",
+   "x": 732,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_t_a",
+   "cap": "cap_a",
+   "tsize": 34
+  },
+  {
+   "id": "C.ld_t_b",
+   "page": "C",
+   "kind": "button",
+   "x": 838,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_t_b",
+   "cap": "cap_b",
+   "tsize": 34
+  },
+  {
+   "id": "C.ld_t_c",
+   "page": "C",
+   "kind": "button",
+   "x": 944,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_t_c",
+   "cap": "cap_c",
+   "tsize": 34
+  },
+  {
+   "id": "C.ld_t_d",
+   "page": "C",
+   "kind": "button",
+   "x": 1050,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_t_d",
+   "cap": "cap_d",
+   "tsize": 34
+  },
+  {
+   "id": "C.ld_t_all",
+   "page": "C",
+   "kind": "button",
+   "x": 1156,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_t_all",
+   "cap": "cap_all",
+   "tsize": 28
+  },
+  {
+   "id": "C.ld_fw",
+   "page": "C",
+   "kind": "button",
+   "x": 732,
+   "y": 96,
+   "w": 260,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_m_fw",
+   "cap": "cap_fw",
+   "tsize": 30
+  },
+  {
+   "id": "C.ld_set",
+   "page": "C",
+   "kind": "button",
+   "x": 1002,
+   "y": 96,
+   "w": 254,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_m_set",
+   "cap": "cap_setups",
+   "tsize": 30
+  },
+  {
+   "id": "C.ld_places",
+   "page": "C",
+   "kind": "button",
+   "x": 732,
+   "y": 180,
+   "w": 260,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_places",
+   "cap": "cap_places",
+   "tsize": 30
+  },
+  {
+   "id": "C.ld_up",
+   "page": "C",
+   "kind": "button",
+   "x": 1002,
+   "y": 180,
+   "w": 254,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_up",
+   "cap": "cap_up",
+   "tsize": 30
+  },
+  {
+   "id": "C.ld_load",
+   "page": "C",
+   "kind": "button",
+   "x": 732,
+   "y": 264,
+   "w": 260,
+   "h": 176,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_load",
+   "cap": "cap_load",
+   "tsize": 44
+  },
+  {
+   "id": "C.ld_save",
+   "page": "C",
+   "kind": "button",
+   "x": 1002,
+   "y": 264,
+   "w": 254,
+   "h": 176,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_save",
+   "cap": "cap_save",
+   "tsize": 44
+  },
+  {
+   "id": "C.ld_back",
+   "page": "C",
+   "kind": "button",
+   "x": 732,
+   "y": 452,
+   "w": 260,
+   "h": 164,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_back",
+   "cap": "cap_back",
+   "tsize": 34
+  },
+  {
+   "id": "C.ld_newdir",
+   "page": "C",
+   "kind": "button",
+   "x": 1002,
+   "y": 452,
+   "w": 254,
+   "h": 164,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_newdir",
+   "cap": "cap_newdir",
+   "tsize": 30
+  },
+  {
+   "id": "D.ld_tray",
+   "page": "D",
+   "kind": "tray",
+   "x": 14,
+   "y": 4,
+   "w": 690,
+   "h": 620,
+   "views": [
+    "Loader",
+    "Covers"
+   ]
+  },
+  {
+   "id": "D.ld_path",
+   "page": "D",
+   "kind": "text_tile",
+   "x": 24,
+   "y": 12,
+   "w": 408,
+   "h": 60,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_path",
+   "tsize": 28
+  },
+  {
+   "id": "D.ld_cov",
+   "page": "D",
+   "kind": "button",
+   "x": 440,
+   "y": 12,
+   "w": 124,
+   "h": 60,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_cov",
+   "cap": "cap_ldv",
+   "tsize": 28
+  },
+  {
+   "id": "D.ld_favf",
+   "page": "D",
+   "kind": "button",
+   "x": 572,
+   "y": 12,
+   "w": 122,
+   "h": 60,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_favf",
+   "cap": "cap_fav",
+   "tsize": 28
+  },
+  {
+   "id": "D.ld_rows",
+   "page": "D",
+   "kind": "list",
+   "x": 24,
+   "y": 84,
+   "w": 640,
+   "h": 532,
+   "views": [
+    "Loader"
+   ],
+   "key": "ld_row",
+   "rows": 7,
+   "th": 68,
+   "gap": 8,
+   "tsize": 34
+  },
+  {
+   "id": "D.ld_scroll",
+   "page": "D",
+   "kind": "scroll",
+   "x": 670,
+   "y": 84,
+   "w": 30,
+   "h": 532,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_sel"
+  },
+  {
+   "id": "D.ld_covbox",
+   "page": "D",
+   "kind": "screen",
+   "x": 30,
+   "y": 84,
+   "w": 300,
+   "h": 532,
+   "views": [
+    "Covers"
+   ]
+  },
+  {
+   "id": "D.ld_i_name",
+   "page": "D",
+   "kind": "readout",
+   "x": 342,
+   "y": 108,
+   "w": 318,
+   "h": 64,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_name",
+   "tsize": 44,
+   "ink": true
+  },
+  {
+   "id": "D.ld_i_ver",
+   "page": "D",
+   "kind": "readout",
+   "x": 342,
+   "y": 176,
+   "w": 318,
+   "h": 48,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_ver",
+   "tsize": 34
+  },
+  {
+   "id": "D.ld_i_auth",
+   "page": "D",
+   "kind": "readout",
+   "x": 342,
+   "y": 232,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_auth",
+   "tsize": 30,
+   "dim": true
+  },
+  {
+   "id": "D.ld_i_lic",
+   "page": "D",
+   "kind": "readout",
+   "x": 342,
+   "y": 280,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_lic",
+   "tsize": 30,
+   "dim": true
+  },
+  {
+   "id": "D.ld_star",
+   "page": "D",
+   "kind": "button",
+   "x": 352,
+   "y": 352,
+   "w": 300,
+   "h": 72,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_star",
+   "cap": "cap_favourite",
+   "tsize": 30
+  },
+  {
+   "id": "D.ld_i_pos",
+   "page": "D",
+   "kind": "readout",
+   "x": 342,
+   "y": 452,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_pos",
+   "tsize": 28,
+   "dim": true
+  },
+  {
+   "id": "D.ld_tray2",
+   "page": "D",
+   "kind": "tray",
+   "x": 722,
+   "y": 4,
+   "w": 544,
+   "h": 620,
+   "views": [
+    "Loader",
+    "Covers"
+   ]
+  },
+  {
+   "id": "D.ld_t_a",
+   "page": "D",
+   "kind": "button",
+   "x": 732,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_t_a",
+   "cap": "cap_a",
+   "tsize": 34
+  },
+  {
+   "id": "D.ld_t_b",
+   "page": "D",
+   "kind": "button",
+   "x": 838,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_t_b",
+   "cap": "cap_b",
+   "tsize": 34
+  },
+  {
+   "id": "D.ld_t_c",
+   "page": "D",
+   "kind": "button",
+   "x": 944,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_t_c",
+   "cap": "cap_c",
+   "tsize": 34
+  },
+  {
+   "id": "D.ld_t_d",
+   "page": "D",
+   "kind": "button",
+   "x": 1050,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_t_d",
+   "cap": "cap_d",
+   "tsize": 34
+  },
+  {
+   "id": "D.ld_t_all",
+   "page": "D",
+   "kind": "button",
+   "x": 1156,
+   "y": 12,
+   "w": 98,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_t_all",
+   "cap": "cap_all",
+   "tsize": 28
+  },
+  {
+   "id": "D.ld_fw",
+   "page": "D",
+   "kind": "button",
+   "x": 732,
+   "y": 96,
+   "w": 260,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_m_fw",
+   "cap": "cap_fw",
+   "tsize": 30
+  },
+  {
+   "id": "D.ld_set",
+   "page": "D",
+   "kind": "button",
+   "x": 1002,
+   "y": 96,
+   "w": 254,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_m_set",
+   "cap": "cap_setups",
+   "tsize": 30
+  },
+  {
+   "id": "D.ld_places",
+   "page": "D",
+   "kind": "button",
+   "x": 732,
+   "y": 180,
+   "w": 260,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_places",
+   "cap": "cap_places",
+   "tsize": 30
+  },
+  {
+   "id": "D.ld_up",
+   "page": "D",
+   "kind": "button",
+   "x": 1002,
+   "y": 180,
+   "w": 254,
+   "h": 72,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_up",
+   "cap": "cap_up",
+   "tsize": 30
+  },
+  {
+   "id": "D.ld_load",
+   "page": "D",
+   "kind": "button",
+   "x": 732,
+   "y": 264,
+   "w": 260,
+   "h": 176,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_load",
+   "cap": "cap_load",
+   "tsize": 44
+  },
+  {
+   "id": "D.ld_save",
+   "page": "D",
+   "kind": "button",
+   "x": 1002,
+   "y": 264,
+   "w": 254,
+   "h": 176,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_save",
+   "cap": "cap_save",
+   "tsize": 44
+  },
+  {
+   "id": "D.ld_back",
+   "page": "D",
+   "kind": "button",
+   "x": 732,
+   "y": 452,
+   "w": 260,
+   "h": 164,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_back",
+   "cap": "cap_back",
+   "tsize": 34
+  },
+  {
+   "id": "D.ld_newdir",
+   "page": "D",
+   "kind": "button",
+   "x": 1002,
+   "y": 452,
+   "w": 254,
+   "h": 164,
+   "views": [
+    "Loader",
+    "Covers"
+   ],
+   "key": "ld_newdir",
+   "cap": "cap_newdir",
+   "tsize": 30
+  },
+  {
+   "id": "LOA.ld_cov",
+   "page": "LOADER",
+   "kind": "button",
+   "x": 440,
+   "y": 12,
+   "w": 124,
+   "h": 60,
+   "views": [
+    "Main",
+    "Covers"
+   ],
+   "key": "ld_cov",
+   "cap": "cap_ldv",
+   "tsize": 28
+  },
+  {
+   "id": "LOA.ld_favf",
+   "page": "LOADER",
+   "kind": "button",
+   "x": 572,
+   "y": 12,
+   "w": 122,
+   "h": 60,
+   "views": [
+    "Main",
+    "Covers"
+   ],
+   "key": "ld_favf",
+   "cap": "cap_fav",
+   "tsize": 28
+  },
+  {
+   "id": "LOA.ld_covbox",
+   "page": "LOADER",
+   "kind": "screen",
+   "x": 30,
+   "y": 84,
+   "w": 300,
+   "h": 532,
+   "views": [
+    "Covers"
+   ]
+  },
+  {
+   "id": "LOA.ld_i_name",
+   "page": "LOADER",
+   "kind": "readout",
+   "x": 342,
+   "y": 108,
+   "w": 318,
+   "h": 64,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_name",
+   "tsize": 44,
+   "ink": true
+  },
+  {
+   "id": "LOA.ld_i_ver",
+   "page": "LOADER",
+   "kind": "readout",
+   "x": 342,
+   "y": 176,
+   "w": 318,
+   "h": 48,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_ver",
+   "tsize": 34
+  },
+  {
+   "id": "LOA.ld_i_auth",
+   "page": "LOADER",
+   "kind": "readout",
+   "x": 342,
+   "y": 232,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_auth",
+   "tsize": 30,
+   "dim": true
+  },
+  {
+   "id": "LOA.ld_i_lic",
+   "page": "LOADER",
+   "kind": "readout",
+   "x": 342,
+   "y": 280,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_lic",
+   "tsize": 30,
+   "dim": true
+  },
+  {
+   "id": "LOA.ld_star",
+   "page": "LOADER",
+   "kind": "button",
+   "x": 352,
+   "y": 352,
+   "w": 300,
+   "h": 72,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_star",
+   "cap": "cap_favourite",
+   "tsize": 30
+  },
+  {
+   "id": "LOA.ld_i_pos",
+   "page": "LOADER",
+   "kind": "readout",
+   "x": 342,
+   "y": 452,
+   "w": 318,
+   "h": 46,
+   "views": [
+    "Covers"
+   ],
+   "key": "ld_i_pos",
+   "tsize": 28,
+   "dim": true
   }
  ]
 }

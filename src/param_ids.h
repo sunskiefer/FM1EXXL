@@ -400,7 +400,19 @@ enum {
     P_E_QN6 = 396,
     P_E_QN7 = 397,
     P_E_QN8 = 398,
-    P_COUNT = 399
+    P_VL = 399,
+    P_LD_COV = 400,
+    P_LD_FAVF = 401,
+    P_LD_STAR = 402,
+    P_CAP_LDV = 403,
+    P_LD_I_NAME = 404,
+    P_LD_I_VER = 405,
+    P_LD_I_AUTH = 406,
+    P_LD_I_LIC = 407,
+    P_LD_I_POS = 408,
+    P_CAP_FAV = 409,
+    P_CAP_FAVOURITE = 410,
+    P_COUNT = 411
 };
 static const char *const PKEY[P_COUNT] = {
     "sel",
@@ -801,7 +813,19 @@ static const char *const PKEY[P_COUNT] = {
     "e_qn5",
     "e_qn6",
     "e_qn7",
-    "e_qn8"
+    "e_qn8",
+    "vl",
+    "ld_cov",
+    "ld_favf",
+    "ld_star",
+    "cap_ldv",
+    "ld_i_name",
+    "ld_i_ver",
+    "ld_i_auth",
+    "ld_i_lic",
+    "ld_i_pos",
+    "cap_fav",
+    "cap_favourite"
 };
 static const char *const PCAP[P_COUNT] = {
     0,
@@ -1202,5 +1226,17 @@ static const char *const PCAP[P_COUNT] = {
     0,
     0,
     0,
-    0
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    "FAV",
+    "FAVOURITE"
 };

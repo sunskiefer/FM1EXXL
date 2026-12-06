@@ -24,6 +24,15 @@
 #include <drm/drm_fourcc.h>
 #include <linux/input.h>
 #include "screens_ovl.h"
+#include "font5x7.h"
+/* covers: PNG or JPEG pictures, read by stb_image (Sean Barrett, public domain / MIT, third_party/stb) */
+#define STB_IMAGE_IMPLEMENTATION
+#define STBI_ONLY_PNG
+#define STBI_ONLY_JPEG
+#define STBI_NO_LINEAR
+#define STBI_NO_HDR
+#define STBI_MAX_DIMENSIONS 4096
+#include "../third_party/stb/stb_image.h"
 
 /* ---- from VADER (src/overlay.c 0.5.0), with the buffer size taken from the overlay (o->bw, o->bh) instead of constants ---- */
 /* ------------------------------------------------------------------------------------------------ the log */
@@ -376,16 +385,19 @@ static const uint8_t MARK_ZOOM[4][4][3] = {
     {{23, 91, 91}, {91, 91, 23}, {23, 23, 91}, {61, 61, 7}}};
 /* page 5: MIXER, where the overlay draws the four machines' meters */
 static const uint8_t MARK_TL3[4][3] = {{61, 23, 91}, {23, 61, 7}, {91, 23, 61}, {7, 91, 91}};
+/* page 6: a loader in COVERS view (any page), where the overlay draws the covers */
+static const uint8_t MARK_COV[4][3] = {{7, 23, 61}, {61, 91, 91}, {91, 61, 61}, {23, 7, 23}};
 
 static inline int clampi_(int v, int a, int b) { return v < a ? a : v > b ? b : v; }
 
 /* the boxes, in page pixels (1280 x 628), from <dir>/user/screens.txt (yours, kept by updates) or <dir>/screens.txt:  "screens x y w h", "gap g", "zoom x y w h".
  * Defaults: the four screens in a row as on the SCREENS page, the single screen over the PARAMETERS buttons. */
 static void load_layout(overlay_t *o) {
-    int d0[4] = {25, 150, 1239, 300}, d1[4] = {580, 148, 278, 278}, d2[4] = {184, 212, 960, 300};
+    int d0[4] = {25, 150, 1239, 300}, d1[4] = {580, 148, 278, 278}, d2[4] = {184, 212, 960, 300}, d3[4] = {30, 84, 300, 532};
     memcpy(o->box[0], d0, sizeof d0);
     for (int p = 1; p <= 4; p++) memcpy(o->box[p], d1, sizeof d1);
     memcpy(o->box[5], d2, sizeof d2);
+    memcpy(o->box[6], d3, sizeof d3);
     o->gap = 13;
     o->meter_w = 30;
     char path[800];
@@ -400,6 +412,7 @@ static void load_layout(overlay_t *o) {
             if (sscanf(line, " screens %d %d %d %d", &x, &y, &w, &h) == 4) { o->box[0][0] = x; o->box[0][1] = y; o->box[0][2] = w; o->box[0][3] = h; }
             else if (sscanf(line, " zoom %d %d %d %d", &x, &y, &w, &h) == 4) { for (int p = 1; p <= 4; p++) { o->box[p][0] = x; o->box[p][1] = y; o->box[p][2] = w; o->box[p][3] = h; } }
             else if (sscanf(line, " meters %d %d %d %d", &x, &y, &w, &h) == 4) { o->box[5][0] = x; o->box[5][1] = y; o->box[5][2] = w; o->box[5][3] = h; }
+            else if (sscanf(line, " covers %d %d %d %d", &x, &y, &w, &h) == 4) { o->box[6][0] = x; o->box[6][1] = y; o->box[6][2] = w; o->box[6][3] = h; }
             else if (sscanf(line, " meter_w %d", &g) == 1) o->meter_w = clampi_(g, 8, 200);
             else if (sscanf(line, " gap %d", &g) == 1) o->gap = clampi_(g, 0, 200);
         }
@@ -413,7 +426,7 @@ static void load_layout(overlay_t *o) {
         if (b[2] > o->bufd) o->bufd = b[2];
         if (b[3] > o->bufd) o->bufd = b[3];
         if (p >= 2 && p <= 4) continue;
-        logf_(o, "%s box: %d,%d %dx%d (page pixels)%s", p == 5 ? "meters" : p ? "single screen" : "four screens", b[0], b[1], b[2], b[3], f ? "" : " (default; screens.txt not found)");
+        logf_(o, "%s box: %d,%d %dx%d (page pixels)%s", p == 6 ? "covers" : p == 5 ? "meters" : p ? "single screen" : "four screens", b[0], b[1], b[2], b[3], f ? "" : " (default; screens.txt not found)");
     }
 }
 
@@ -449,6 +462,7 @@ static int page_here(const fbmap_t *m, int rot, int lw, int lh, int ox, int oy) 
     if (marker_rot(m, rot, lw, lh, ox, oy, MARK_TL)) return 0;
     for (int k = 0; k < 4; k++) if (marker_rot(m, rot, lw, lh, ox, oy, MARK_ZOOM[k])) return 1 + k;
     if (marker_rot(m, rot, lw, lh, ox, oy, MARK_TL3)) return 5;
+    if (marker_rot(m, rot, lw, lh, ox, oy, MARK_COV)) return 6;
     return -1;
 }
 static int find_page(const fbmap_t *m, int *rot, int *lw, int *lh, int *ox, int *oy, int *pg) {
@@ -576,8 +590,166 @@ static int render_meters(overlay_t *o, uint32_t *land, int force) {
     return 1;
 }
 
+/* ================================================================================================ COVERS (0.1.6) */
+/* the loader's COVERS view: the highlighted entry's cover big in the middle, the ones before and after it above and below,
+ * smaller, darker and tilted away (a vertical cover flow). The flow eases to the highlighted entry, so a wheel click or a
+ * drag on the bar slides it. Covers: the engine's own picture (<engine>.png / .jpg beside it, or covers/<name>.png in the
+ * engines pack); anything without one gets a card with its name. Pictures are read once and kept (the last 24). */
+#define COV_N 24
+typedef struct { char key[600]; uint32_t px[OVL_LCD * OVL_LCD]; unsigned used; } cov_t;
+static cov_t *g_cov;
+static unsigned g_cov_tick;
+
+static void card(uint32_t *px, int kind, const char *title) {   /* no picture: a dark card with its name */
+    static uint16_t img[OVL_LCD * OVL_LCD];
+    const uint16_t bg = kind == 0 || kind == 5 ? 0x2104 : kind == 1 ? 0x1082 : 0x18c3;
+    for (int i = 0; i < OVL_LCD * OVL_LCD; i++) img[i] = bg;
+    const char *top = kind == 0 ? "FOLDER" : kind == 5 ? "BACK" : kind == 1 ? "FM1" : kind == 2 ? "MACHINE" : "SETUP";
+    font_draw(img, OVL_LCD, OVL_LCD, top, 120, 46, 4, 0xb41f);
+    char up[96];
+    int n = 0;
+    for (const char *c = title; *c && n < 95; c++) up[n++] = (*c >= 'a' && *c <= 'z') ? (char)(*c - 32) : *c;
+    up[n] = 0;
+    /* the name on up to 3 lines of 12 letters, broken at spaces where it can be */
+    const char *s = up;
+    for (int line = 0; line < 3 && *s; line++) {
+        while (*s == ' ') s++;
+        int len = (int)strlen(s);
+        int cut = len <= 12 ? len : 12;
+        if (len > 12) { for (int k = 12; k > 3; k--) if (s[k] == ' ') { cut = k; break; } }
+        char b[16];
+        memcpy(b, s, (size_t)cut);
+        b[cut] = 0;
+        font_draw(img, OVL_LCD, OVL_LCD, b, 120, 120 + line * 34, 3, 0xef5c);
+        s += cut;
+    }
+    for (int i = 0; i < OVL_LCD * OVL_LCD; i++) {
+        uint16_t v = img[i];
+        uint32_t r = (v >> 11) & 31, g = (v >> 5) & 63, b = v & 31;
+        px[i] = 0xff000000u | ((r << 3 | r >> 2) << 16) | ((g << 2 | g >> 4) << 8) | (b << 3 | b >> 2);
+    }
+}
+
+static const uint32_t *cover_px(int kind, const char *path, const char *title) {
+    if (!g_cov) { g_cov = calloc(COV_N, sizeof *g_cov); if (!g_cov) return NULL; }
+    char key[600];
+    snprintf(key, sizeof key, "%d|%s|%s", kind, path, path[0] ? "" : title);
+    int lru = 0;
+    for (int i = 0; i < COV_N; i++) {
+        if (g_cov[i].key[0] && !strcmp(g_cov[i].key, key)) { g_cov[i].used = ++g_cov_tick; return g_cov[i].px; }
+        if (g_cov[i].used < g_cov[lru].used) lru = i;
+    }
+    cov_t *c = &g_cov[lru];
+    snprintf(c->key, sizeof c->key, "%s", key);
+    c->used = ++g_cov_tick;
+    int w = 0, h = 0, ch = 0;
+    unsigned char *im = path[0] ? stbi_load(path, &w, &h, &ch, 3) : NULL;
+    if (im && w > 0 && h > 0) {   /* fitted into the square (the shorter side filled), centred */
+        int s = w < h ? w : h, ox = (w - s) / 2, oy = (h - s) / 2;
+        for (int y = 0; y < OVL_LCD; y++)
+            for (int x = 0; x < OVL_LCD; x++) {
+                const unsigned char *q = im + ((size_t)(oy + y * s / OVL_LCD) * w + (ox + x * s / OVL_LCD)) * 3;
+                c->px[y * OVL_LCD + x] = 0xff000000u | (uint32_t)q[0] << 16 | (uint32_t)q[1] << 8 | q[2];
+            }
+    } else card(c->px, kind, title);
+    if (im) stbi_image_free(im);
+    return c->px;
+}
+
+/* one cover at its place in the flow: d = how far it is from the middle (0 = the highlighted one), drawn w wide and h tall,
+ * its top edge narrower (above the middle) or its bottom edge (below), darkened by its distance */
+static void draw_cover(uint32_t *out, int bw, int bh, int cx, int cy, int w, int h, int inset, float dark, int above,
+                       const uint32_t *px) {
+    if (w < 4 || h < 4) return;
+    const int y0 = cy - h / 2;
+    const uint32_t keep = (uint32_t)(256 * (1.0f - dark));
+    for (int r = 0; r < h; r++) {
+        int y = y0 + r;
+        if (y < 0 || y >= bh) continue;
+        float f = h > 1 ? (float)r / (float)(h - 1) : 0;   /* 0 top .. 1 bottom */
+        int in = (int)(inset * (above ? 1.0f - f : f));
+        int rw = w - 2 * in;
+        if (rw < 2) continue;
+        int x0 = cx - rw / 2;
+        const uint32_t *srow = px + (size_t)(r * OVL_LCD / h) * OVL_LCD;
+        uint32_t *d = out + (size_t)y * bw;
+        for (int x = 0; x < rw; x++) {
+            int xx = x0 + x;
+            if (xx < 0 || xx >= bw) continue;
+            uint32_t v = srow[x * OVL_LCD / rw];
+            uint32_t R = ((v >> 16) & 255) * keep >> 8, G = ((v >> 8) & 255) * keep >> 8, B = (v & 255) * keep >> 8;
+            d[xx] = 0xff000000u | R << 16 | G << 8 | B;
+        }
+    }
+}
+
+static void frame_rect(uint32_t *out, int bw, int bh, int x0, int y0, int w, int h, int t, uint32_t col) {
+    for (int y = y0; y < y0 + h; y++) {
+        if (y < 0 || y >= bh) continue;
+        for (int x = x0; x < x0 + w; x++) {
+            if (x < 0 || x >= bw) continue;
+            if (y < y0 + t || y >= y0 + h - t || x < x0 + t || x >= x0 + w - t) out[(size_t)y * bw + x] = col;
+        }
+    }
+}
+
+static int render_covers(overlay_t *o, uint32_t *land, int force) {
+    if (!o->src.cursor || !o->src.entry) return 0;
+    int n = 0;
+    unsigned ver = 0;
+    int cur = o->src.cursor(o->src.ctx, &n, &ver);
+    if (ver != o->cov_ver || force) {   /* a new list (or first picture): no slide, straight there */
+        if (ver != o->cov_ver) o->cov_pos = (float)cur;
+        o->cov_ver = ver;
+        force = 1;
+    }
+    float target = (float)cur, d0 = target - o->cov_pos;
+    if (fabsf(d0) > 6.0f) o->cov_pos = target - (d0 > 0 ? 6.0f : -6.0f);   /* a long jump: only the last few slide */
+    if (fabsf(target - o->cov_pos) < 0.02f) {
+        if (!force && o->cov_pos == target) return 0;
+        o->cov_pos = target;
+    } else o->cov_pos += (target - o->cov_pos) * 0.45f;
+    const int bw = o->bw, bh = o->bh;
+    for (size_t i = 0; i < (size_t)bw * bh; i++) land[i] = 0xff100f12u;
+    if (n <= 0) return 1;
+    /* sizes from the box: the middle cover as wide as the box allows (and room above and below for two each side) */
+    int S = bw - 64;
+    if (S > bh * 45 / 100) S = bh * 45 / 100;
+    if (S > OVL_LCD) S = OVL_LCD;
+    const float pos = o->cov_pos;
+    const int mid = bh / 2;
+    int lo = (int)floorf(pos) - 3, hi = (int)floorf(pos) + 4;
+    /* far ones first, the middle one last */
+    for (int pass = 3; pass >= 0; pass--) {
+        for (int i = lo; i <= hi; i++) {
+            if (i < 0 || i >= n) continue;
+            float d = (float)i - pos, a = fabsf(d);
+            int ring = a < 0.5f ? 0 : a < 1.5f ? 1 : a < 2.5f ? 2 : 3;
+            if (ring != pass) continue;
+            if (a > 2.6f) continue;
+            /* size, squash and shade by distance: 0 -> S x S, 1 -> 0.89 S x 0.39 S, 2 -> 0.64 S x 0.2 S */
+            float t1 = a < 1 ? a : 1, t2 = a < 1 ? 0 : a - 1;
+            float w = S * (1.0f - 0.11f * t1 - 0.25f * t2);
+            float h = S * (1.0f - 0.61f * t1 - 0.19f * t2);
+            float off = (S * 0.5f + S * 0.39f * 0.5f + 8) * t1 + (S * 0.39f * 0.5f + S * 0.2f * 0.5f + 4) * t2;
+            int cy = mid + (int)(d < 0 ? -off : off);
+            int inset = (int)(w * 0.13f * (t1 + t2 * 0.0f));
+            float dark = 0.45f * t1 + 0.25f * t2;
+            int kind = 1;
+            char path[600] = {0}, title[96] = {0};
+            if (!o->src.entry(o->src.ctx, i, &kind, path, sizeof path, title, sizeof title)) continue;
+            const uint32_t *px = cover_px(kind, path, title);
+            if (!px) continue;
+            draw_cover(land, bw, bh, bw / 2, cy, (int)w, (int)h, inset, dark, d < 0, px);
+            if (ring == 0 && a < 0.25f) frame_rect(land, bw, bh, bw / 2 - (int)w / 2 - 4, cy - (int)h / 2 - 4, (int)w + 8, (int)h + 8, 4, 0xffb080f5u);
+        }
+    }
+    return 1;
+}
+
 static int render_page(overlay_t *o, uint32_t *land, int force) {
     if (o->page == 5) return render_meters(o, land, force);
+    if (o->page == 6) return render_covers(o, land, force);
     int changed = force;
     const int one = o->page >= 1 && o->page <= 4;
     int sel = one ? o->page - 1 : 0;   /* a machine page shows its own machine's screen */
@@ -676,7 +848,7 @@ static void *screens_thread(void *p) {
          * page change; while nothing is shown, 10 looks a second, a whole-picture search twice a second */
         if (now - last_look >= (o->on_screen ? 33 : 100)) {
             int on = locate(o, !o->on_screen && (looks++ % 5) == 0);
-            if (on != o->on_screen) logf_(o, "%s", on ? (o->page == 5 ? "MIXER page on screen" : o->page ? "a machine page (A-D) on screen" : "SCREENS page on screen") : "our page is not on screen");
+            if (on != o->on_screen) logf_(o, "%s", on ? (o->page == 6 ? "loader COVERS on screen" : o->page == 5 ? "MIXER page on screen" : o->page ? "a machine page (A-D) on screen" : "SCREENS page on screen") : "our page is not on screen");
             o->on_screen = on;
             last_look = now;
         }
@@ -684,7 +856,7 @@ static void *screens_thread(void *p) {
         int on = o->on_screen && !o->fmt_unknown && o->have_page && !(o->page == 5 && o->format != DRM_FORMAT_ARGB8888);
         if (on) {
             unsigned geom = o->geom;
-            if (now - last_draw >= 50) {   /* up to 20 pictures a second */
+            if (now - last_draw >= (o->page == 6 ? 33 : 50)) {   /* up to 20 pictures a second (the covers slide at 30) */
                 if (geom != geom_seen) first = 1;
                 if (render_page(o, (uint32_t *)land, first || !shown)) {
                     rotate_page(o, land, rotf);

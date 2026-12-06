@@ -11,7 +11,7 @@
 #define OVL_TILES_W 1280
 #define OVL_TILES_H 628
 #define OVL_LCD 240                 /* an FM-1 screen is 240 x 240 */
-#define OVL_PAGES 6                 /* 0: SCREENS (4 screens), 1-4: machine A-D's own page, 5: MIXER meters */
+#define OVL_PAGES 7                 /* 0: SCREENS (4 screens), 1-4: machine A-D's own page, 5: MIXER meters, 6: loader COVERS */
 
 typedef struct { uint32_t handle, pitch, fb_id; uint64_t size; uint8_t *map; } ovl_buf_t;
 
@@ -23,6 +23,11 @@ typedef struct {
     int (*selected)(void *ctx);
     /* the four machines' output peaks since the last call (L, R per machine, 0..1 after level, pan, mute), for the MIXER meters */
     void (*levels)(void *ctx, float pk[8]);
+    /* the loader's COVERS view: cursor() gives the highlighted entry (and the list's length in *n, its version in *ver: it
+     * changes with every new listing); entry() describes entry i: kind (0 folder, 1 engine, 2 machine file, 3 setup,
+     * 4 factory setup, 5 back), its cover picture's path ("" for none) and a title. 0 when i is outside the list. */
+    int (*cursor)(void *ctx, int *n, unsigned *ver);
+    int (*entry)(void *ctx, int i, int *kind, char *cover, int cn, char *title, int tn);
 } ovl_source_t;
 
 typedef struct {
@@ -46,6 +51,8 @@ typedef struct {
     int gap;                        /* pixels between the 4 screens */
     int meter_w;                    /* MIXER: one meter's width; the four sit evenly across box[2] */
     float meter_v[8];               /* MIXER: what the meters show (0..1, falling back slowly) */
+    float cov_pos;                  /* COVERS: where the flow is drawn (eases to the highlighted entry) */
+    unsigned cov_ver;
     int page;                       /* which page's markers were found */
     int have_page, rot, lw, lh, pw, ph, bufd, pl_x, pl_y;
     unsigned fb_w, fb_h, geom;

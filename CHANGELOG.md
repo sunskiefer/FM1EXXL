@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.6 (2026-12-06): COVERS in the loader, favourites. Force test build (ARMv7), not yet tested
+
+- **COVERS view** in the loader (on every page it opens on): the highlighted firmware's cover big, the ones before and
+  after it above and below, smaller, darker and tilted away; the data wheel and the scroll bar slide the flow (right =
+  down). Beside it: name, version, author, licence and the position. **COVERS / LIST** at the top switches between covers
+  and the list, and is remembered.
+- **Covers** are each firmware's own start-up or title screen, captured from the firmware (engines pack 0.2.1, `covers/`).
+  Your own picture for an engine: `<engine name>.png` or `.jpg` next to its `.fm1x`. Folders, setups and engines without a
+  picture get a card with their name.
+- **Favourites:** FAVOURITE stars the highlighted firmware or file; **FAV** shows only the starred ones. Starred files
+  show `*` in the list. Both are kept between sessions (`user/favourites.txt`, `user/loader_view.txt`).
+- The folder path at the top is shorter (the last two folders) to make room for COVERS / FAV.
+
 ## 0.1.5 (2026-12-05): the loader scroll, and builds for every MPC
 
 - **Data wheel:** turned right goes down the list, turned left goes up (0.1.4 ran the other way). It also works from the top

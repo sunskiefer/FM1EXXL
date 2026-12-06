@@ -42,7 +42,10 @@ def main():
     # one zip per build (Gen1 armv7, Gen2 aarch64) and the SDK-format zip for MPC OS 3.10.1 and later (both builds in one folder),
     # made with the catalog's packaging tools (third_party/mpc-release-tools)
     zips = {}
-    for arch, so in (("armv7", "build/arm/fm1exxl.so"), ("aarch64", "build/arm64/fm1exxl.so")):
+    archs = (("armv7", "build/arm/fm1exxl.so"), ("aarch64", "build/arm64/fm1exxl.so"))
+    if "--armv7-only" in sys.argv:   # a Force test build: the Gen2 and SDK zips come with the release
+        archs = archs[:1]
+    for arch, so in archs:
         z = os.path.join(dist, "FM1EXXL-%s-mpc-%s.zip" % (ver, arch))
         if os.path.exists(z):
             os.remove(z)
@@ -59,7 +62,8 @@ def main():
     zip_sdk = os.path.join(dist, "FM1EXXL-%s-mpc-sdk.zip" % ver)
     if os.path.exists(zip_sdk):
         os.remove(zip_sdk)
-    run([sys.executable, os.path.join(REL, "sdk_zip.py"), zip_sdk, zips["armv7"], zips["aarch64"]])
+    if "aarch64" in zips:
+        run([sys.executable, os.path.join(REL, "sdk_zip.py"), zip_sdk, zips["armv7"], zips["aarch64"]])
     # the L'Cronx apostrophe rule: every installer script must parse
     for arch, zp in zips.items():
         tmp = os.path.join(ROOT, "build", "zipcheck", arch)
@@ -75,7 +79,7 @@ def main():
             print("sh -n %s (%s): OK" % (script, arch))
         run([sys.executable, os.path.join(REL, "catalog_check.py"), zp, "--catalog", "--expect-id", "fm1exxl",
              "--expect-repo", "sunskiefer/FM1EXXL"])
-    for f in list(zips.values()) + [zip_sdk]:
+    for f in list(zips.values()) + ([zip_sdk] if "aarch64" in zips else []):
         h = hashlib.sha256(open(f, "rb").read()).hexdigest()
         print("%s  %.1f MB  sha256 %s" % (os.path.basename(f), os.path.getsize(f) / 1048576, h))
     zip_core = zips["armv7"]

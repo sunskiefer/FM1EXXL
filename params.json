@@ -613,7 +613,8 @@
     "Main",
     "Zoom",
     "Keys",
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "default": 0,
    "refresh_display": true
@@ -1253,7 +1254,8 @@
     "Main",
     "Zoom",
     "Keys",
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "default": 0,
    "refresh_display": true
@@ -1893,7 +1895,8 @@
     "Main",
     "Zoom",
     "Keys",
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "default": 0,
    "refresh_display": true
@@ -2533,7 +2536,8 @@
     "Main",
     "Zoom",
     "Keys",
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "default": 0,
    "refresh_display": true
@@ -2578,7 +2582,8 @@
    "name": "v1",
    "options": [
     "Main",
-    "Loader"
+    "Loader",
+    "Covers"
    ],
    "default": 0,
    "refresh_display": true
@@ -3556,6 +3561,112 @@
    "max": 0.0,
    "default": 0.0,
    "display": "string"
+  },
+  {
+   "key": "vl",
+   "name": "Loader view",
+   "options": [
+    "Main",
+    "Covers"
+   ],
+   "default": 0,
+   "refresh_display": true
+  },
+  {
+   "key": "ld_cov",
+   "name": "Covers / List",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "ld_favf",
+   "name": "Favourites only",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "ld_star",
+   "name": "Favourite",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "momentary": true,
+   "type": "trigger",
+   "refresh_display": true
+  },
+  {
+   "key": "cap_ldv",
+   "name": "View",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "ld_i_name",
+   "name": "Name",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "ld_i_ver",
+   "name": "Version",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "ld_i_auth",
+   "name": "Author",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "ld_i_lic",
+   "name": "Licence",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "ld_i_pos",
+   "name": "Position",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string"
+  },
+  {
+   "key": "cap_fav",
+   "name": "FAV",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
+  },
+  {
+   "key": "cap_favourite",
+   "name": "FAVOURITE",
+   "min": 0.0,
+   "max": 0.0,
+   "default": 0.0,
+   "display": "string",
+   "poll": false
   }
  ]
 }

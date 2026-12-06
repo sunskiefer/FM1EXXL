@@ -39,6 +39,7 @@ MARK_TL2 = [(91, 61, 7), (7, 61, 91), (61, 91, 7), (91, 7, 61)]
 MARK_ZOOM = [MARK_TL2, [(91, 61, 23), (23, 61, 91), (61, 91, 23), (91, 23, 91)], [(91, 91, 7), (7, 91, 61), (61, 7, 91), (7, 7, 91)],
              [(23, 91, 91), (91, 91, 23), (23, 23, 91), (61, 61, 7)]]
 MARK_TL3 = [(61, 23, 91), (23, 61, 7), (91, 23, 61), (7, 91, 91)]   # MIXER: the overlay draws the four meters
+MARK_COV = [(7, 23, 61), (61, 91, 91), (91, 61, 61), (23, 7, 23)]   # a loader in COVERS view: the overlay draws the covers
 MARK_BR = [(91, 23, 7), (7, 23, 91), (61, 7, 61), (7, 61, 61)]
 
 
@@ -74,13 +75,13 @@ def params():
         for k, n in [("go_ld", "Load Save"), ("go_zoom", "Screen"), ("go_keys", "Keys")]:
             add(key=m + "_" + k, name=M + " " + n, min=0.0, max=1.0, default=0.0, momentary=True, type="trigger",
                 refresh_display=True)
-        add(key=m + "_v", name=M + " view", options=["Main", "Zoom", "Keys", "Loader"], default=0, refresh_display=True)
+        add(key=m + "_v", name=M + " view", options=["Main", "Zoom", "Keys", "Loader", "Covers"], default=0, refresh_display=True)
         # HOLD: tap it, then a button or key: that one stays pressed (a long press, or held while another is tapped)
         add(key=m + "_hold", name=M + " HOLD", options=["Off", "On"], default=0)
         add(key=m + "_holdcap", name=M + " HOLD text", min=0.0, max=0.0, default=0.0, display="string")
         add(key=m + "_name", name=M + " short name", min=0.0, max=0.0, default=0.0, display="string")
         add(key=m + "_unload", name=M + " Unload", min=0.0, max=1.0, default=0.0, momentary=True, type="trigger", refresh_display=True)
-    add(key="v1", name="v1", options=["Main", "Loader"], default=0, refresh_display=True)
+    add(key="v1", name="v1", options=["Main", "Loader", "Covers"], default=0, refresh_display=True)
     add(key="go_ld", name="Load Save", min=0.0, max=1.0, default=0.0, momentary=True, type="trigger", refresh_display=True)
     add(key="ld_m_fw", name="Firmwares", options=["Off", "On"], default=1)
     add(key="ld_m_set", name="Setups", options=["Off", "On"], default=0)
@@ -119,6 +120,16 @@ def params():
             dynamic_name=True, dynamic_display=True)
     for i in range(1, 9):
         add(key="e_qn%d" % i, name="SEL Q-Link %d name" % i, min=0.0, max=0.0, default=0.0, display="string")
+    # 0.1.6: the loader's COVERS view (the firmwares' own screens as covers, flipped with the wheel) and favourites
+    add(key="vl", name="Loader view", options=["Main", "Covers"], default=0, refresh_display=True)
+    for k, n in [("ld_cov", "Covers / List"), ("ld_favf", "Favourites only"), ("ld_star", "Favourite")]:
+        add(key=k, name=n, min=0.0, max=1.0, default=0.0, momentary=True, type="trigger", refresh_display=True)
+    for k, n in [("cap_ldv", "View"), ("ld_i_name", "Name"), ("ld_i_ver", "Version"), ("ld_i_auth", "Author"),
+                 ("ld_i_lic", "Licence"), ("ld_i_pos", "Position")]:
+        add(key=k, name=n, min=0.0, max=0.0, default=0.0, display="string")
+    for k, v in [("cap_fav", "FAV"), ("cap_favourite", "FAVOURITE")]:
+        caps[k] = v
+        add(key=k, name=v, min=0.0, max=0.0, default=0.0, display="string", poll=False)
     return P, caps
 
 
@@ -211,11 +222,23 @@ def default_layout():
     # LOADER (its own page, and LOAD / SAVE opens it over SCREENS and the machine pages)
     for page in ["SCREENS"] + [page_of(m) for m in MACHINES] + ["LOADER"]:
         p = page[:3] if page in ("SCREENS", "LOADER") else page[-1]
-        v = ("Loader",) if page != "LOADER" else ("Main",)
+        v1 = ("Loader",) if page != "LOADER" else ("Main",)
+        vc = ("Covers",)
+        v = v1 + vc
         c(p + ".ld_tray", page, "tray", 14, 4, 690, 620, v)
-        c(p + ".ld_path", page, "text_tile", 24, 12, 670, 60, v, key="ld_path", tsize=30)
-        c(p + ".ld_rows", page, "list", 24, 84, 640, 532, v, key="ld_row", rows=7, th=68, gap=8, tsize=34)
+        c(p + ".ld_path", page, "text_tile", 24, 12, 408, 60, v, key="ld_path", tsize=28)
+        c(p + ".ld_cov", page, "button", 440, 12, 124, 60, v, key="ld_cov", cap="cap_ldv", tsize=28)
+        c(p + ".ld_favf", page, "button", 572, 12, 122, 60, v, key="ld_favf", cap="cap_fav", tsize=28)
+        c(p + ".ld_rows", page, "list", 24, 84, 640, 532, v1, key="ld_row", rows=7, th=68, gap=8, tsize=34)
         c(p + ".ld_scroll", page, "scroll", 670, 84, 30, 532, v, key="ld_sel")
+        # COVERS: the overlay draws the covers in the dark box on the left (layout/screens.txt "covers"); the rest is the skin's
+        c(p + ".ld_covbox", page, "screen", 30, 84, 300, 532, vc)
+        c(p + ".ld_i_name", page, "readout", 342, 108, 318, 64, vc, key="ld_i_name", tsize=44, ink=True)
+        c(p + ".ld_i_ver", page, "readout", 342, 176, 318, 48, vc, key="ld_i_ver", tsize=34)
+        c(p + ".ld_i_auth", page, "readout", 342, 232, 318, 46, vc, key="ld_i_auth", tsize=30, dim=True)
+        c(p + ".ld_i_lic", page, "readout", 342, 280, 318, 46, vc, key="ld_i_lic", tsize=30, dim=True)
+        c(p + ".ld_star", page, "button", 352, 352, 300, 72, vc, key="ld_star", cap="cap_favourite", tsize=30)
+        c(p + ".ld_i_pos", page, "readout", 342, 452, 318, 46, vc, key="ld_i_pos", tsize=28, dim=True)
         c(p + ".ld_tray2", page, "tray", 722, 4, 544, 620, v)
         for k, t in enumerate(["a", "b", "c", "d", "all"]):
             c(p + ".ld_t_" + t, page, "button", 732 + k * 106, 12, 98, 72, v, key="ld_t_" + t, cap="cap_" + t,
@@ -232,9 +255,9 @@ def default_layout():
 
 
 PAGES = ["SCREENS"] + [page_of(m) for m in MACHINES] + ["MIXER", "LOADER"]
-VIEW_PARAM = dict({"SCREENS": "v1", "MIXER": None, "LOADER": None}, **{page_of(m): m + "_v" for m in MACHINES})
-VIEWS = dict({"SCREENS": ["Main", "Loader"], "MIXER": ["Main"], "LOADER": ["Main"]},
-             **{page_of(m): ["Main", "Keys", "Loader"] for m in MACHINES})   # the machine's screen is always on Main
+VIEW_PARAM = dict({"SCREENS": "v1", "MIXER": None, "LOADER": "vl"}, **{page_of(m): m + "_v" for m in MACHINES})
+VIEWS = dict({"SCREENS": ["Main", "Loader", "Covers"], "MIXER": ["Main"], "LOADER": ["Main", "Covers"]},
+             **{page_of(m): ["Main", "Keys", "Loader", "Covers"] for m in MACHINES})   # the machine's screen is always on Main
 # SCREENS has two Q-Link pages: levels and pans, then the selected machine's engine controls
 SCREENS_QL2 = ("SEL ENGINE", ["e_ql%d" % i for i in range(1, 9)])
 QLINK_TITLE = {"SCREENS": "SCREENS"}
@@ -359,6 +382,8 @@ def background(L, page, view, path):
         markers(im, MARK_ZOOM["ABCD".index(page)])
     if page == "MIXER":
         markers(im, MARK_TL3)
+    if view == "Covers":
+        markers(im, MARK_COV)
     im.convert("RGB").save(path)
 
 
@@ -518,8 +543,9 @@ def build_conf(L, caps, tiles):
                     out.append(conf_line("readout", cx=cx, cy=cy, w=c["w"] - 16, h=c["h"] - 10, label="", key=c["key"], box=0,
                                          tsize=c.get("tsize", 30), tweight=700, talign="center", tcolor=INK, when=when))
                 elif k == "readout":
+                    col = INK if c.get("ink") else "a8a49c" if c.get("dim") else ACC
                     out.append(conf_line("readout", cx=cx, cy=cy, w=c["w"], h=c["h"], label="", key=c["key"], box=0,
-                                         tsize=c.get("tsize", 30), tweight=700, talign="center", tcolor=ACC, when=when))
+                                         tsize=c.get("tsize", 30), tweight=700, talign="center", tcolor=col, when=when))
                 elif k == "button":
                     cap = c["cap"]
                     if cap in caps and not text_fits(caps[cap], c["w"], c.get("tsize", 30)):
@@ -581,6 +607,10 @@ def write_screens_txt(L):
     t = open(p).read()
     if fw:
         t = re.sub(r"(?m)^zoom .*$", "zoom %d %d %d %d" % (fw["x"], fw["y"], fw["w"], fw["h"]), t)
+    cb = next((c for c in L if c["id"] == "LOA.ld_covbox"), None)   # the loader's COVERS column (the same on every page)
+    if cb:
+        line = "covers %d %d %d %d" % (cb["x"], cb["y"], cb["w"], cb["h"])
+        t = re.sub(r"(?m)^covers .*$", line, t) if re.search(r"(?m)^covers ", t) else t.rstrip("\n") + "\n" + line + "\n"
     open(p, "w").write(t)
 
 

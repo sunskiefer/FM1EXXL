@@ -19,6 +19,7 @@
 #include <time.h>
 #include <unistd.h>
 #include <algorithm>
+#include <set>
 #include <atomic>
 #include <string>
 #include <vector>
@@ -100,7 +101,9 @@ struct Machine {
     int epoch = -1;
 };
 
-struct Entry { std::string name, path; int kind; };   /* kind: 0 folder, 1 engine, 2 machine file, 3 setup, 4 factory setup, 5 up */
+/* kind: 0 folder, 1 engine, 2 machine file, 3 setup, 4 factory setup, 5 up. Engines also carry what the COVERS view shows:
+ * their cover picture ("" for none) and, from the pack's covers/<engine>.txt, version, author and licence. */
+struct Entry { std::string name, path; int kind; std::string cover, title, ver, auth, lic; };
 
 struct Job {
     enum { LOAD, LOAD_SETUP_FILE, LOAD_FACTORY, LOAD_MACHINE_FILE, SAVE, LIST, MKDIR, FREE } type;
@@ -145,6 +148,11 @@ struct Plug {
     std::string ld_msg;
     double ld_msg_until = 0;
     bool ld_dirty = false;
+    /* COVERS view and favourites (0.1.6) */
+    bool ld_covers = false;                           /* the loader shows covers (else the list) */
+    bool fav_only = false;                            /* only the favourites */
+    std::set<std::string> favs;                       /* favourite files' paths (under ld_mu) */
+    unsigned ld_ver = 0;                              /* changes with every new listing (the covers jump, not slide) */
     double trig_t[P_COUNT];
     /* screens */
     overlay_t ovl;
@@ -225,9 +233,84 @@ struct Plug {
     }
     bool setups_mode() const { return pv[P_LD_M_SET] > 0.5f; }
     void views() {
-        set_opt(P_V1, ld_scr ? 1 : 0);
-        for (int m = 0; m < 4; m++) set_opt(mp(m, P_A_V), M[m].ld ? 3 : M[m].keys ? 2 : 0);   /* the screen is always on Main */
+        set_opt(P_V1, ld_scr ? (ld_covers ? 2 : 1) : 0);
+        for (int m = 0; m < 4; m++) set_opt(mp(m, P_A_V), M[m].ld ? (ld_covers ? 4 : 3) : M[m].keys ? 2 : 0);   /* the screen is always on Main */
+        set_opt(P_VL, ld_covers ? 1 : 0);
         bump();
+    }
+    /* ---- COVERS and favourites */
+    void save_loader_prefs() {
+        pthread_mutex_lock(&ld_mu);
+        std::vector<std::string> v(favs.begin(), favs.end());
+        pthread_mutex_unlock(&ld_mu);
+        FILE *f = fopen((dir + "/user/favourites.txt").c_str(), "w");
+        if (f) { for (auto &p : v) fprintf(f, "%s\n", p.c_str()); fclose(f); }
+        f = fopen((dir + "/user/loader_view.txt").c_str(), "w");
+        if (f) { fprintf(f, "%s\n%s\n", ld_covers ? "covers" : "list", fav_only ? "favourites" : "all"); fclose(f); }
+    }
+    void load_loader_prefs() {
+        FILE *f = fopen((dir + "/user/favourites.txt").c_str(), "r");
+        char b[800];
+        if (f) {
+            while (fgets(b, sizeof b, f)) { b[strcspn(b, "\r\n")] = 0; if (b[0]) favs.insert(b); }
+            fclose(f);
+        }
+        f = fopen((dir + "/user/loader_view.txt").c_str(), "r");
+        if (f) {
+            if (fgets(b, sizeof b, f)) ld_covers = !strncmp(b, "covers", 6);
+            if (fgets(b, sizeof b, f)) fav_only = !strncmp(b, "favourites", 10);
+            fclose(f);
+        }
+    }
+    bool is_fav(const std::string &p) { pthread_mutex_lock(&ld_mu); bool r = favs.count(p) > 0; pthread_mutex_unlock(&ld_mu); return r; }
+    void info_changed() {
+        const int k[] = {P_LD_I_NAME, P_LD_I_VER, P_LD_I_AUTH, P_LD_I_LIC, P_LD_I_POS, P_LD_STAR};
+        for (int p : k) changed(p);
+    }
+    void toggle_covers() { ld_covers = !ld_covers; save_loader_prefs(); views(); changed(P_CAP_LDV); }
+    void toggle_fav_only() {
+        fav_only = !fav_only;
+        pv[P_LD_FAVF] = fav_only;
+        changed(P_LD_FAVF);
+        save_loader_prefs();
+        pthread_mutex_lock(&ld_mu);
+        ld_cur = 0; ld_top = 0;
+        pthread_mutex_unlock(&ld_mu);
+        list_now();
+        bump();
+    }
+    void toggle_star() {   /* the highlighted engine or file in or out of the favourites */
+        pthread_mutex_lock(&ld_mu);
+        bool ok = ld_cur >= 0 && ld_cur < (int)ld_list.size() && ld_list[(size_t)ld_cur].kind != 0 && ld_list[(size_t)ld_cur].kind != 5;
+        std::string p = ok ? ld_list[(size_t)ld_cur].path : std::string();
+        if (ok) { if (favs.count(p)) favs.erase(p); else favs.insert(p); }
+        pthread_mutex_unlock(&ld_mu);
+        if (!ok) return;
+        save_loader_prefs();
+        for (int r = 0; r < LD_ROWS; r++) changed(P_LD_ROW_1 + r);
+        info_changed();
+        if (fav_only) list_now();   /* un-starred while only favourites show: it leaves the list */
+        bump();
+    }
+    /* what the COVERS view shows beside the cover (field 0 name, 1 version, 2 author, 3 licence, 4 position) */
+    void info_text(int f, char *buf, int n) {
+        pthread_mutex_lock(&ld_mu);
+        const int c = ld_cur, t = (int)ld_list.size();
+        Entry e = c >= 0 && c < t ? ld_list[(size_t)c] : Entry{"", "", -1};
+        pthread_mutex_unlock(&ld_mu);
+        std::string s;
+        if (f == 4) { snprintf(buf, n, "%s%d / %d", fav_only ? "FAVOURITES  " : "", t ? c + 1 : 0, t); return; }
+        if (e.kind < 0) s = f == 0 ? (fav_only ? "NO FAVOURITES" : "EMPTY FOLDER") : " ";
+        else if (e.kind == 5) s = f == 0 ? "..  BACK" : f == 1 ? "UP ONE FOLDER" : " ";
+        else if (e.kind == 0) s = f == 0 ? clip(e.name, 13) : f == 1 ? "FOLDER" : " ";
+        else if (e.kind == 1) {
+            if (f == 0) s = clip(e.title.empty() ? e.name : e.title, 13);
+            else if (f == 1) s = e.ver.empty() && e.title.empty() ? " " : e.ver;
+            else if (f == 2) s = clip(e.auth, 20);
+            else s = clip(e.lic, 20);
+            if (s.empty()) s = " ";
+        } else s = f == 0 ? clip(e.name, 13) : f == 1 ? (e.kind == 2 ? "MACHINE FILE" : e.kind == 3 ? "SETUP" : "FACTORY SETUP") : " ";
+        snprintf(buf, n, "%s", s.c_str());
     }
     /* HOLD */
     void hold_report(int m) { pv[mp(m, P_A_HOLD)] = M[m].hold_state > 0; changed(mp(m, P_A_HOLD)); bump(); }
@@ -444,6 +527,7 @@ struct Plug {
         if (report) changed(P_LD_SEL);
         if (ld_cur == was && drag_v >= 0.0f) return;   /* the finger moved within the same row: nothing to redraw */
         for (int r = 0; r < LD_ROWS; r++) changed(P_LD_ROW_1 + r);
+        info_changed();
         bump();
     }
     void open_entry(const Entry &e) {
@@ -547,27 +631,28 @@ struct Plug {
         int i = ld_top + r;
         if (i >= 0 && i < (int)ld_list.size()) {
             const Entry &e = ld_list[(size_t)i];
-            std::string t = e.kind == 5 ? "..  BACK" : e.kind == 0 ? clip(e.name, 26) + "  >" : clip(e.name, 30);
+            std::string t = e.kind == 5 ? "..  BACK" : e.kind == 0 ? clip(e.name, 26) + "  >" : (favs.count(e.path) ? "* " : "") + clip(e.name, 30);
             snprintf(buf, n, "%s", t.c_str());
         } else snprintf(buf, n, " ");
         pthread_mutex_unlock(&ld_mu);
     }
     void path_text(char *buf, int n) {
         pthread_mutex_lock(&ld_mu);
-        if (now_s() < ld_msg_until) { snprintf(buf, n, "%s", clip(ld_msg, 34).c_str()); pthread_mutex_unlock(&ld_mu); return; }
+        if (now_s() < ld_msg_until) { snprintf(buf, n, "%s", clip(ld_msg, 24).c_str()); pthread_mutex_unlock(&ld_mu); return; }
         std::string d = ld_dir, t;
         if (d == "places:") t = "PLACES";
         else if (d == "factory:") t = "FACTORY SETUPS";
         else if (d.compare(0, 8, "factory:") == 0) t = "FACTORY  >  " + d.substr(8);
-        else {   /* the last three folders */
+        else {   /* the last two folders (the box is narrower since COVERS / FAV sit beside it) */
             std::vector<std::string> parts;
             size_t s = 0;
             while (s < d.size()) { size_t e = d.find('/', s); if (e == std::string::npos) e = d.size(); if (e > s) parts.push_back(d.substr(s, e - s)); s = e + 1; }
-            size_t from = parts.size() > 3 ? parts.size() - 3 : 0;
+            size_t from = parts.size() > 2 ? parts.size() - 2 : 0;
             for (size_t k = from; k < parts.size(); k++) t += (k > from ? "  >  " : "") + upper(parts[k]);
             if (t.empty()) t = "/";
         }
-        snprintf(buf, n, "%s", clip(t, 34).c_str());
+        if (t.size() > 24) t = ".." + t.substr(t.size() - 22);   /* the end of the path counts most */
+        snprintf(buf, n, "%s", t.c_str());
         pthread_mutex_unlock(&ld_mu);
     }
 };
@@ -702,6 +787,32 @@ static int entry_order(const Entry &a, const Entry &b) {
     return strcasecmp(a.name.c_str(), b.name.c_str()) < 0;
 }
 
+/* "key=value" lines of an engine's covers/<name>.txt (name, version, author, licence) */
+static void read_meta(const std::string &p, Entry &e) {
+    FILE *f = fopen(p.c_str(), "r");
+    if (!f) return;
+    char b[400];
+    while (fgets(b, sizeof b, f)) {
+        b[strcspn(b, "\r\n")] = 0;
+        char *q = strchr(b, '=');
+        if (!q) continue;
+        *q++ = 0;
+        if (!strcmp(b, "name")) e.title = upper(q);
+        else if (!strcmp(b, "version")) e.ver = q;
+        else if (!strcmp(b, "author")) e.auth = q;
+        else if (!strcmp(b, "licence")) e.lic = q;
+    }
+    fclose(f);
+}
+/* an engine's cover: <engine>.png or .jpg beside it (yours), else covers/<engine>.png in the pack (one folder up) */
+static void find_cover(const std::string &d, const std::string &stem, Entry &e) {
+    const std::string up = d.substr(0, d.rfind('/')) + "/covers/";
+    for (const char *x : {".png", ".jpg"}) if (is_file(d + "/" + stem + x)) { e.cover = d + "/" + stem + x; break; }
+    if (e.cover.empty() && is_file(up + stem + ".png")) e.cover = up + stem + ".png";
+    if (is_file(d + "/" + stem + ".txt")) read_meta(d + "/" + stem + ".txt", e);
+    else if (is_file(up + stem + ".txt")) read_meta(up + stem + ".txt", e);
+}
+
 static void do_list(Plug *s, const std::string &d, bool setups) {
     std::vector<Entry> v;
     if (d == "places:") {
@@ -731,7 +842,11 @@ static void do_list(Plug *s, const std::string &d, bool setups) {
                 std::string n = e->d_name, p = d + "/" + n;
                 bool dir = e->d_type == DT_DIR || (e->d_type == DT_UNKNOWN && is_dir(p));
                 if (dir) { v.push_back({upper(n), p, 0}); continue; }
-                if (!setups && ends_with(n, ".fm1x")) v.push_back({engine_display(n.substr(0, n.size() - 5)), p, 1});
+                if (!setups && ends_with(n, ".fm1x")) {
+                    Entry en{engine_display(n.substr(0, n.size() - 5)), p, 1};
+                    find_cover(d, n.substr(0, n.size() - 5), en);
+                    v.push_back(en);
+                }
                 else if (!setups && ends_with(n, ".fm1m")) v.push_back({upper(n.substr(0, n.size() - 5)), p, 2});
                 else if (setups && ends_with(n, ".fm1s")) v.push_back({upper(n.substr(0, n.size() - 5)), p, 3});
             }
@@ -740,7 +855,13 @@ static void do_list(Plug *s, const std::string &d, bool setups) {
     }
     std::stable_sort(v.begin(), v.end(), entry_order);
     pthread_mutex_lock(&s->ld_mu);
+    if (s->fav_only) {   /* only the favourites (and the way back up) */
+        std::vector<Entry> f;
+        for (auto &e : v) if (e.kind == 5 || s->favs.count(e.path)) f.push_back(e);
+        v.swap(f);
+    }
     if (s->ld_dir == d) {
+        s->ld_ver++;
         s->ld_list.swap(v);
         if (s->ld_cur >= (int)s->ld_list.size()) s->ld_cur = 0;
         s->ld_dirty = true;
@@ -857,6 +978,28 @@ static unsigned ovl_fetch(void *ctx, int m, uint16_t *dst) {
     return q;
 }
 static int ovl_selected(void *ctx) { return ((Plug *)ctx)->sel; }
+static int ovl_cursor(void *ctx, int *n, unsigned *ver) {
+    Plug *s = (Plug *)ctx;
+    pthread_mutex_lock(&s->ld_mu);
+    int c = s->ld_cur;
+    *n = (int)s->ld_list.size();
+    *ver = s->ld_ver;
+    pthread_mutex_unlock(&s->ld_mu);
+    return c;
+}
+static int ovl_entry(void *ctx, int i, int *kind, char *cover, int cn, char *title, int tn) {
+    Plug *s = (Plug *)ctx;
+    pthread_mutex_lock(&s->ld_mu);
+    int ok = i >= 0 && i < (int)s->ld_list.size();
+    if (ok) {
+        const Entry &e = s->ld_list[(size_t)i];
+        *kind = e.kind;
+        snprintf(cover, cn, "%s", e.cover.c_str());
+        snprintf(title, tn, "%s", e.kind == 5 ? "UP" : (e.title.empty() ? e.name : e.title).c_str());
+    }
+    pthread_mutex_unlock(&s->ld_mu);
+    return ok;
+}
 static void ovl_levels(void *ctx, float pk[8]) {   /* a harmless race with render: a meter may miss one block's peak */
     Plug *s = (Plug *)ctx;
     for (int i = 0; i < 8; i++) { pk[i] = s->peak[i]; s->peak[i] = 0; }
@@ -906,9 +1049,11 @@ static void *create(const char *data_dir) {
             if (!d.empty() && (d.compare(0, 7, "places:") == 0 || d.compare(0, 8, "factory:") == 0 || is_dir(d))) { start = d; root = b; }
         }
     }
+    s->load_loader_prefs();
+    s->pv[P_LD_FAVF] = s->fav_only;
     s->go(start, root);
     for (int m = 0; m < 4; m++) s->placeholder(m);
-    ovl_source_t src = {s, ovl_fetch, ovl_selected, ovl_levels};
+    ovl_source_t src = {s, ovl_fetch, ovl_selected, ovl_levels, ovl_cursor, ovl_entry};
     screens_start(&s->ovl, s->dir.c_str(), src);
     return s;
 }
@@ -1091,6 +1236,10 @@ static void set_param(void *inst, const char *key, const char *val) {
     if (p == P_LD_SAVE) { if (tap(s, p, v)) s->save(); return; }
     if (p == P_LD_NEWDIR) { if (tap(s, p, v)) s->new_folder(); return; }
     if (p == P_LD_BACK) { if (tap(s, p, v)) s->close_loader(); return; }
+    if (p == P_LD_COV) { if (tap(s, p, v)) s->toggle_covers(); return; }
+    if (p == P_LD_FAVF) { if (tap(s, p, v)) s->toggle_fav_only(); return; }
+    if (p == P_LD_STAR) { if (tap(s, p, v)) s->toggle_star(); return; }
+    if (p == P_VL) { s->views(); return; }   /* the plugin decides the views */
     if (p >= P_LD_ROW_1 && p <= P_LD_ROW_7) { if (tap(s, p, v)) s->row_tap(p - P_LD_ROW_1); return; }
     if (p == P_LD_SEL) {
         /* the list's row: the data wheel and the Q-Link step it one row a click (an int list), the scroll bar jumps */
@@ -1211,6 +1360,17 @@ static int get_param(void *inst, const char *key, char *buf, int n) {
         return snprintf(buf, n, "%g", s->pv[p]);
     }
     if (p == P_LD_PATH) { s->path_text(buf, n); return (int)strlen(buf); }
+    if (p == P_CAP_LDV) return snprintf(buf, n, "%s", s->ld_covers ? "LIST" : "COVERS");   /* what the button switches to */
+    if (p >= P_LD_I_NAME && p <= P_LD_I_POS) { s->info_text(p - P_LD_I_NAME, buf, n); return (int)strlen(buf); }
+    if (p == P_LD_STAR) {   /* lit when the highlighted file is a favourite */
+        pthread_mutex_lock(&s->ld_mu);
+        bool ok = s->ld_cur >= 0 && s->ld_cur < (int)s->ld_list.size();
+        std::string path = ok ? s->ld_list[(size_t)s->ld_cur].path : std::string();
+        pthread_mutex_unlock(&s->ld_mu);
+        if (suffix) return 0;
+        return snprintf(buf, n, "%d", ok && s->is_fav(path) ? 1 : 0);
+    }
+    if (p == P_LD_FAVF || p == P_LD_COV) { if (suffix) return 0; return snprintf(buf, n, "%d", p == P_LD_FAVF ? (int)s->fav_only : 0); }
     if (p >= P_LD_ROW_1 && p <= P_LD_ROW_7) { s->row_text(p - P_LD_ROW_1, buf, n); return (int)strlen(buf); }
     if (p == P_LD_SEL) {
         if (suffix == 1) {

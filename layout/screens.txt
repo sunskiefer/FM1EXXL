@@ -9,3 +9,4 @@ gap 13
 zoom 24 120 518 488
 meters 184 212 960 300
 meter_w 30
+covers 30 84 300 532
