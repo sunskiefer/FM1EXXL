@@ -62,8 +62,8 @@ Q-Links: the four levels (1-4) and the four pans (5-8).
   row a click (turned right: down the list; left: up). The **bar** at the right follows your finger over the whole list
   (top = first entry, bottom = last). The loader's buttons never take the wheel away from the list.
 - **COVERS / LIST** (top, next to the folder): COVERS shows the firmwares as covers (their own start-up screens), the
-  highlighted one big with name, version, author and licence beside it; the wheel and the bar slide through them like the
-  list. LIST goes back to the list. **FAVOURITE** stars the highlighted file; **FAV** shows only the starred ones (a `*`
+  highlighted one big with version, author and licence beside it and its name just above FAVOURITE; the wheel and the bar
+  slide through them like the list. LIST goes back to the list, on the same entry. **FAVOURITE** stars the highlighted file; **FAV** shows only the starred ones (a `*`
   marks them in the list). Your own cover for an engine: a `.png` or `.jpg` with the engine's name next to its `.fm1x`.
 - **A B C D ALL**: where a firmware or machine file goes.
 - **FIRMWARES**: the list shows engines (`.fm1x`) and machine files (`.fm1m`). **SETUPS**: setups (`.fm1s`).

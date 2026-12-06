@@ -40,6 +40,8 @@ MARK_ZOOM = [MARK_TL2, [(91, 61, 23), (23, 61, 91), (61, 91, 23), (91, 23, 91)],
              [(23, 91, 91), (91, 91, 23), (23, 23, 91), (61, 61, 7)]]
 MARK_TL3 = [(61, 23, 91), (23, 61, 7), (91, 23, 61), (7, 91, 91)]   # MIXER: the overlay draws the four meters
 MARK_COV = [(7, 23, 61), (61, 91, 91), (91, 61, 61), (23, 7, 23)]   # a loader in COVERS view: the overlay draws the covers
+MARK_LDL = [(61, 7, 23), (23, 91, 61), (7, 61, 23), (91, 91, 61)]   # a loader in LIST view: nothing drawn, the overlay gives the wheel to the list
+MARK_TAB = [(23, 61, 91), (91, 23, 23), (61, 91, 61), (7, 7, 61)]   # top right, LOADER tab only: Q-Link 1 scrolls the list there
 MARK_BR = [(91, 23, 7), (7, 23, 91), (61, 7, 61), (7, 61, 61)]
 
 
@@ -54,8 +56,9 @@ def params():
     # stay on that machine
     for mi, m in enumerate(MACHINES):
         M = m.upper()
-        add(key=m + "_lvl", name=M + " LEVEL", min=0.0, max=1.0, default=0.8, dynamic_display=True)
-        add(key=m + "_pan", name=M + " PAN", min=0.0, max=1.0, default=0.5, dynamic_display=True)
+        add(key=m + "_lvl", name=M + " LEVEL", min=0.0, max=1.0, default=0.8, dynamic_display=True,
+            dynamic_name=True)   # says LIST while the LOADER tab is on screen (there every Q-Link scrolls the list)
+        add(key=m + "_pan", name=M + " PAN", min=0.0, max=1.0, default=0.5, dynamic_display=True, dynamic_name=True)
         add(key=m + "_mute", name=M + " MUTE", options=["Off", "On"], default=0)
         add(key=m + "_solo", name=M + " SOLO", options=["Off", "On"], default=0)
         add(key=m + "_sel", name=M + " SELECT", options=["Off", "On"], default=1 if mi == 0 else 0)
@@ -124,7 +127,7 @@ def params():
     add(key="vl", name="Loader view", options=["Main", "Covers"], default=0, refresh_display=True)
     for k, n in [("ld_cov", "Covers / List"), ("ld_favf", "Favourites only"), ("ld_star", "Favourite")]:
         add(key=k, name=n, min=0.0, max=1.0, default=0.0, momentary=True, type="trigger", refresh_display=True)
-    for k, n in [("cap_ldv", "View"), ("ld_i_name", "Name"), ("ld_i_ver", "Version"), ("ld_i_auth", "Author"),
+    for k, n in [("cap_ldv", "View"), ("ld_i_title", "Name"), ("ld_i_ver", "Version"), ("ld_i_auth", "Author"),
                  ("ld_i_lic", "Licence"), ("ld_i_pos", "Position")]:
         add(key=k, name=n, min=0.0, max=0.0, default=0.0, display="string")
     for k, v in [("cap_fav", "FAV"), ("cap_favourite", "FAVOURITE")]:
@@ -233,10 +236,10 @@ def default_layout():
         c(p + ".ld_scroll", page, "scroll", 670, 84, 30, 532, v, key="ld_sel")
         # COVERS: the overlay draws the covers in the dark box on the left (layout/screens.txt "covers"); the rest is the skin's
         c(p + ".ld_covbox", page, "screen", 30, 84, 300, 532, vc)
-        c(p + ".ld_i_name", page, "readout", 342, 108, 318, 64, vc, key="ld_i_name", tsize=44, ink=True)
-        c(p + ".ld_i_ver", page, "readout", 342, 176, 318, 48, vc, key="ld_i_ver", tsize=34)
-        c(p + ".ld_i_auth", page, "readout", 342, 232, 318, 46, vc, key="ld_i_auth", tsize=30, dim=True)
-        c(p + ".ld_i_lic", page, "readout", 342, 280, 318, 46, vc, key="ld_i_lic", tsize=30, dim=True)
+        c(p + ".ld_i_title", page, "readout", 342, 280, 318, 64, vc, key="ld_i_title", tsize=44, ink=True)
+        c(p + ".ld_i_ver", page, "readout", 342, 108, 318, 48, vc, key="ld_i_ver", tsize=34)
+        c(p + ".ld_i_auth", page, "readout", 342, 164, 318, 46, vc, key="ld_i_auth", tsize=30, dim=True)
+        c(p + ".ld_i_lic", page, "readout", 342, 216, 318, 46, vc, key="ld_i_lic", tsize=30, dim=True)
         c(p + ".ld_star", page, "button", 352, 352, 300, 72, vc, key="ld_star", cap="cap_favourite", tsize=30)
         c(p + ".ld_i_pos", page, "readout", 342, 452, 318, 46, vc, key="ld_i_pos", tsize=28, dim=True)
         c(p + ".ld_tray2", page, "tray", 722, 4, 544, 620, v)
@@ -384,6 +387,12 @@ def background(L, page, view, path):
         markers(im, MARK_TL3)
     if view == "Covers":
         markers(im, MARK_COV)
+    elif view == "Loader" or (page == "LOADER" and view == "Main"):
+        markers(im, MARK_LDL)
+    if page == "LOADER":   # top right: the LOADER tab itself (MPC gives it the first page's Q-Links)
+        px = im.load()
+        for k in range(4):
+            px[W - 2 + (k & 1), k >> 1] = MARK_TAB[k] + (255,)
     im.convert("RGB").save(path)
 
 
@@ -611,6 +620,10 @@ def write_screens_txt(L):
     if cb:
         line = "covers %d %d %d %d" % (cb["x"], cb["y"], cb["w"], cb["h"])
         t = re.sub(r"(?m)^covers .*$", line, t) if re.search(r"(?m)^covers ", t) else t.rstrip("\n") + "\n" + line + "\n"
+    sb = next((c for c in L if c["id"] == "LOA.ld_scroll"), None)   # the list's scroll bar: the overlay taps it so the wheel scrolls
+    if sb:
+        line = "scroll %d %d %d %d" % (sb["x"], sb["y"], sb["w"], sb["h"])
+        t = re.sub(r"(?m)^scroll .*$", line, t) if re.search(r"(?m)^scroll ", t) else t.rstrip("\n") + "\n" + line + "\n"
     open(p, "w").write(t)
 
 

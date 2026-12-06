@@ -2,7 +2,7 @@
  * akai mpc community plugins, by L'Cronx", https://github.com/sunskiefer/Pseudo-X-Y-pad, MIT with credit; it in turn reuses
  * VADER 0.5.0's src/overlay.c): the log, MPC's DRM handle, a spare overlay plane and its buffers, reading the display's
  * picture to find the skin's marker pixels, and the rotation-aware page search. New here: two marker sets (two pages),
- * drawing the four FM-1 screens (RGB565 240 x 240) scaled into the boxes of screens.txt. No touch is read.
+ * drawing the four FM-1 screens (RGB565 240 x 240) scaled into the boxes of screens.txt. No touch is read or written.
  * Log: "<plugin folder>/fm1exxl/screens.log". "<plugin folder>/fm1exxl/screens.off" switches the overlay off. */
 #define _GNU_SOURCE
 #include <dirent.h>
@@ -17,6 +17,7 @@
 #include <string.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
+#include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
 #include <drm/drm.h>
@@ -387,6 +388,8 @@ static const uint8_t MARK_ZOOM[4][4][3] = {
 static const uint8_t MARK_TL3[4][3] = {{61, 23, 91}, {23, 61, 7}, {91, 23, 61}, {7, 91, 91}};
 /* page 6: a loader in COVERS view (any page), where the overlay draws the covers */
 static const uint8_t MARK_COV[4][3] = {{7, 23, 61}, {61, 91, 91}, {91, 61, 61}, {23, 7, 23}};
+static const uint8_t MARK_TAB[4][3] = {{23, 61, 91}, {91, 23, 23}, {61, 91, 61}, {7, 7, 61}};
+static const uint8_t MARK_LDL[4][3] = {{61, 7, 23}, {23, 91, 61}, {7, 61, 23}, {91, 91, 61}};
 
 static inline int clampi_(int v, int a, int b) { return v < a ? a : v > b ? b : v; }
 
@@ -398,6 +401,8 @@ static void load_layout(overlay_t *o) {
     for (int p = 1; p <= 4; p++) memcpy(o->box[p], d1, sizeof d1);
     memcpy(o->box[5], d2, sizeof d2);
     memcpy(o->box[6], d3, sizeof d3);
+    memcpy(o->box[7], d3, sizeof d3);   /* LIST: no plane is shown; the box only keeps the page code the same */
+    o->scroll[0] = 670; o->scroll[1] = 84; o->scroll[2] = 30; o->scroll[3] = 532;
     o->gap = 13;
     o->meter_w = 30;
     char path[800];
@@ -413,6 +418,7 @@ static void load_layout(overlay_t *o) {
             else if (sscanf(line, " zoom %d %d %d %d", &x, &y, &w, &h) == 4) { for (int p = 1; p <= 4; p++) { o->box[p][0] = x; o->box[p][1] = y; o->box[p][2] = w; o->box[p][3] = h; } }
             else if (sscanf(line, " meters %d %d %d %d", &x, &y, &w, &h) == 4) { o->box[5][0] = x; o->box[5][1] = y; o->box[5][2] = w; o->box[5][3] = h; }
             else if (sscanf(line, " covers %d %d %d %d", &x, &y, &w, &h) == 4) { o->box[6][0] = x; o->box[6][1] = y; o->box[6][2] = w; o->box[6][3] = h; }
+            else if (sscanf(line, " scroll %d %d %d %d", &x, &y, &w, &h) == 4) { o->scroll[0] = x; o->scroll[1] = y; o->scroll[2] = w; o->scroll[3] = h; }
             else if (sscanf(line, " meter_w %d", &g) == 1) o->meter_w = clampi_(g, 8, 200);
             else if (sscanf(line, " gap %d", &g) == 1) o->gap = clampi_(g, 0, 200);
         }
@@ -425,7 +431,7 @@ static void load_layout(overlay_t *o) {
         b[0] = clampi_(b[0], 0, OVL_TILES_W - b[2]); b[1] = clampi_(b[1], 0, OVL_TILES_H - b[3]);
         if (b[2] > o->bufd) o->bufd = b[2];
         if (b[3] > o->bufd) o->bufd = b[3];
-        if (p >= 2 && p <= 4) continue;
+        if ((p >= 2 && p <= 4) || p == 7) continue;
         logf_(o, "%s box: %d,%d %dx%d (page pixels)%s", p == 6 ? "covers" : p == 5 ? "meters" : p ? "single screen" : "four screens", b[0], b[1], b[2], b[3], f ? "" : " (default; screens.txt not found)");
     }
 }
@@ -463,6 +469,7 @@ static int page_here(const fbmap_t *m, int rot, int lw, int lh, int ox, int oy) 
     for (int k = 0; k < 4; k++) if (marker_rot(m, rot, lw, lh, ox, oy, MARK_ZOOM[k])) return 1 + k;
     if (marker_rot(m, rot, lw, lh, ox, oy, MARK_TL3)) return 5;
     if (marker_rot(m, rot, lw, lh, ox, oy, MARK_COV)) return 6;
+    if (marker_rot(m, rot, lw, lh, ox, oy, MARK_LDL)) return 7;
     return -1;
 }
 static int find_page(const fbmap_t *m, int *rot, int *lw, int *lh, int *ox, int *oy, int *pg) {
@@ -523,6 +530,7 @@ static int locate(overlay_t *o, int full) {
             } else o->have_page = 0;
         }
     }
+    o->ld_tab = on && o->page >= 6 && marker_rot(&m, o->rot, o->lw, o->lh, o->box_x + PAGE_W - 2, o->box_y, MARK_TAB);
     scanout_close(&m);
     return on;
 }
@@ -633,7 +641,11 @@ static void card(uint32_t *px, int kind, const char *title) {   /* no picture: a
 static const uint32_t *cover_px(int kind, const char *path, const char *title) {
     if (!g_cov) { g_cov = calloc(COV_N, sizeof *g_cov); if (!g_cov) return NULL; }
     char key[600];
-    snprintf(key, sizeof key, "%d|%s|%s", kind, path, path[0] ? "" : title);
+    /* the file's time and size are part of the key: a cover replaced on the drive is read again, with no MPC restart */
+    struct stat st;
+    long long mt = 0, sz = 0;
+    if (path[0] && stat(path, &st) == 0) { mt = (long long)st.st_mtime; sz = (long long)st.st_size; }
+    snprintf(key, sizeof key, "%d|%s|%s|%lld|%lld", kind, path, path[0] ? "" : title, mt, sz);
     int lru = 0;
     for (int i = 0; i < COV_N; i++) {
         if (g_cov[i].key[0] && !strcmp(g_cov[i].key, key)) { g_cov[i].used = ++g_cov_tick; return g_cov[i].px; }
@@ -840,6 +852,7 @@ static void *screens_thread(void *p) {
     int shown = 0, first = 1, fails = 0, looks = 0;
     unsigned geom_seen = ~0u;
     double last_look = 0, last_draw = 0, last_stat = now_ms();
+    int tab_seen = 0;
     long frames = 0;
     while (!o->stop) {
         usleep(10000);
@@ -848,12 +861,18 @@ static void *screens_thread(void *p) {
          * page change; while nothing is shown, 10 looks a second, a whole-picture search twice a second */
         if (now - last_look >= (o->on_screen ? 33 : 100)) {
             int on = locate(o, !o->on_screen && (looks++ % 5) == 0);
-            if (on != o->on_screen) logf_(o, "%s", on ? (o->page == 6 ? "loader COVERS on screen" : o->page == 5 ? "MIXER page on screen" : o->page ? "a machine page (A-D) on screen" : "SCREENS page on screen") : "our page is not on screen");
+            if (on != o->on_screen) logf_(o, "%s", on ? (o->page == 7 ? "loader LIST on screen" : o->page == 6 ? "loader COVERS on screen" : o->page == 5 ? "MIXER page on screen" : o->page ? "a machine page (A-D) on screen" : "SCREENS page on screen") : "our page is not on screen");
             o->on_screen = on;
             last_look = now;
+            if (o->ld_tab != tab_seen) {
+                tab_seen = o->ld_tab;
+                logf_(o, "LOADER tab %s: Q-Link 1 %s", tab_seen ? "on screen" : "gone", tab_seen ? "scrolls the list" : "is A LEVEL again");
+                if (o->src.loader_tab) o->src.loader_tab(o->src.ctx, tab_seen);
+            }
         }
+
         /* the meters need a plane that blends (ARGB): over an opaque one the faders under the box would be covered */
-        int on = o->on_screen && !o->fmt_unknown && o->have_page && !(o->page == 5 && o->format != DRM_FORMAT_ARGB8888);
+        int on = o->on_screen && !o->fmt_unknown && o->have_page && o->page != 7 && !(o->page == 5 && o->format != DRM_FORMAT_ARGB8888);
         if (on) {
             unsigned geom = o->geom;
             if (now - last_draw >= (o->page == 6 ? 33 : 50)) {   /* up to 20 pictures a second (the covers slide at 30) */
@@ -894,6 +913,7 @@ static void *screens_thread(void *p) {
         if (now - last_stat >= 60000) { logf_(o, "%ld pictures, %s", frames, shown ? "shown" : "hidden"); last_stat = now; }
     }
     set_plane(o, 0, 0, 0);
+    if (tab_seen && o->src.loader_tab) o->src.loader_tab(o->src.ctx, 0);
     for (int i = 0; i < 2; i++) destroy_buffer(o, &o->buf[i]);
     __atomic_store_n(&o->live, 0, __ATOMIC_RELEASE);
     logf_(o, "stopped");

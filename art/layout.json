@@ -2544,17 +2544,17 @@
    ]
   },
   {
-   "id": "SCR.ld_i_name",
+   "id": "SCR.ld_i_title",
    "page": "SCREENS",
    "kind": "readout",
    "x": 342,
-   "y": 108,
+   "y": 280,
    "w": 318,
    "h": 64,
    "views": [
     "Covers"
    ],
-   "key": "ld_i_name",
+   "key": "ld_i_title",
    "tsize": 44,
    "ink": true
   },
@@ -2563,7 +2563,7 @@
    "page": "SCREENS",
    "kind": "readout",
    "x": 342,
-   "y": 176,
+   "y": 108,
    "w": 318,
    "h": 48,
    "views": [
@@ -2577,7 +2577,7 @@
    "page": "SCREENS",
    "kind": "readout",
    "x": 342,
-   "y": 232,
+   "y": 164,
    "w": 318,
    "h": 46,
    "views": [
@@ -2592,7 +2592,7 @@
    "page": "SCREENS",
    "kind": "readout",
    "x": 342,
-   "y": 280,
+   "y": 216,
    "w": 318,
    "h": 46,
    "views": [
@@ -2677,17 +2677,17 @@
    ]
   },
   {
-   "id": "A.ld_i_name",
+   "id": "A.ld_i_title",
    "page": "A",
    "kind": "readout",
    "x": 342,
-   "y": 108,
+   "y": 280,
    "w": 318,
    "h": 64,
    "views": [
     "Covers"
    ],
-   "key": "ld_i_name",
+   "key": "ld_i_title",
    "tsize": 44,
    "ink": true
   },
@@ -2696,7 +2696,7 @@
    "page": "A",
    "kind": "readout",
    "x": 342,
-   "y": 176,
+   "y": 108,
    "w": 318,
    "h": 48,
    "views": [
@@ -2710,7 +2710,7 @@
    "page": "A",
    "kind": "readout",
    "x": 342,
-   "y": 232,
+   "y": 164,
    "w": 318,
    "h": 46,
    "views": [
@@ -2725,7 +2725,7 @@
    "page": "A",
    "kind": "readout",
    "x": 342,
-   "y": 280,
+   "y": 216,
    "w": 318,
    "h": 46,
    "views": [
@@ -2869,17 +2869,17 @@
    ]
   },
   {
-   "id": "B.ld_i_name",
+   "id": "B.ld_i_title",
    "page": "B",
    "kind": "readout",
    "x": 342,
-   "y": 108,
+   "y": 280,
    "w": 318,
    "h": 64,
    "views": [
     "Covers"
    ],
-   "key": "ld_i_name",
+   "key": "ld_i_title",
    "tsize": 44,
    "ink": true
   },
@@ -2888,7 +2888,7 @@
    "page": "B",
    "kind": "readout",
    "x": 342,
-   "y": 176,
+   "y": 108,
    "w": 318,
    "h": 48,
    "views": [
@@ -2902,7 +2902,7 @@
    "page": "B",
    "kind": "readout",
    "x": 342,
-   "y": 232,
+   "y": 164,
    "w": 318,
    "h": 46,
    "views": [
@@ -2917,7 +2917,7 @@
    "page": "B",
    "kind": "readout",
    "x": 342,
-   "y": 280,
+   "y": 216,
    "w": 318,
    "h": 46,
    "views": [
@@ -3282,17 +3282,17 @@
    ]
   },
   {
-   "id": "C.ld_i_name",
+   "id": "C.ld_i_title",
    "page": "C",
    "kind": "readout",
    "x": 342,
-   "y": 108,
+   "y": 280,
    "w": 318,
    "h": 64,
    "views": [
     "Covers"
    ],
-   "key": "ld_i_name",
+   "key": "ld_i_title",
    "tsize": 44,
    "ink": true
   },
@@ -3301,7 +3301,7 @@
    "page": "C",
    "kind": "readout",
    "x": 342,
-   "y": 176,
+   "y": 108,
    "w": 318,
    "h": 48,
    "views": [
@@ -3315,7 +3315,7 @@
    "page": "C",
    "kind": "readout",
    "x": 342,
-   "y": 232,
+   "y": 164,
    "w": 318,
    "h": 46,
    "views": [
@@ -3330,7 +3330,7 @@
    "page": "C",
    "kind": "readout",
    "x": 342,
-   "y": 280,
+   "y": 216,
    "w": 318,
    "h": 46,
    "views": [
@@ -3695,17 +3695,17 @@
    ]
   },
   {
-   "id": "D.ld_i_name",
+   "id": "D.ld_i_title",
    "page": "D",
    "kind": "readout",
    "x": 342,
-   "y": 108,
+   "y": 280,
    "w": 318,
    "h": 64,
    "views": [
     "Covers"
    ],
-   "key": "ld_i_name",
+   "key": "ld_i_title",
    "tsize": 44,
    "ink": true
   },
@@ -3714,7 +3714,7 @@
    "page": "D",
    "kind": "readout",
    "x": 342,
-   "y": 176,
+   "y": 108,
    "w": 318,
    "h": 48,
    "views": [
@@ -3728,7 +3728,7 @@
    "page": "D",
    "kind": "readout",
    "x": 342,
-   "y": 232,
+   "y": 164,
    "w": 318,
    "h": 46,
    "views": [
@@ -3743,7 +3743,7 @@
    "page": "D",
    "kind": "readout",
    "x": 342,
-   "y": 280,
+   "y": 216,
    "w": 318,
    "h": 46,
    "views": [
@@ -4049,17 +4049,17 @@
    ]
   },
   {
-   "id": "LOA.ld_i_name",
+   "id": "LOA.ld_i_title",
    "page": "LOADER",
    "kind": "readout",
    "x": 342,
-   "y": 108,
+   "y": 280,
    "w": 318,
    "h": 64,
    "views": [
     "Covers"
    ],
-   "key": "ld_i_name",
+   "key": "ld_i_title",
    "tsize": 44,
    "ink": true
   },
@@ -4068,7 +4068,7 @@
    "page": "LOADER",
    "kind": "readout",
    "x": 342,
-   "y": 176,
+   "y": 108,
    "w": 318,
    "h": 48,
    "views": [
@@ -4082,7 +4082,7 @@
    "page": "LOADER",
    "kind": "readout",
    "x": 342,
-   "y": 232,
+   "y": 164,
    "w": 318,
    "h": 46,
    "views": [
@@ -4097,7 +4097,7 @@
    "page": "LOADER",
    "kind": "readout",
    "x": 342,
-   "y": 280,
+   "y": 216,
    "w": 318,
    "h": 46,
    "views": [

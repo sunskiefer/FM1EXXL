@@ -1,2 +1,4 @@
-[ { "version": "0.1.5", "device": "Akai Force", "firmware": "3.9.1", "date": "2026-12-06" },
-  { "version": "0.1.4", "device": "Akai Force", "firmware": "3.9.1", "date": "2026-12-05" } ]
+[ {"version": "0.1.7", "device": "Akai Force", "firmware": "3.9.1", "date": "2026-12-06"},
+  {"version": "0.1.6", "device": "Akai Force", "firmware": "3.9.1", "date": "2026-12-06"},
+  {"version": "0.1.5", "device": "Akai Force", "firmware": "3.9.1", "date": "2026-12-06"},
+  {"version": "0.1.4", "device": "Akai Force", "firmware": "3.9.1", "date": "2026-12-05"} ]

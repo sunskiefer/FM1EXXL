@@ -145,6 +145,7 @@ struct Plug {
     std::string ld_place_root;                       /* the place the current folder belongs to (UP stops there) */
     int ld_cur = 0, ld_top = 0;
     float ld_sel_last = 0;
+    volatile int ld_refresh = 0;        /* LIST <-> COVERS: the list, bar and info are re-sent a few times */
     std::string ld_msg;
     double ld_msg_until = 0;
     bool ld_dirty = false;
@@ -262,12 +263,51 @@ struct Plug {
             fclose(f);
         }
     }
+    bool cur_is_fav() {
+        pthread_mutex_lock(&ld_mu);
+        bool r = ld_cur >= 0 && ld_cur < (int)ld_list.size() && favs.count(ld_list[(size_t)ld_cur].path) > 0;
+        pthread_mutex_unlock(&ld_mu);
+        return r;
+    }
     bool is_fav(const std::string &p) { pthread_mutex_lock(&ld_mu); bool r = favs.count(p) > 0; pthread_mutex_unlock(&ld_mu); return r; }
     void info_changed() {
-        const int k[] = {P_LD_I_NAME, P_LD_I_VER, P_LD_I_AUTH, P_LD_I_LIC, P_LD_I_POS, P_LD_STAR};
+        const int k[] = {P_LD_I_TITLE, P_LD_I_VER, P_LD_I_AUTH, P_LD_I_LIC, P_LD_I_POS, P_LD_STAR};
         for (int p : k) changed(p);
     }
-    void toggle_covers() { ld_covers = !ld_covers; save_loader_prefs(); views(); changed(P_CAP_LDV); }
+    void toggle_covers() { ld_covers = !ld_covers; save_loader_prefs(); views(); changed(P_CAP_LDV); ld_refresh = 6; }
+    /* the LOADER tab: MPC gives it the first page's Q-Links, so while it is on screen Q-Link 1 (A LEVEL there) moves the
+     * list one row a click instead (right = down) and its screen says LIST and where you are. A's level is untouched; it
+     * shows again when the tab is left. The overlay tells when the tab is on screen (its own marker). */
+    volatile int ld_tab = 0;
+    /* the first page's Q-Links (A-D level, A-D pan): what MPC puts on the LOADER tab's Q-Links */
+    static bool tab_ql(int p) {
+        if (p < P_A_LVL || p >= P_A_LVL + 4 * S) return false;
+        const int f = p - (p - P_A_LVL) / S * S;
+        return f == P_A_LVL || f == P_A_PAN;
+    }
+    void tab_report() { for (int m = 0; m < 4; m++) { changed(mp(m, P_A_LVL)); changed(mp(m, P_A_PAN)); } }
+    int ld_tab_seen = 0;
+    float tq_last = 0.5f;
+    double tq_t = 0;
+    void tab_scroll(float v) {
+        const double t = now_s();
+        const bool near_mid = fabsf(v - 0.5f) <= 3.5f / 128.0f;
+        const float d = v - (near_mid || t - tq_t > 1.5 ? 0.5f : tq_last);
+        tq_last = v; tq_t = t;
+        if (fabsf(d) > 1e-4f) {
+            pthread_mutex_lock(&ld_mu);
+            const int c = ld_cur;
+            pthread_mutex_unlock(&ld_mu);
+            cursor(c + (d > 0 ? 1 : -1), true);
+        }
+        tab_report();   /* back to the middle, so they can always go both ways */
+    }
+    void refresh_loader() {   /* the highlighted entry is the same in both views: MPC re-reads the rows, the bar and the info */
+        for (int r = 0; r < LD_ROWS; r++) changed(P_LD_ROW_1 + r);
+        changed(P_LD_SEL);
+        info_changed();
+        bump();
+    }
     void toggle_fav_only() {
         fav_only = !fav_only;
         pv[P_LD_FAVF] = fav_only;
@@ -528,6 +568,7 @@ struct Plug {
         if (ld_cur == was && drag_v >= 0.0f) return;   /* the finger moved within the same row: nothing to redraw */
         for (int r = 0; r < LD_ROWS; r++) changed(P_LD_ROW_1 + r);
         info_changed();
+        if (ld_tab) tab_report();
         bump();
     }
     void open_entry(const Entry &e) {
@@ -805,12 +846,21 @@ static void read_meta(const std::string &p, Entry &e) {
     fclose(f);
 }
 /* an engine's cover: <engine>.png or .jpg beside it (yours), else covers/<engine>.png in the pack (one folder up) */
+static std::string g_plug_dir;   /* the plugin's own folder: its covers/ is the last place a cover or its notes are looked for */
+/* a cover and its notes (name, version, author, licence) for engine <stem>: beside the engine, in covers/ inside the engines
+ * folder, in covers/ next to the engines folder, then in the plugin's own covers/. The notes are looked for in the same
+ * places, separately, so a folder with only the pictures still gets them. */
 static void find_cover(const std::string &d, const std::string &stem, Entry &e) {
-    const std::string up = d.substr(0, d.rfind('/')) + "/covers/";
-    for (const char *x : {".png", ".jpg"}) if (is_file(d + "/" + stem + x)) { e.cover = d + "/" + stem + x; break; }
-    if (e.cover.empty() && is_file(up + stem + ".png")) e.cover = up + stem + ".png";
-    if (is_file(d + "/" + stem + ".txt")) read_meta(d + "/" + stem + ".txt", e);
-    else if (is_file(up + stem + ".txt")) read_meta(up + stem + ".txt", e);
+    const std::string dirs[] = {d + "/", d + "/covers/", d.substr(0, d.rfind('/')) + "/covers/",
+                                g_plug_dir.empty() ? std::string() : g_plug_dir + "/covers/"};
+    for (const std::string &x : dirs) {
+        if (x.empty()) continue;
+        if (e.cover.empty()) {
+            if (is_file(x + stem + ".png")) e.cover = x + stem + ".png";
+            else if (is_file(x + stem + ".jpg")) e.cover = x + stem + ".jpg";
+        }
+        if (e.ver.empty() && e.title.empty() && is_file(x + stem + ".txt")) read_meta(x + stem + ".txt", e);
+    }
 }
 
 static void do_list(Plug *s, const std::string &d, bool setups) {
@@ -841,7 +891,11 @@ static void do_list(Plug *s, const std::string &d, bool setups) {
                 if (e->d_name[0] == '.') continue;
                 std::string n = e->d_name, p = d + "/" + n;
                 bool dir = e->d_type == DT_DIR || (e->d_type == DT_UNKNOWN && is_dir(p));
-                if (dir) { v.push_back({upper(n), p, 0}); continue; }
+                if (dir) {
+                    if (!strcasecmp(n.c_str(), "covers")) continue;   /* the cover pictures' folder is not a place to load from */
+                    v.push_back({upper(n), p, 0});
+                    continue;
+                }
                 if (!setups && ends_with(n, ".fm1x")) {
                     Entry en{engine_display(n.substr(0, n.size() - 5)), p, 1};
                     find_cover(d, n.substr(0, n.size() - 5), en);
@@ -855,9 +909,9 @@ static void do_list(Plug *s, const std::string &d, bool setups) {
     }
     std::stable_sort(v.begin(), v.end(), entry_order);
     pthread_mutex_lock(&s->ld_mu);
-    if (s->fav_only) {   /* only the favourites (and the way back up) */
+    if (s->fav_only) {   /* only the favourites, plus the folders and the way back up */
         std::vector<Entry> f;
-        for (auto &e : v) if (e.kind == 5 || s->favs.count(e.path)) f.push_back(e);
+        for (auto &e : v) if (e.kind == 5 || e.kind == 0 || s->favs.count(e.path)) f.push_back(e);   /* folders stay: you can still go anywhere */
         v.swap(f);
     }
     if (s->ld_dir == d) {
@@ -987,6 +1041,9 @@ static int ovl_cursor(void *ctx, int *n, unsigned *ver) {
     pthread_mutex_unlock(&s->ld_mu);
     return c;
 }
+static void ovl_loader_tab(void *ctx, int on) {
+    ((Plug *)ctx)->ld_tab = on;   /* reported from the audio thread (render), which owns the change list */
+}
 static int ovl_entry(void *ctx, int i, int *kind, char *cover, int cn, char *title, int tn) {
     Plug *s = (Plug *)ctx;
     pthread_mutex_lock(&s->ld_mu);
@@ -1010,6 +1067,7 @@ static void *create(const char *data_dir) {
     Plug *s = new Plug();
     s->t_create = now_s();
     s->dir = data_dir && data_dir[0] ? data_dir : "/tmp/fm1exxl";
+    if (g_plug_dir.empty()) g_plug_dir = s->dir;
     mkdirs(s->dir + "/user/projects");
     pthread_mutex_init(&s->job_mu, nullptr);
     pthread_cond_init(&s->job_cv, nullptr);
@@ -1053,7 +1111,7 @@ static void *create(const char *data_dir) {
     s->pv[P_LD_FAVF] = s->fav_only;
     s->go(start, root);
     for (int m = 0; m < 4; m++) s->placeholder(m);
-    ovl_source_t src = {s, ovl_fetch, ovl_selected, ovl_levels, ovl_cursor, ovl_entry};
+    ovl_source_t src = {s, ovl_fetch, ovl_selected, ovl_levels, ovl_cursor, ovl_entry, ovl_loader_tab};
     screens_start(&s->ovl, s->dir.c_str(), src);
     return s;
 }
@@ -1133,6 +1191,16 @@ static void latch_expire(Plug *s) {
                 s->changed(ps[k]);
             }
     }
+    /* the loader's FAV and FAVOURITE: a 0 on the lit button that no 1 followed turns it off */
+    if (s->latch_off_t[P_LD_FAVF] > 0 && t - s->latch_off_t[P_LD_FAVF] >= 0.15) {
+        s->latch_off_t[P_LD_FAVF] = 0;
+        if (s->fav_only) s->toggle_fav_only();
+    }
+    if (s->latch_off_t[P_LD_STAR] > 0 && t - s->latch_off_t[P_LD_STAR] >= 0.15) {
+        s->latch_off_t[P_LD_STAR] = 0;
+        if (s->cur_is_fav()) s->toggle_star();
+        s->changed(P_LD_STAR);
+    }
 }
 
 static void set_param(void *inst, const char *key, const char *val) {
@@ -1143,6 +1211,11 @@ static void set_param(void *inst, const char *key, const char *val) {
     if (p < 0) return;
     float v = (float)atof(val);
     if (p == P_SEL) { s->select((int)lroundf(v)); return; }
+    if (s->ld_tab && Plug::tab_ql(p)) {   /* the LOADER tab: Q-Link 1 scrolls the list; the other Q-Links do nothing there */
+        if (p == P_A_LVL) s->tab_scroll(v);
+        else s->changed(p);   /* put it back: nothing from another page moves */
+        return;
+    }
     if (p >= P_E_QL1 && p <= P_E_QL8) {   /* SCREENS' engine page: the selected machine's Q-Link */
         if (now_s() - s->t_create < 2.0) return;   /* the host restoring the mirror's old value must not move the machine */
         const int m = s->sel, q = p - P_E_QL1;
@@ -1237,8 +1310,18 @@ static void set_param(void *inst, const char *key, const char *val) {
     if (p == P_LD_NEWDIR) { if (tap(s, p, v)) s->new_folder(); return; }
     if (p == P_LD_BACK) { if (tap(s, p, v)) s->close_loader(); return; }
     if (p == P_LD_COV) { if (tap(s, p, v)) s->toggle_covers(); return; }
-    if (p == P_LD_FAVF) { if (tap(s, p, v)) s->toggle_fav_only(); return; }
-    if (p == P_LD_STAR) { if (tap(s, p, v)) s->toggle_star(); return; }
+    if (p == P_LD_FAVF) {   /* lit while on: a tap on the lit button arrives as 1 -> 0 -> 1 or a 0, like MUTE */
+        bool st = s->fav_only;
+        latch(s, p, v, st);
+        if (st != s->fav_only) s->toggle_fav_only();
+        return;
+    }
+    if (p == P_LD_STAR) {   /* lit on a favourite: un-starring it is a tap on the lit button, as above */
+        bool st = s->cur_is_fav(), was = st;
+        latch(s, p, v, st);
+        if (st != was) s->toggle_star();
+        return;
+    }
     if (p == P_VL) { s->views(); return; }   /* the plugin decides the views */
     if (p >= P_LD_ROW_1 && p <= P_LD_ROW_7) { if (tap(s, p, v)) s->row_tap(p - P_LD_ROW_1); return; }
     if (p == P_LD_SEL) {
@@ -1297,6 +1380,22 @@ static int get_param(void *inst, const char *key, char *buf, int n) {
         int on = s->ld_top + (p - P_LD_ROW_1) == s->ld_cur && s->ld_cur < (int)s->ld_list.size();
         pthread_mutex_unlock(&s->ld_mu);
         return snprintf(buf, n, "%d", on);
+    }
+    if (s->ld_tab && Plug::tab_ql(p)) {   /* the LOADER tab's Q-Links: LIST and where you are */
+        if (p != P_A_LVL) { if (suffix == 2 || suffix == 1) return snprintf(buf, n, " "); if (suffix) return 0; return snprintf(buf, n, "0.5"); }
+        if (suffix == 2) return snprintf(buf, n, "LIST");
+        if (suffix == 1) {
+            pthread_mutex_lock(&s->ld_mu);
+            const int c = s->ld_cur, t = (int)s->ld_list.size();
+            pthread_mutex_unlock(&s->ld_mu);
+            return snprintf(buf, n, "%d / %d", t ? c + 1 : 0, t);
+        }
+        if (suffix) return 0;
+        return snprintf(buf, n, "0.5");
+    }
+    if (suffix == 2 && Plug::tab_ql(p)) {   /* their own names everywhere else, as before */
+        const int m = (p - P_A_LVL) / S;
+        return snprintf(buf, n, "%c %s", "ABCD"[m], p - m * S == P_A_LVL ? "LEVEL" : "PAN");
     }
     if (p >= P_E_QN1 && p <= P_E_QN8) {   /* its name on the SCREENS strip (the Q-Link's own screen adds the letter) */
         char t[32];
@@ -1361,7 +1460,7 @@ static int get_param(void *inst, const char *key, char *buf, int n) {
     }
     if (p == P_LD_PATH) { s->path_text(buf, n); return (int)strlen(buf); }
     if (p == P_CAP_LDV) return snprintf(buf, n, "%s", s->ld_covers ? "LIST" : "COVERS");   /* what the button switches to */
-    if (p >= P_LD_I_NAME && p <= P_LD_I_POS) { s->info_text(p - P_LD_I_NAME, buf, n); return (int)strlen(buf); }
+    if (p >= P_LD_I_TITLE && p <= P_LD_I_POS) { s->info_text(p - P_LD_I_TITLE, buf, n); return (int)strlen(buf); }
     if (p == P_LD_STAR) {   /* lit when the highlighted file is a favourite */
         pthread_mutex_lock(&s->ld_mu);
         bool ok = s->ld_cur >= 0 && s->ld_cur < (int)s->ld_list.size();
@@ -1505,6 +1604,8 @@ static void render(void *inst, int16_t *out, int frames) {
     if (++s->blocks % 17 == 0) s->copy_screens();   /* ~20 pictures a second for the overlay */
     if (s->blocks % 34 == 0) s->refresh_labels();
     if (s->blocks % 86 == 0) s->bump();               /* the loader's message line times out */
+    if (s->ld_tab != s->ld_tab_seen) { s->ld_tab_seen = s->ld_tab; s->tab_report(); s->bump(); }
+    if (s->blocks % 17 == 0 && s->ld_refresh > 0) { s->ld_refresh = s->ld_refresh - 1; s->refresh_loader(); }
 }
 
 static void song_pos(void *inst, double ppq, double bpm, int playing, int frames) {

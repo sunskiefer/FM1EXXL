@@ -34,6 +34,20 @@ def main(skin_dir):
     walk(d)
     json.dump(d, open(tui, "w"), indent=1)
     print("skin_post: %d loader controls no longer take the data wheel's focus" % n[0])
+    # Q-Link pages: every tab's main page first, in tab order, then the extra Q-Link pages (SCREENS' SEL ENGINE). With SEL
+    # ENGINE second in the list, the tabs after it can be matched one entry early (the 7th tab, LOADER, got the MIXER's
+    # levels and pans: the first page's Q-Links). The Tab / SubTab numbers are unchanged.
+    for name in ("Q-Links.json", "Q-Links - 8by1.json"):
+        qp = os.path.join(skin_dir, "Plugin Skins", name)
+        if not os.path.exists(qp):
+            continue
+        q = json.load(open(qp))
+        for mode in ("Screen Mode Q-Links", "Program Mode Q-Links"):
+            m = q.get(mode, {}).get("map")
+            if isinstance(m, list) and m and isinstance(m[0], dict) and "Tab" in m[0]:
+                m.sort(key=lambda e: (e.get("SubTab", 1) > 1, e.get("Tab", 0), e.get("SubTab", 1)))
+        json.dump(q, open(qp, "w"), indent=1)
+        print("skin_post: %s: Q-Link pages in tab order, extra pages last" % name)
     return 0 if n[0] else 1
 
 

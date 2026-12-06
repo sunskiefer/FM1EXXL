@@ -1,4 +1,4 @@
-# FM1EXXL engines (pack 0.2.0)
+# FM1EXXL engines (pack 0.2.1)
 
 190 firmwares. Each engine file (`.fm1x`) is one FM-1 firmware, compiled from its author's open source and translated for the Force's ARM processor. Every firmware keeps its own licence and belongs to its author; the full texts are in `LICENSES/`.
 

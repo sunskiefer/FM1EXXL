@@ -19,7 +19,8 @@
    "min": 0.0,
    "max": 1.0,
    "default": 0.8,
-   "dynamic_display": true
+   "dynamic_display": true,
+   "dynamic_name": true
   },
   {
    "key": "a_pan",
@@ -27,7 +28,8 @@
    "min": 0.0,
    "max": 1.0,
    "default": 0.5,
-   "dynamic_display": true
+   "dynamic_display": true,
+   "dynamic_name": true
   },
   {
    "key": "a_mute",
@@ -660,7 +662,8 @@
    "min": 0.0,
    "max": 1.0,
    "default": 0.8,
-   "dynamic_display": true
+   "dynamic_display": true,
+   "dynamic_name": true
   },
   {
    "key": "b_pan",
@@ -668,7 +671,8 @@
    "min": 0.0,
    "max": 1.0,
    "default": 0.5,
-   "dynamic_display": true
+   "dynamic_display": true,
+   "dynamic_name": true
   },
   {
    "key": "b_mute",
@@ -1301,7 +1305,8 @@
    "min": 0.0,
    "max": 1.0,
    "default": 0.8,
-   "dynamic_display": true
+   "dynamic_display": true,
+   "dynamic_name": true
   },
   {
    "key": "c_pan",
@@ -1309,7 +1314,8 @@
    "min": 0.0,
    "max": 1.0,
    "default": 0.5,
-   "dynamic_display": true
+   "dynamic_display": true,
+   "dynamic_name": true
   },
   {
    "key": "c_mute",
@@ -1942,7 +1948,8 @@
    "min": 0.0,
    "max": 1.0,
    "default": 0.8,
-   "dynamic_display": true
+   "dynamic_display": true,
+   "dynamic_name": true
   },
   {
    "key": "d_pan",
@@ -1950,7 +1957,8 @@
    "min": 0.0,
    "max": 1.0,
    "default": 0.5,
-   "dynamic_display": true
+   "dynamic_display": true,
+   "dynamic_name": true
   },
   {
    "key": "d_mute",
@@ -3611,7 +3619,7 @@
    "display": "string"
   },
   {
-   "key": "ld_i_name",
+   "key": "ld_i_title",
    "name": "Name",
    "min": 0.0,
    "max": 0.0,

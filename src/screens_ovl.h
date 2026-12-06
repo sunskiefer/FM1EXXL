@@ -7,11 +7,13 @@
 #include <pthread.h>
 #include <stdint.h>
 #include <stddef.h>
+#include <linux/input.h>
 
 #define OVL_TILES_W 1280
 #define OVL_TILES_H 628
 #define OVL_LCD 240                 /* an FM-1 screen is 240 x 240 */
-#define OVL_PAGES 7                 /* 0: SCREENS (4 screens), 1-4: machine A-D's own page, 5: MIXER meters, 6: loader COVERS */
+#define OVL_PAGES 8                 /* 0: SCREENS (4 screens), 1-4: machine A-D's own page, 5: MIXER meters, 6: loader COVERS,
+                                       7: loader LIST (nothing drawn: only the wheel tap below) */
 
 typedef struct { uint32_t handle, pitch, fb_id; uint64_t size; uint8_t *map; } ovl_buf_t;
 
@@ -28,6 +30,9 @@ typedef struct {
      * 4 factory setup, 5 back), its cover picture's path ("" for none) and a title. 0 when i is outside the list. */
     int (*cursor)(void *ctx, int *n, unsigned *ver);
     int (*entry)(void *ctx, int i, int *kind, char *cover, int cn, char *title, int tn);
+    /* the LOADER tab came on screen (1) or left it (0): MPC gives that tab the first page's Q-Links, so the plugin turns
+     * Q-Link 1 into the list's up and down while it is shown */
+    void (*loader_tab)(void *ctx, int on);
 } ovl_source_t;
 
 typedef struct {
@@ -54,6 +59,8 @@ typedef struct {
     float cov_pos;                  /* COVERS: where the flow is drawn (eases to the highlighted entry) */
     unsigned cov_ver;
     int page;                       /* which page's markers were found */
+    int ld_tab;                     /* the LOADER tab's own marker (top right) is on screen */
+    int scroll[4];                  /* the loader's scroll bar (screens.txt "scroll"), page pixels */
     int have_page, rot, lw, lh, pw, ph, bufd, pl_x, pl_y;
     unsigned fb_w, fb_h, geom;
 } overlay_t;

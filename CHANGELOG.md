@@ -1,7 +1,18 @@
 # Changelog
 
-## 0.1.6 (2026-12-06): COVERS in the loader, favourites. Force test build (ARMv7), not yet tested
+## 0.1.7 (2026-12-06): LOADER Q-Link, FAV, covers. Tested on the Akai Force (MPC OS 3.9.1)
 
+- **LOADER page Q-Links:** the Q-Link pages are listed in tab order with SCREENS' second Q-Link page (SEL ENGINE) last, so
+  the LOADER page gets its own Q-Link 1 on the list (it was getting the first page's). Page order unchanged.
+- **FAV and FAVOURITE switch off** with a tap on the lit button; with FAV on, folders and BACK still show.
+- The `covers` folder no longer shows in the list. Covers replaced on the drive are read again without a restart.
+
+## 0.1.6 (2026-12-06): COVERS in the loader, favourites. Tested on the Akai Force (MPC OS 3.9.1)
+
+- **LIST and COVERS show the same entry:** switching between them keeps the highlighted firmware highlighted in both.
+- **Info beside the cover:** the name (now shown, just above FAVOURITE), version, author and licence. The notes are also
+  found when the covers sit inside the engines folder or only in the plugin's own `covers/`.
+- **Cover colours** fixed (engines pack 0.2.1, `covers/`): the captures had their colour bytes swapped.
 - **COVERS view** in the loader (on every page it opens on): the highlighted firmware's cover big, the ones before and
   after it above and below, smaller, darker and tilted away; the data wheel and the scroll bar slide the flow (right =
   down). Beside it: name, version, author, licence and the position. **COVERS / LIST** at the top switches between covers

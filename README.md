@@ -21,14 +21,15 @@ and running natively on the Force, not emulated. The Force's pads play the selec
 Built from [EFM Rack](https://github.com/slimtome-svg/efm-rack) (FM-1 firmware player for VCV Rack 2, GPL-3.0-or-later),
 which plays two firmwares at a time; FM1EXXL plays four.
 
-**Status: 0.1.5, for both generations of MPC:** a 32-bit ARMv7 build (the Force and the Gen1 MPCs), a 64-bit aarch64 build
+**Status: 0.1.7, for both generations of MPC:** a 32-bit ARMv7 build (the Force and the Gen1 MPCs), a 64-bit aarch64 build
 (MPC Live III, XL, One G2, Key 37 G2) and an SDK zip for MPC OS 3.10.1 and later. **Tested on an Akai Force with MPC OS 3.9.1**
-(0.1.5, and 0.1.0-0.1.4 before it, by the author: sound, the four screens, the machine pages, LOAD / SAVE). The aarch64 build and the SDK
+(0.1.7, and 0.1.0-0.1.6 before it, by the author: sound, the four screens, the machine pages, LOAD / SAVE, the loader's
+COVERS view, favourites and its Q-Link). The aarch64 build and the SDK
 zip are compiled and checked offline, not yet run on a device. See `docs/CHECKLIST.md`.
 
 ## What it does
 
-- **4 machines, any firmware in each.** 190 firmwares come in the engines pack 0.2.0 (`docs/ENGINES.md`), each with its
+- **4 machines, any firmware in each.** 190 firmwares come in the engines pack 0.2.1 (`docs/ENGINES.md`), with a cover for each, each with its
   author, licence and source. Load one into a machine the way you load a preset.
 - **The Force's pads play the selected machine.** The plugin track's notes go to the machine you select (tap its screen or
   tile on SCREENS, its name on MIXER, or its tile on its own page). A held note ends on the machine it started on. The Force's
@@ -58,7 +59,10 @@ The Force's own page change goes through them in this order:
 2. **A**, 3. **B**, 4. **C**, 5. **D**: each machine's own page (its screen, Q-Links, 14 buttons, HOLD, machine tile, LEVEL, LOAD / SAVE, KEYS).
 6. **MIXER**: the four channels. Q-Links: the four levels and the four pans.
 7. **LOADER** (also opened by LOAD / SAVE over SCREENS or a machine page; it closes once something is loaded): the folder list, A / B / C / D / ALL,
-   FIRMWARES / SETUPS, PLACES, UP, LOAD, SAVE, BACK, NEW FOLDER. The data wheel and Q-Link 1 scroll the list.
+   FIRMWARES / SETUPS, PLACES, UP, LOAD, SAVE, BACK, NEW FOLDER. **COVERS / LIST** shows the firmwares as covers (their
+   own start-up screens, with name, version, author and licence) or as the list; **FAV** shows only the starred ones,
+   **FAVOURITE** stars the highlighted one. Q-Link 1 scrolls the list (the LOADER page's only Q-Link); the data wheel
+   scrolls it once the bar has been touched.
 
 Full guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
@@ -68,9 +72,9 @@ Full guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
 | Device | Plugin | Firmwares |
 |---|---|---|
-| Force, Gen1 MPCs (32-bit) | `FM1EXXL-0.1.5-mpc-armv7.zip` | `FM1EXXL-engines-0.2.0-mpc-armv7.zip` |
-| Gen2 MPCs: Live III, XL, One G2, Key 37 G2 (64-bit) | `FM1EXXL-0.1.5-mpc-aarch64.zip` | `FM1EXXL-engines-0.2.0-mpc-aarch64.zip` |
-| Any MPC on MPC OS 3.10.1 and later, copied by hand | `FM1EXXL-0.1.5-mpc-sdk.zip` (both builds in one folder) | the pack for your MPC's generation |
+| Force, Gen1 MPCs (32-bit) | `FM1EXXL-0.1.7-mpc-armv7.zip` | `FM1EXXL-engines-0.2.1-mpc-armv7.zip` |
+| Gen2 MPCs: Live III, XL, One G2, Key 37 G2 (64-bit) | `FM1EXXL-0.1.7-mpc-aarch64.zip` | `FM1EXXL-engines-0.2.1-mpc-aarch64.zip` |
+| Any MPC on MPC OS 3.10.1 and later, copied by hand | `FM1EXXL-0.1.7-mpc-sdk.zip` (both builds in one folder) | the pack for your MPC's generation |
 
 1. **The plugin**: the armv7 or aarch64 zip from the release. Unzip, copy the folder to the device and run its `install.sh`
    as root (the zip's `INSTALL.md` has the steps; it asks nothing about your network, use your device's own address). On MPC
@@ -97,7 +101,7 @@ what can't be converted (`.fwsc` FM-1 flash files, closed-source and MIDI-only f
 ## Build
 
 `./build.sh` (the ARMv7 plugin), `ARCH=aarch64 ./build.sh` (the Gen2 plugin), `./build.sh engines` (also the engine files;
-`ENGINE_ARCH=aarch64 python3 tools/make_engines.py ...` for the Gen2 ones), then `python3 tools/package.py 0.1.5` (the armv7,
+`ENGINE_ARCH=aarch64 python3 tools/make_engines.py ...` for the Gen2 ones), then `python3 tools/package.py 0.1.7` (the armv7,
 aarch64 and sdk zips, made with the catalog's packaging tools in `third_party/mpc-release-tools`).
 Placement lives in one file, `art/layout.json`; edit it with the panel editor (`panel_editor/FM1EXXL-panel-editor.html`, or
 `FM1EXXL-machine-page-editor.html` for the machine page: A is edited, B-D are copied from it), and
@@ -107,7 +111,7 @@ see `docs/overlay/` for every control's id. How the engines are made: `engines_s
 
 FM1EXXL is **GPL-3.0-or-later** (`LICENSE`). It includes or builds on:
 
-- **The FM-1 firmwares**: each keeps its own licence (pack 0.2.0: 144 GPL, 37 MPL-2.0, 8 MIT, 1 mixed) and belongs to its author:
+- **The FM-1 firmwares**: each keeps its own licence (pack 0.2.1: 144 GPL, 37 MPL-2.0, 8 MIT, 1 mixed) and belongs to its author:
   `docs/ENGINES.md`, full texts in the engines pack's `LICENSES/`.
 - **EFM Rack** by slimtome-svg (GPL-3.0-or-later): the firmwares' host builds and patches, and how a host drives them.
 - **Pseudo X/Y pad for akai mpc community plugins, by L'Cronx (https://github.com/sunskiefer/Pseudo-X-Y-pad)**: the overlay
