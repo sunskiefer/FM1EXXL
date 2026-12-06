@@ -10,15 +10,13 @@ and running natively on the Force, not emulated. The Force's pads play the selec
 
 ![FM1EXXL](docs/media/FM1EXXL_1.jpg)
 
-| SCREENS | SEL ENGINE (second Q-Link page) |
+| SCREENS | Machine page (C) |
 |---|---|
-| ![SCREENS](docs/media/page_screens_main.png) | ![SEL ENGINE](docs/media/page_screens_engine.png) |
-| **Machine page (A)** | **Machine page (B)** |
-| ![Machine A](docs/media/page_a_main_screen.png) | ![Machine B](docs/media/page_b_main_screen.png) |
+| ![SCREENS](docs/media/page_screens_main.png) | ![Machine C](docs/media/page_c_main_screen.png) |
 | **KEYS** | **MIXER** |
 | ![KEYS](docs/media/page_a_keys.png) | ![MIXER](docs/media/page_mixer_main.png) |
-| **LOADER** | **The best bits** |
-| ![LOADER](docs/media/page_loader_main.png) | ![Best bits](docs/media/FM1EXXL_2.jpg) |
+| **LOADER** | **SCREENS, no firmwares loaded** |
+| ![LOADER](docs/media/page_loader_main.png) | ![SCREENS empty](docs/media/page_screens_empty.png) |
 
 Built from [EFM Rack](https://github.com/slimtome-svg/efm-rack) (FM-1 firmware player for VCV Rack 2, GPL-3.0-or-later),
 which plays two firmwares at a time; FM1EXXL plays four.
