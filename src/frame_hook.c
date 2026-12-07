@@ -40,7 +40,10 @@ static void *g_ctx;
 static long g_commits, g_painted;
 
 /* MPC's pictures, mapped for writing (MPC cycles through 2 or 3) */
-typedef struct { uint32_t fb_id, pitch, w, h, fmt; uint8_t *base, *map; size_t len; int dmafd; unsigned used; } fbw_t;
+typedef struct {
+    uint32_t fb_id, pitch, w, h, fmt; uint8_t *base, *map; size_t len; int dmafd; unsigned used;
+    uint32_t *mine; int mx, my, mw, mh;   /* what we last wrote into this picture, per pixel of our box (0: not ours) */
+} fbw_t;
 static fbw_t g_fb[4];
 static unsigned g_tick;
 
@@ -65,6 +68,7 @@ static void fb_drop(fbw_t *f) {
         munmap(f->base, f->len);
         if (f->dmafd > 0) close(f->dmafd);
     }
+    free(f->mine);
     memset(f, 0, sizeof *f);
     f->dmafd = -1;
 }
@@ -125,29 +129,40 @@ static void paint_locked(uint32_t fb_id) {
     if (!sw && f->fmt != DRM_FORMAT_XRGB8888 && f->fmt != DRM_FORMAT_ARGB8888) return;
     if (g_x < 0 || g_y < 0 || g_x + g_w > (int)f->w || g_y + g_h > (int)f->h) return;
     if (g_check && !g_check(g_ctx, f->map, f->pitch, f->w, f->h, f->fmt)) return;   /* our page is not in this picture */
-    struct fh_dma_buf_sync s = {.flags = 0 | 2};   /* START | WRITE */
+    if (!f->mine || f->mx != g_x || f->my != g_y || f->mw != g_w || f->mh != g_h) {   /* a new box: nothing of ours in it yet */
+        uint32_t *nm = calloc((size_t)g_w * g_h, 4);
+        if (!nm) return;
+        free(f->mine);
+        f->mine = nm; f->mx = g_x; f->my = g_y; f->mw = g_w; f->mh = g_h;
+    }
+    /* only the screens' holes: a pixel is painted where MPC's picture shows the hole colour (FH_KEY) or what we wrote there
+     * last time; anything MPC draws over the page (MPC 3's Q-Link panel sliding in, popups) is left as MPC drew it */
+    const uint32_t key = sw ? 0xff000000u | FH_KEY_B << 16 | FH_KEY_G << 8 | FH_KEY_R
+                            : 0xff000000u | FH_KEY_R << 16 | FH_KEY_G << 8 | FH_KEY_B;
+    struct fh_dma_buf_sync s = {.flags = 0 | 1 | 2};   /* START | READ | WRITE */
     if (f->dmafd >= 0) rio(f->dmafd, FH_DMA_BUF_IOCTL_SYNC, &s);
     for (int y = 0; y < g_h; y++) {
         uint32_t *d = (uint32_t *)(f->map + (size_t)(g_y + y) * f->pitch) + g_x;
         const uint32_t *p = g_px + (size_t)y * g_w;
-        if (!g_blend && !sw) { memcpy(d, p, (size_t)g_w * 4); continue; }
+        uint32_t *mn = f->mine + (size_t)y * g_w;
         for (int x = 0; x < g_w; x++) {
+            const uint32_t cur = d[x] | 0xff000000u;
+            if (!(mn[x] && cur == mn[x]) && !fh_is_key(cur)) { mn[x] = 0; continue; }   /* MPC's, not a hole: leave it */
             uint32_t c = p[x];
+            const uint32_t a = c >> 24;
+            if (a == 0) { if (mn[x]) { d[x] = key; mn[x] = 0; } continue; }   /* nothing of ours here now: the hole again */
             if (sw) c = (c & 0xff00ff00u) | (c >> 16 & 0xff) | (c & 0xff) << 16;
-            if (g_blend) {
-                const uint32_t a = c >> 24;
-                if (a == 0) continue;
-                if (a < 255) {
-                    const uint32_t o = d[x], ia = 255 - a;
-                    const uint32_t rb = (((c & 0xff00ff) * a + (o & 0xff00ff) * ia) >> 8) & 0xff00ff;
-                    const uint32_t g = (((c & 0xff00) * a + (o & 0xff00) * ia) >> 8) & 0xff00;
-                    c = 0xff000000u | rb | g;
-                }
+            if (g_blend && a < 255) {   /* over the hole colour, never over our own last picture (no build-up) */
+                const uint32_t ia = 255 - a;
+                const uint32_t rb = (((c & 0xff00ff) * a + (key & 0xff00ff) * ia) >> 8) & 0xff00ff;
+                const uint32_t g = (((c & 0xff00) * a + (key & 0xff00) * ia) >> 8) & 0xff00;
+                c = rb | g;
             }
-            d[x] = c | 0xff000000u;
+            c |= 0xff000000u;
+            d[x] = c; mn[x] = c;
         }
     }
-    s.flags = 4 | 2;   /* END | WRITE */
+    s.flags = 4 | 1 | 2;   /* END | READ | WRITE */
     if (f->dmafd >= 0) rio(f->dmafd, FH_DMA_BUF_IOCTL_SYNC, &s);
     g_painted++;
 }

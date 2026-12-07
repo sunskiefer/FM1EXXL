@@ -19,6 +19,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 W, H, Y_OFF = 1280, 628, 86
 FONT = os.path.join(ROOT, "art", "fonts", "TitilliumWeb-SemiBold.ttf")
 BG = (31, 29, 27)
+SCR_KEY = (6, 14, 4)   # the screens' holes: src/frame_hook.h FH_KEY (MPC 3 paints only into these, MPC's panels stay on top)
 INK = "ece8e0"
 ACC = "b080f5"
 ACC_RGB = (176, 128, 245)
@@ -377,7 +378,10 @@ def background(L, page, view, path):
         elif c["kind"] == "screen":
             d = ImageDraw.Draw(im)
             d.rectangle([box[0] - 3, box[1] - 3, box[2] + 2, box[3] + 2], fill=(10, 10, 10, 255), outline=(60, 57, 52, 255), width=2)
-        elif c["kind"] in ("scroll", "meter"):
+            d.rectangle([box[0], box[1], box[2] - 1, box[3] - 1], fill=SCR_KEY + (255,))
+        elif c["kind"] == "meter":   # the MIXER meters are painted here too (over the hole colour)
+            ImageDraw.Draw(im).rectangle([box[0], box[1], box[2] - 1, box[3] - 1], fill=SCR_KEY + (255,))
+        elif c["kind"] == "scroll":
             ImageDraw.Draw(im).rounded_rectangle(box, 6, fill=(14, 13, 12, 255))
     if page == "SCREENS" and view == "Main":
         markers(im, MARK_TL)

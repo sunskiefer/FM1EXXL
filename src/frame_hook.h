@@ -10,6 +10,18 @@
 #pragma once
 #include <stdint.h>
 
+/* the colour of the screens' holes in the page art (tools/gen.py SCR_KEY): near-black, but no grey MPC draws comes within 3
+ * of it on every channel, so MPC's own drawing over the page (MPC 3's Q-Link panel) is never painted over */
+#define FH_KEY_R 6
+#define FH_KEY_G 14
+#define FH_KEY_B 4
+static inline int fh_near(int a, int b) { return a - b <= 3 && b - a <= 3; }
+/* px: a 32-bit pixel, either order of red and blue (the key's red and blue are both small, so a swap can't fake it) */
+static inline int fh_is_key(uint32_t px) {
+    const int c2 = px >> 16 & 0xff, c1 = px >> 8 & 0xff, c0 = px & 0xff;
+    return fh_near(c1, FH_KEY_G) && ((fh_near(c2, FH_KEY_R) && fh_near(c0, FH_KEY_B)) || (fh_near(c2, FH_KEY_B) && fh_near(c0, FH_KEY_R)));
+}
+
 /* install the hook once per process; 0 on success */
 int fh_install(void (*log)(const char *msg));
 /* the display MPC uses: its DRM fd, the CRTC and the primary plane on it */
