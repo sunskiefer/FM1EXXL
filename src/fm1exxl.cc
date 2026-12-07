@@ -86,6 +86,7 @@ struct Machine {
     std::string slug, path, name;             /* what this machine runs (or should run) */
     char status[24] = "EMPTY";               /* EMPTY / LOADING / MISSING / STOPPED, or "" while running */
     float pan = 0.5f;
+    float gl_at = -1.0f, gr_at = -1.0f;       /* the left/right gain the last block ended on (render's; -1: none yet) */
     bool mute = false, solo = false;
     int hold[14] = {0};                       /* firmware buttons: ms they stay down at least */
     bool up_asked[14] = {false};
@@ -1585,8 +1586,13 @@ static void render(void *inst, int16_t *out, int frames) {
         const float g = heard ? mc.lvl / 32768.0f : 0.0f;
         const float gl = g * std::min(1.0f, 2.0f * (1.0f - mc.pan)), gr = g * std::min(1.0f, 2.0f * mc.pan);   /* balance */
         float pl = 0, pr = 0;
+        /* level, pan, mute and solo glide across the block from where the last one ended: a Q-Link turned in steps
+         * (one new value per block) gave a click on every step */
+        if (mc.gl_at < 0) { mc.gl_at = gl; mc.gr_at = gr; }
+        const float gl0 = mc.gl_at, gr0 = mc.gr_at, dl = (gl - gl0) / 128.0f, dr = (gr - gr0) / 128.0f;
+        mc.gl_at = gl; mc.gr_at = gr;
         for (int i = 0; i < 128; i++) {
-            const float l = a[2 * i] * gl, r = a[2 * i + 1] * gr;
+            const float l = a[2 * i] * (gl0 + dl * (i + 1)), r = a[2 * i + 1] * (gr0 + dr * (i + 1));
             L[i] += l; R[i] += r;
             pl = std::max(pl, fabsf(l)); pr = std::max(pr, fabsf(r));
         }

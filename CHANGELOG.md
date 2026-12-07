@@ -1,6 +1,15 @@
 # Changelog
 
-## 0.1.12 (2026-12-07): MPC 3 screens, Q-Link panel fix. Not yet tested on a device
+## 0.1.13 (2026-12-07): MPC 3: tapping a screen no longer hides it; no clicks from level and pan. Not yet tested on a device
+
+- The 4 screens on the SCREENS page were also buttons (tap a screen to select its machine). On an MPC 3 the tap drew the
+  button's highlight into the screen's hole, so 0.1.12 left that screen out. The screens are no longer buttons: a machine is
+  selected with the name tile under its screen, as before. Checked offline: no control of the plugin's page sits over a
+  screen hole in any view.
+- A-D level, pan, mute and solo now glide across each 128-sample block instead of jumping once per block: turning a level or
+  pan Q-Link clicked on every step.
+
+(2026-12-07): MPC 3 screens, Q-Link panel fix. Not yet tested on a device
 
 - 0.1.11 showed the screens on an MPC 3 (MPC OS 3.11 beta), but they went black while a Q-Link was turned: MPC slides its
   4-Q-Link panel in from the left into the same picture the screens are painted into, over the page's top-left marker, and

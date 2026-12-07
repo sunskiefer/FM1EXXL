@@ -537,10 +537,8 @@ def build_conf(L, caps, tiles):
                                          box=0, tsize=26, tweight=700, talign="center", tcolor=ACC, when=when))
                     out.append(conf_line("button", cx=cx, cy=cy, w=c["w"], h=c["h"], label="", key=c["key"],
                                          img=tiles(c["w"], c["h"], False, True), img_on=tiles(c["w"], c["h"], True, True), when=when))
-                elif k == "screen":
-                    if c.get("key"):
-                        out.append(conf_line("button", cx=cx, cy=cy, w=c["w"], h=c["h"], label="", key=c["key"],
-                                             img=tiles(c["w"], c["h"], False, True), img_on=tiles(c["w"], c["h"], True, True), when=when))
+                elif k == "screen":   # no button on a screen: MPC's tap picture would cover it (MPC 3 paints the screens into
+                    pass              # MPC's own picture); a machine is selected with the name tile under its screen
                 elif k == "value_tile":
                     if c.get("inline"):
                         out.append(conf_line("readout", cx=c["x"] + c["w"] // 2 - 50, cy=cy, w=c["w"] // 2, h=44, label="", key=c["cap"],
