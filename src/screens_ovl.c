@@ -494,6 +494,21 @@ static int page_here(const fbmap_t *m, int rot, int lw, int lh, int ox, int oy) 
     if (marker_rot(m, rot, lw, lh, ox, oy, MARK_LDL)) return 7;
     return -1;
 }
+/* at the known place (page already found once): MPC's Q-Link panel can slide over one side of the page while a Q-Link is
+ * touched (MPC 3: from the left, over the top-left marker). Either corner still there means the page is still up: the top-left
+ * one also says which page, the bottom-right one alone keeps the page already known. Both gone: the page has changed. */
+static int page_known(const fbmap_t *m, const overlay_t *o) {
+    int p = page_here(m, o->rot, o->lw, o->lh, o->box_x, o->box_y);
+    if (p >= 0) return p;
+    int ox = o->box_x, oy = o->box_y;
+    if (marker_rot(m, o->rot, o->lw, o->lh, ox, oy, MARK_TL)) return 0;
+    for (int k = 0; k < 4; k++) if (marker_rot(m, o->rot, o->lw, o->lh, ox, oy, MARK_ZOOM[k])) return 1 + k;
+    if (marker_rot(m, o->rot, o->lw, o->lh, ox, oy, MARK_TL3)) return 5;
+    if (marker_rot(m, o->rot, o->lw, o->lh, ox, oy, MARK_COV)) return 6;
+    if (marker_rot(m, o->rot, o->lw, o->lh, ox, oy, MARK_LDL)) return 7;
+    if (marker_rot(m, o->rot, o->lw, o->lh, ox + PAGE_W - 2, oy + PAGE_H - 2, MARK_BR)) return o->page;
+    return -1;
+}
 static int find_page(const fbmap_t *m, int *rot, int *lw, int *lh, int *ox, int *oy, int *pg) {
     for (int r = 0; r < 4; r++) {
         int LW = (r & 1) ? (int)m->h : (int)m->w, LH = (r & 1) ? (int)m->w : (int)m->h;
@@ -526,6 +541,21 @@ static int compute_plane(overlay_t *o) {
 }
 
 /* 1: one of our pages is on screen (o->page says which); 0: not. full: search the whole picture when it isn't where it was */
+static int ql_recent(overlay_t *o) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    const double now = ts.tv_sec * 1e3 + ts.tv_nsec / 1e6;
+    const unsigned n = __atomic_load_n(&o->ql_turns, __ATOMIC_RELAXED);
+    if (n != o->ql_seen) { o->ql_seen = n; o->ql_at = now; }
+    return o->ql_at > 0 && now - o->ql_at < 2000;
+}
+static int loader_tab_here(const fbmap_t *m, overlay_t *o, int on) {
+    int tab = on && o->page >= 6 && marker_rot(m, o->rot, o->lw, o->lh, o->box_x + PAGE_W - 2, o->box_y, MARK_TAB);
+    /* a Q-Link panel over the top-right corner hides the LOADER tab's marker: while Q-Link 1 is being turned (and 2 s after)
+     * it stays the list's scroll, so it never turns into A LEVEL in the middle of a scroll */
+    if (!tab && on && o->ld_tab && o->page >= 6 && ql_recent(o)) tab = 1;
+    return tab;
+}
 static int locate(overlay_t *o, int full) {
     fbmap_t m;
     if (scanout_open(o, &m)) { o->fmt_unknown = o->fb_err_logged > 0; return 0; }
@@ -533,7 +563,7 @@ static int locate(overlay_t *o, int full) {
     o->fb_w = m.w; o->fb_h = m.h;
     int on = 0;
     if (o->have_page) {
-        int p = page_here(&m, o->rot, o->lw, o->lh, o->box_x, o->box_y);
+        int p = page_known(&m, o);
         if (p >= 0) {
             on = 1;
             if (p != o->page) { use_page(o, p); if (compute_plane(o)) on = 0; }
@@ -552,7 +582,7 @@ static int locate(overlay_t *o, int full) {
             } else o->have_page = 0;
         }
     }
-    o->ld_tab = on && o->page >= 6 && marker_rot(&m, o->rot, o->lw, o->lh, o->box_x + PAGE_W - 2, o->box_y, MARK_TAB);
+    o->ld_tab = loader_tab_here(&m, o, on);
     scanout_close(&m);
     return on;
 }
@@ -847,7 +877,7 @@ static int frame_check(void *ctx, const uint8_t *map, uint32_t pitch, uint32_t w
     fbmap_t m;
     memset(&m, 0, sizeof m);
     m.map = (uint8_t *)map; m.pitch = pitch; m.w = w; m.h = h; m.fmt = fmt;
-    return page_here(&m, o->rot, o->lw, o->lh, o->box_x, o->box_y) == o->page;
+    return page_known(&m, o) == o->page;
 }
 static overlay_t *g_log_ovl;
 static void frame_log(const char *msg) { if (g_log_ovl) logf_(g_log_ovl, "%s", msg); }

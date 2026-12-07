@@ -60,6 +60,9 @@ typedef struct {
     unsigned cov_ver;
     int page;                       /* which page's markers were found */
     int ld_tab;                     /* the LOADER tab's own marker (top right) is on screen */
+    unsigned ql_turns;              /* the plugin counts Q-Link 1's turns on the LOADER tab (any thread) */
+    unsigned ql_seen;
+    double ql_at;                   /* when the overlay last saw that count change (ms, monotonic) */
     uint32_t primary;               /* MPC's primary plane on our CRTC */
     int frame_mode;                 /* 1: the screens are painted into MPC's own picture (frame_hook.c), no plane */
     int scroll[4];                  /* the loader's scroll bar (screens.txt "scroll"), page pixels */

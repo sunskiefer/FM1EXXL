@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.12 (2026-12-07): MPC 3 screens, Q-Link panel fix. Not yet tested on a device
+
+- 0.1.11 showed the screens on an MPC 3 (MPC OS 3.11 beta), but they went black while a Q-Link was turned: MPC slides its
+  Q-Link panel in from the left into the same picture the screens are painted into, over the page's top-left marker, and
+  the plugin took that as the page being gone. The page now counts as still there while either corner marker shows (the
+  bottom-right one alone keeps the page already known); both gone means MPC is on another page, and the screens stop at once.
+- LOADER tab: Q-Link 1 stays the list's scroll while it is being turned (and 2 s after), even when a panel covers the tab's
+  top-right marker, so it never turns into A LEVEL in the middle of a scroll.
+- Checked offline with a fake MPC 3 picture (800x1280, turned): panel from the left, from the right, another MPC page.
+
 ## 0.1.11 (2026-12-07): MPC 3 screens, second try. Not yet tested on a device
 
 - 0.1.10 on an MPC 3 (MPC OS 3.11 beta) caught all of MPC's pictures but could not write into them: their shared-buffer

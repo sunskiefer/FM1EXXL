@@ -1212,7 +1212,7 @@ static void set_param(void *inst, const char *key, const char *val) {
     float v = (float)atof(val);
     if (p == P_SEL) { s->select((int)lroundf(v)); return; }
     if (s->ld_tab && Plug::tab_ql(p)) {   /* the LOADER tab: Q-Link 1 scrolls the list; the other Q-Links do nothing there */
-        if (p == P_A_LVL) s->tab_scroll(v);
+        if (p == P_A_LVL) { __atomic_add_fetch(&s->ovl.ql_turns, 1u, __ATOMIC_RELAXED); s->tab_scroll(v); }
         else s->changed(p);   /* put it back: nothing from another page moves */
         return;
     }
