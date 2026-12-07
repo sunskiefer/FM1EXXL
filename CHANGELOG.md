@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.11 (2026-12-07): MPC 3 screens, second try. Not yet tested on a device
+
+- 0.1.10 on an MPC 3 (MPC OS 3.11 beta) caught all of MPC's pictures but could not write into them: their shared-buffer
+  export is read-only there ("Permission denied"), so the screens stayed black. 0.1.11 opens MPC's pictures for writing
+  through MPC's own display connection instead (the way the plugin's own buffer is made, which works there), with the
+  shared buffer as the fallback.
+- Switches to painting into MPC's picture after 3 take-backs of the plane instead of 12 (about half a second of flicker
+  at the start instead of 3 s).
+- Fix: an unused slot of the picture cache closed file 0 of MPC's process when the mode started.
+
 ## 0.1.10 (2026-12-07): test build for the MPC 3 / newer MPC OS screen flicker. Not yet tested on a device
 
 - **Firmware screens flickering on the MPC 3 / newer MPC OS** (0.1.9): there MPC clears the spare overlay plane on its

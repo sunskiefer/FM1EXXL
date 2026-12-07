@@ -952,7 +952,7 @@ static void *screens_thread(void *p) {
                     if (++retaken <= 20 || retaken % 500 == 0) logf_(o, "MPC took the plane back (%ld times): set again", retaken);
                     set_plane(o, o->buf[0].fb_id, o->pl_x, o->pl_y);
                     /* this MPC keeps clearing the plane (newer MPC OS): paint into MPC's own picture instead */
-                    if (retaken >= 12 && o->primary && !o->frame_mode) {
+                    if (retaken >= 3 && o->primary && !o->frame_mode) {
                         g_log_ovl = o;
                         if (!fh_install(frame_log)) {
                             set_plane(o, 0, 0, 0);

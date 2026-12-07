@@ -61,8 +61,10 @@ static int rio(int fd, unsigned long req, void *arg) {
 }
 
 static void fb_drop(fbw_t *f) {
-    if (f->base) munmap(f->base, f->len);
-    if (f->dmafd >= 0) close(f->dmafd);
+    if (f->base) {   /* an unused entry has nothing open (its fd field is 0, not a file of ours) */
+        munmap(f->base, f->len);
+        if (f->dmafd > 0) close(f->dmafd);
+    }
     memset(f, 0, sizeof *f);
     f->dmafd = -1;
 }
@@ -77,19 +79,37 @@ static fbw_t *fb_get(uint32_t fb_id) {
     memset(&f, 0, sizeof f);
     f.fb_id = fb_id;
     if (rio(g_fd, DRM_IOCTL_MODE_GETFB2, &f) || !f.handles[0]) return NULL;
-    struct drm_prime_handle p = {.handle = f.handles[0], .flags = DRM_CLOEXEC | DRM_RDWR};
-    int rc = rio(g_fd, DRM_IOCTL_PRIME_HANDLE_TO_FD, &p);
-    struct drm_gem_close gc = {.handle = f.handles[0]};
-    rio(g_fd, DRM_IOCTL_GEM_CLOSE, &gc);   /* GETFB2 gave a handle of its own: drop it */
-    if (rc) { static int once; if (!once++) logm("frame: PRIME export of fb %u for writing: %s", fb_id, strerror(errno)); return NULL; }
     size_t len = (size_t)f.pitches[0] * f.height + f.offsets[0];
-    uint8_t *mm = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_SHARED, p.fd, 0);
-    if (mm == MAP_FAILED) { static int once; if (!once++) logm("frame: mmap of fb %u for writing: %s", fb_id, strerror(errno)); close(p.fd); return NULL; }
+    uint8_t *mm = MAP_FAILED;
+    int dmafd = -1;
+    const char *how = "MPC's display connection";
+    /* 1: through MPC's own DRM connection (opened read-write): the handle's mmap offset. A shared-buffer (PRIME) export of
+     * MPC's pictures can be read-only (MPC 3, MPC OS 3.11 beta: "Permission denied") */
+    struct drm_mode_map_dumb md = {.handle = f.handles[0]};
+    if (!rio(g_fd, DRM_IOCTL_MODE_MAP_DUMB, &md)) mm = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_SHARED, g_fd, (off_t)md.offset);
+    int err1 = mm == MAP_FAILED ? errno : 0;
+    if (mm == MAP_FAILED) {   /* 2: a shared-buffer export for writing */
+        how = "a shared-buffer export";
+        struct drm_prime_handle p = {.handle = f.handles[0], .flags = DRM_CLOEXEC | DRM_RDWR};
+        if (!rio(g_fd, DRM_IOCTL_PRIME_HANDLE_TO_FD, &p)) {
+            mm = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_SHARED, p.fd, 0);
+            if (mm == MAP_FAILED) close(p.fd); else dmafd = p.fd;
+        }
+    }
+    int err2 = mm == MAP_FAILED ? errno : 0;
+    struct drm_gem_close gc = {.handle = f.handles[0]};
+    rio(g_fd, DRM_IOCTL_GEM_CLOSE, &gc);   /* GETFB2 gave a handle of its own; the mapping keeps the picture */
+    if (mm == MAP_FAILED) {
+        static int once;
+        if (!once++) logm("frame: fb %u can't be opened for writing: display connection: %s, shared buffer: %s", fb_id, strerror(err1), strerror(err2));
+        return NULL;
+    }
+    struct { int fd; } pfd = {dmafd};
     fb_drop(lru);
-    lru->fb_id = fb_id; lru->base = mm; lru->map = mm + f.offsets[0]; lru->len = len; lru->dmafd = p.fd;
+    lru->fb_id = fb_id; lru->base = mm; lru->map = mm + f.offsets[0]; lru->len = len; lru->dmafd = pfd.fd;
     lru->pitch = f.pitches[0]; lru->w = f.width; lru->h = f.height; lru->fmt = f.pixel_format; lru->used = ++g_tick;
     static int logged;
-    if (logged++ < 4) logm("frame: MPC picture fb %u mapped, %ux%u %.4s", fb_id, f.width, f.height, (char *)&f.pixel_format);
+    if (logged++ < 4) logm("frame: MPC picture fb %u opened for writing through %s, %ux%u %.4s", fb_id, how, f.width, f.height, (char *)&f.pixel_format);
     return lru;
 }
 
@@ -106,7 +126,7 @@ static void paint_locked(uint32_t fb_id) {
     if (g_x < 0 || g_y < 0 || g_x + g_w > (int)f->w || g_y + g_h > (int)f->h) return;
     if (g_check && !g_check(g_ctx, f->map, f->pitch, f->w, f->h, f->fmt)) return;   /* our page is not in this picture */
     struct fh_dma_buf_sync s = {.flags = 0 | 2};   /* START | WRITE */
-    rio(f->dmafd, FH_DMA_BUF_IOCTL_SYNC, &s);
+    if (f->dmafd >= 0) rio(f->dmafd, FH_DMA_BUF_IOCTL_SYNC, &s);
     for (int y = 0; y < g_h; y++) {
         uint32_t *d = (uint32_t *)(f->map + (size_t)(g_y + y) * f->pitch) + g_x;
         const uint32_t *p = g_px + (size_t)y * g_w;
@@ -128,7 +148,7 @@ static void paint_locked(uint32_t fb_id) {
         }
     }
     s.flags = 4 | 2;   /* END | WRITE */
-    rio(f->dmafd, FH_DMA_BUF_IOCTL_SYNC, &s);
+    if (f->dmafd >= 0) rio(f->dmafd, FH_DMA_BUF_IOCTL_SYNC, &s);
     g_painted++;
 }
 
