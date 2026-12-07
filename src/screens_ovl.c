@@ -25,6 +25,7 @@
 #include <drm/drm_fourcc.h>
 #include <linux/input.h>
 #include "screens_ovl.h"
+#include "frame_hook.h"
 #include "font5x7.h"
 /* covers: PNG or JPEG pictures, read by stb_image (Sean Barrett, public domain / MIT, third_party/stb) */
 #define STB_IMAGE_IMPLEMENTATION
@@ -300,6 +301,7 @@ static int drm_setup_fd(overlay_t *o) {
               gp.crtc_id, gp.fb_id, (unsigned long long)zpos, (unsigned long long)zmin, (unsigned long long)zmax,
               hasz == 2 ? "(ro)" : hasz == 1 ? "" : "(none)", fl);
         log_props(o, o->fd, planes[i], DRM_MODE_OBJECT_PLANE, "plane");
+        if (type == 1 && gp.crtc_id == o->crtc_id) o->primary = planes[i];   /* MPC's picture */
         if (!(gp.possible_crtcs & (1u << o->crtc_index))) continue;
         if (gp.fb_id) continue;              /* MPC's own */
         if (type == 1) continue;             /* a primary plane */
@@ -839,6 +841,17 @@ static overlay_t *g_owner;   /* one FM1EXXL instance per process draws its scree
 
 static double now_ms(void) { struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); return ts.tv_sec * 1e3 + ts.tv_nsec / 1e6; }
 
+/* frame mode: is our page in the picture MPC is about to show? (its markers where they were found) */
+static int frame_check(void *ctx, const uint8_t *map, uint32_t pitch, uint32_t w, uint32_t h, uint32_t fmt) {
+    overlay_t *o = (overlay_t *)ctx;
+    fbmap_t m;
+    memset(&m, 0, sizeof m);
+    m.map = (uint8_t *)map; m.pitch = pitch; m.w = w; m.h = h; m.fmt = fmt;
+    return page_here(&m, o->rot, o->lw, o->lh, o->box_x, o->box_y) == o->page;
+}
+static overlay_t *g_log_ovl;
+static void frame_log(const char *msg) { if (g_log_ovl) logf_(g_log_ovl, "%s", msg); }
+
 static void *screens_thread(void *p) {
     overlay_t *o = p;
     logf_(o, "FM1EXXL screens starting");
@@ -893,12 +906,19 @@ static void *screens_thread(void *p) {
         }
 
         /* the meters need a plane that blends (ARGB): over an opaque one the faders under the box would be covered */
-        int on = o->on_screen && !o->fmt_unknown && o->have_page && o->page != 7 && !(o->page == 5 && o->format != DRM_FORMAT_ARGB8888);
+        int on = o->on_screen && !o->fmt_unknown && o->have_page && o->page != 7 && !(o->page == 5 && !o->frame_mode && o->format != DRM_FORMAT_ARGB8888);
         if (on) {
             unsigned geom = o->geom;
             if (now - last_draw >= (o->page == 6 ? 33 : 50)) {   /* up to 20 pictures a second (the covers slide at 30) */
                 if (geom != geom_seen) first = 1;
-                if (render_page(o, (uint32_t *)land, first || !shown)) {
+                if (o->frame_mode) {   /* paint into MPC's picture: the next one it shows, and the one on the display now */
+                    if (render_page(o, (uint32_t *)land, first) || geom != geom_seen) {
+                        rotate_page(o, land, rotf);
+                        fh_publish((const uint32_t *)rotf, o->pl_x, o->pl_y, o->pw, o->ph, o->page == 5, frame_check, o);
+                        fh_paint_current();
+                        first = 0; last_draw = now; frames++; geom_seen = geom; shown = 1;
+                    }
+                } else if (render_page(o, (uint32_t *)land, first || !shown)) {
                     rotate_page(o, land, rotf);
                     if (!o->no_vblank) {
                         union drm_wait_vblank wv;
@@ -926,21 +946,40 @@ static void *screens_thread(void *p) {
                     }
                 }
             }
-            if (shown && now - last_check >= 10) {   /* still on screen? MPC may have taken the plane back: put it back at once */
+            if (shown && !o->frame_mode && now - last_check >= 10) {   /* still on screen? MPC may have taken the plane back: put it back at once */
                 last_check = now;
                 if (!plane_still_ours(o, o->buf[0].fb_id)) {
                     if (++retaken <= 20 || retaken % 500 == 0) logf_(o, "MPC took the plane back (%ld times): set again", retaken);
                     set_plane(o, o->buf[0].fb_id, o->pl_x, o->pl_y);
+                    /* this MPC keeps clearing the plane (newer MPC OS): paint into MPC's own picture instead */
+                    if (retaken >= 12 && o->primary && !o->frame_mode) {
+                        g_log_ovl = o;
+                        if (!fh_install(frame_log)) {
+                            set_plane(o, 0, 0, 0);
+                            fh_target(o->fd, o->crtc_id, o->primary);
+                            o->frame_mode = 1;
+                            shown = 0; first = 1;
+                            logf_(o, "frame mode: the screens are painted into MPC's picture from now on");
+                        } else logf_(o, "frame mode not possible: staying on the plane");
+                    }
                 }
             }
         } else if (shown) {
-            set_plane(o, 0, 0, 0);
+            if (o->frame_mode) fh_publish(NULL, 0, 0, 0, 0, 0, NULL, NULL);
+            else set_plane(o, 0, 0, 0);
             shown = 0; first = 1;
             logf_(o, "hidden (%s)", o->fmt_unknown ? "the display's picture can't be read" : "our page is not on the display");
         }
-        if (now - last_stat >= 60000) { logf_(o, "%ld pictures, %s", frames, shown ? "shown" : "hidden"); last_stat = now; }
+        if (now - last_stat >= 60000) {
+            long fc = 0, fp = 0;
+            if (o->frame_mode) fh_stats(&fc, &fp);
+            logf_(o, "%ld pictures, %s%s", frames, shown ? "shown" : "hidden", o->frame_mode ? " (frame mode)" : "");
+            if (o->frame_mode) logf_(o, "frame mode: %ld of MPC's pictures, %ld painted", fc, fp);
+            last_stat = now;
+        }
     }
     set_plane(o, 0, 0, 0);
+    if (o->frame_mode) { fh_publish(NULL, 0, 0, 0, 0, 0, NULL, NULL); fh_target(-1, 0, 0); }
     if (tab_seen && o->src.loader_tab) o->src.loader_tab(o->src.ctx, 0);
     for (int i = 0; i < 2; i++) destroy_buffer(o, &o->buf[i]);
     __atomic_store_n(&o->live, 0, __ATOMIC_RELEASE);

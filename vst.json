@@ -21,7 +21,8 @@
     "root": ".",
     "sources": [
       "src/fm1exxl.cc",
-      "src/screens_ovl.c"
+      "src/screens_ovl.c",
+      "src/frame_hook.c"
     ],
     "cflags": [
       "-Isrc",

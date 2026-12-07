@@ -60,6 +60,8 @@ typedef struct {
     unsigned cov_ver;
     int page;                       /* which page's markers were found */
     int ld_tab;                     /* the LOADER tab's own marker (top right) is on screen */
+    uint32_t primary;               /* MPC's primary plane on our CRTC */
+    int frame_mode;                 /* 1: the screens are painted into MPC's own picture (frame_hook.c), no plane */
     int scroll[4];                  /* the loader's scroll bar (screens.txt "scroll"), page pixels */
     int have_page, rot, lw, lh, pw, ph, bufd, pl_x, pl_y;
     unsigned fb_w, fb_h, geom;

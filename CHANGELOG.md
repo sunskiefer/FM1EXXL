@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.10 (2026-12-07): test build for the MPC 3 / newer MPC OS screen flicker. Not yet tested on a device
+
+- **Firmware screens flickering on the MPC 3 / newer MPC OS** (0.1.9): there MPC clears the spare overlay plane on its
+  updates, so screens on a plane flicker however fast they are put back. When the plane keeps being cleared, FM1EXXL now
+  paints the screens into MPC's own picture instead, the way open-mpc's draw-handler addin does on the MPC Sample: MPC's
+  calls that put a new picture on the display are caught inside MPC, the screens go into that picture just before it is
+  shown, and changes are painted into the picture on the display. Nothing is taken from MPC, so nothing should flicker.
+- Where MPC leaves the plane alone (the Force with MPC OS 3.9.1) nothing changes: the plane is used as before.
+
 ## 0.1.9 (2026-12-06): Gen2 / newer MPC OS fixes. Not yet tested on a device
 
 - **Firmware screens that only flashed up when A / B / C / D was touched** (reported on a Live III with MPC OS 3.11 beta):
