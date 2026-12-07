@@ -1,10 +1,20 @@
-# FM1EXXL 0.1.9 checklist
+# FM1EXXL 0.1.13 checklist
 
-Built 2026-12-06 for the Force / Gen1 (ARMv7) and the Gen2 MPCs (aarch64), from 0.1.6 (tested on the author's Force:
-the loader's COVERS view). **0.1.7 tested on an Akai Force with MPC OS 3.9.1 (2026-12-06, ARMv7 build)**: the LOADER page's
-Q-Link 1 scrolls the list. 0.1.8 / 0.1.9 (built the same day from 0.1.7) add the Gen2 / newer MPC OS fixes: engines copied
-to a place that can run them when the drive is `noexec`, and the firmware screens put back on top when MPC takes the overlay
-plane. Those, the aarch64 build and the SDK zip are compiled and checked offline, not yet run on a device.
+Built 2026-12-07 for the Force / Gen1 (ARMv7) and the Gen2 MPCs (aarch64), from 0.1.9 (0.1.7 tested on the author's Force).
+**0.1.13 tested on a Gen2 MPC (aarch64 build) with MPC OS 3.11 beta (2026-12-07, by a tester).** 0.1.10-0.1.13 paint the
+screens into MPC's own picture on newer MPC OS (MPC there clears the overlay plane, so screens on it flickered), only into
+the screens' holes so MPC's Q-Link panel stays on top; the screens are no longer buttons; level and pan glide. The ARMv7
+build of 0.1.8-0.1.13 hasn't been run on a Force yet.
+
+## Tested on a Gen2 MPC (aarch64, MPC OS 3.11 beta)
+
+| # | What |
+|---|---|
+| 1 | Engines load (aarch64 engines pack 0.2.1) and play |
+| 2 | The four screens and the machine pages' screen stay up and draw correctly (0.1.11 first showed them; 0.1.13 all of it) |
+| 3 | MPC's 4-Q-Link panel pops up on top of the screens while a Q-Link is touched; the screens keep running (0.1.12) |
+| 4 | Tapping a screen no longer hides it; machines are selected with the tiles under the screens (0.1.13) |
+| 5 | No clicks when turning the A-D level / pan Q-Links (0.1.13) |
 
 ## Tested on the Force (MPC OS 3.9.1)
 
@@ -30,7 +40,7 @@ plane. Those, the aarch64 build and the SDK zip are compiled and checked offline
 
 | # | What |
 |---|---|
-| 1 | The aarch64 build and the SDK zip on a Gen2 MPC |
+| 1 | The SDK zip on a Gen2 MPC (the aarch64 zip is tested) |
 | 2 | SEL ENGINE (SCREENS' second Q-Link page) after the Q-Link page order change |
 | 3 | 0.1.8: engines from a `noexec` drive (plugin folder, `/tmp`, in-memory copy) on a Gen2 MPC / newer MPC OS |
-| 4 | 0.1.9: firmware screens stay up on MPC OS 3.11 beta (Live III); they only flashed when A / B / C / D was touched |
+| 4 | The ARMv7 build of 0.1.8-0.1.13 on a Force (screens on the overlay plane there; the frame mode only starts when MPC keeps taking the plane back) |

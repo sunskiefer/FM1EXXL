@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.13 (2026-12-07): MPC 3: tapping a screen no longer hides it; no clicks from level and pan. Not yet tested on a device
+## 0.1.13 (2026-12-07): MPC 3: tapping a screen no longer hides it; no clicks from level and pan. Tested on a Gen2 MPC (aarch64) with MPC OS 3.11 beta, 2026-12-07
 
 - The 4 screens on the SCREENS page were also buttons (tap a screen to select its machine). On an MPC 3 the tap drew the
   button's highlight into the screen's hole, so 0.1.12 left that screen out. The screens are no longer buttons: a machine is

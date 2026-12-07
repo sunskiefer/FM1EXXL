@@ -17,7 +17,7 @@ controls, the MIXER puts the four side by side, and SCREENS shows all four firmw
 4. Pick the target (**A**, **B**, **C**, **D** or **ALL**), tap a firmware once to highlight it and again (or **LOAD**) to load
    it. The machine's screen shows LOADING, then the firmware's own screen. If it goes back to EMPTY, the engine could not
    be opened: `fm1exxl/load.log` in the plugin's folder says why (for example an engine from the other MPC generation's pack).
-5. **BACK** closes the list. Select a machine (tap its screen) and play the Force's pads.
+5. **BACK** closes the list. Select a machine (tap the tile under its screen) and play the Force's pads.
 
 Or load a ready-made setup: **PLACES** > **FACTORY SETUPS** (switch to **SETUPS**), open a folder, tap a setup twice.
 
@@ -28,9 +28,11 @@ The Force's own page change goes SCREENS > A > B > C > D > MIXER > LOADER.
 ### SCREENS
 - **Q-Link strip** (top): the four levels (Q-Links 1-4) and the four pans (5-8).
 - **Second Q-Link page, SEL ENGINE** (the Force's next sub-page of SCREENS): the Q-Links play the **selected machine's**
-  eight controls (KNOB 1-4, SELECT, MASTER, PRESET, ALGO), the same as on its own page. Select another machine (tap its
-  screen) and the Q-Links follow it. The strip shows each one's name and value (the lit machine tile says which machine); the Q-Link screens show the name with the machine's letter (A CUTOFF).
-- **The four screens**, live. Tap a screen, or the tile under it, to select that machine: the Force's pads play it.
+  eight controls (KNOB 1-4, SELECT, MASTER, PRESET, ALGO), the same as on its own page. Select another machine (tap the
+  tile under its screen) and the Q-Links follow it. The strip shows each one's name and value (the lit machine tile says which machine); the Q-Link screens show the name with the machine's letter (A CUTOFF).
+- **The four screens**, live. Tap the tile under a screen to select that machine: the Force's pads play it. (From 0.1.13 the
+  screens themselves aren't buttons: on newer MPC OS a tap's highlight covered the screen.) On an MPC with newer MPC OS,
+  MPC's Q-Link panel pops up over the screens while a Q-Link is touched; the screens keep running around it.
 - **Machine tiles**: letter and firmware name, its version underneath (or LOADING / MISSING). The lit one is the machine the pads play.
 - **LOAD / SAVE** opens the loader over this page (the target is the selected machine).
 
